@@ -49,7 +49,7 @@ export function Navbar() {
     if (!isHome) return;
     const onScroll = () => {
       const hero = document.getElementById("hero");
-      const heroEnd = hero ? hero.offsetHeight - 80 : 40;
+      const heroEnd = hero ? hero.offsetHeight - window.innerHeight : 40;
       setOverHero(window.scrollY < heroEnd);
     };
     const raf = requestAnimationFrame(onScroll);

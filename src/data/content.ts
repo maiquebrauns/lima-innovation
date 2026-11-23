@@ -215,11 +215,11 @@ export const SERVICE_GALLERY_IMAGES: Record<string, ProjectGalleryItem[]> = {
     },
     {
       id: 4,
-      src: "/assets/images/after-windows.jpg",
-      alt: "Full-frame energy star replacement windows in Fort Collins, CO",
-      title: "Full-Frame Efficiency Upgrade",
-      tag: "Energy Star Glazing",
-      location: "Fort Collins, CO",
+      src: "/assets/images/gallery-windows-frame-3.jpg",
+      alt: "Finished multi-story stone home with new windows installed",
+      title: "Multi-story window installation",
+      tag: "Finished glazing",
+      location: "Northern Colorado",
     },
     {
       id: 5,
@@ -231,11 +231,11 @@ export const SERVICE_GALLERY_IMAGES: Record<string, ProjectGalleryItem[]> = {
     },
     {
       id: 6,
-      src: "/assets/images/project-4.jpg",
-      alt: "Modern residential bedroom and living windows in Longmont, CO",
-      title: "Triple-Pane Glazing Package",
-      tag: "Acoustic & UV Defense",
-      location: "Longmont, CO",
+      src: "/assets/images/gallery-windows-frame-2.jpg",
+      alt: "Crew on scaffolding setting large windows into a stone facade",
+      title: "Large-format window setting",
+      tag: "Staging and anchoring",
+      location: "Northern Colorado",
     },
   ],
 
@@ -266,27 +266,27 @@ export const SERVICE_GALLERY_IMAGES: Record<string, ProjectGalleryItem[]> = {
     },
     {
       id: 4,
-      src: "/assets/images/after-doors.jpg",
-      alt: "High-security insulated fiberglass front door in Northern Colorado",
-      title: "High-Security Insulated Entrance",
-      tag: "Multi-Point Deadbolt",
+      src: "/assets/images/gallery-doors-frame-3.jpg",
+      alt: "Installer adjusting newly hung double entry doors",
+      title: "Double entry door adjustment",
+      tag: "Hanging and hardware",
       location: "Northern Colorado",
     },
     {
       id: 5,
-      src: "/assets/images/service-doors.jpg",
-      alt: "Seamless sliding patio glass door system in Fort Collins, CO",
-      title: "Smooth-Gliding Patio Sliders",
-      tag: "Indoor-Outdoor Living",
-      location: "Fort Collins, CO",
+      src: "/assets/images/gallery-doors-frame-1.jpg",
+      alt: "Installer preparing a framed opening for new entry doors",
+      title: "Entry opening preparation",
+      tag: "Squaring and leveling",
+      location: "Northern Colorado",
     },
     {
       id: 6,
-      src: "/assets/images/project-5.jpg",
-      alt: "Contemporary exterior front door with glass sidelight in Windsor, CO",
-      title: "Modern Entry with Glass Sidelight",
-      tag: "Thermal Core Construction",
-      location: "Windsor, CO",
+      src: "/assets/images/gallery-doors-frame-2.jpg",
+      alt: "Two installers fitting double entry doors with glass inserts",
+      title: "Double door fitting",
+      tag: "Thermal jamb assembly",
+      location: "Northern Colorado",
     },
   ],
 
@@ -309,11 +309,11 @@ export const SERVICE_GALLERY_IMAGES: Record<string, ProjectGalleryItem[]> = {
     },
     {
       id: 3,
-      src: "/assets/images/after-siding.jpg",
-      alt: "Residential exterior siding transformation with crisp trim in Longmont, CO",
-      title: "Engineered Wood Lap Siding",
-      tag: "Hail & UV Defense",
-      location: "Longmont, CO",
+      src: "/assets/images/siding-etapa-2-hardiewrap.jpg",
+      alt: "House wrapped in HardieWrap weather barrier before new siding",
+      title: "HardieWrap weather barrier",
+      tag: "Moisture barrier stage",
+      location: "Northern Colorado",
     },
     {
       id: 4,
@@ -360,19 +360,19 @@ export const SERVICE_GALLERY_IMAGES: Record<string, ProjectGalleryItem[]> = {
     },
     {
       id: 3,
-      src: "/assets/images/after-decks.jpg",
-      alt: "Finished multi-level deck overlooking mountain view in Estes Park, CO",
-      title: "Custom Elevated Alpine Deck",
-      tag: "Snow Load Engineered",
-      location: "Estes Park, CO",
+      src: "/assets/images/gallery-decks-frame-3.jpg",
+      alt: "Finished dark-sided mountain home with new front deck",
+      title: "Finished front deck",
+      tag: "Decking and stairs",
+      location: "Northern Colorado",
     },
     {
       id: 4,
-      src: "/assets/images/project-6.jpg",
-      alt: "Low-maintenance composite deck with integrated railings in Windsor, CO",
-      title: "Low-Maintenance Composite Decking",
-      tag: "Concealed Fastener System",
-      location: "Windsor, CO",
+      src: "/assets/images/gallery-decks-frame-1.jpg",
+      alt: "Deck framing in progress beside a home under renovation",
+      title: "Deck framing in progress",
+      tag: "Posts and joists",
+      location: "Northern Colorado",
     },
     {
       id: 5,
@@ -426,7 +426,7 @@ export const LIMA_CONFIG = {
       categoryTag: "Energy Efficiency & Comfort",
       shortDesc: "Improve your home's comfort, efficiency, and appearance with professionally installed windows.",
       fullDesc: "Colorado's dramatic temperature shifts demand high-performance glazing. We deliver precision window installations featuring advanced low-E glass, heavy-duty insulating frames, and custom architectural fits that lower energy bills and keep your home cozy year-round.",
-      image: "/assets/images/service-windows.jpg",
+      image: "/assets/images/custom-window-replacement-showcase.jpg",
       altText: "Modern residential window installation showcasing natural mountain light",
       videoUrl: "/assets/videos/windows-install-scroll-v3.mp4",
       mobileVideoUrl: "/assets/videos/mobile/windows-720.mp4",
@@ -472,14 +472,6 @@ export const LIMA_CONFIG = {
         "Precision weather-sealing against Colorado drafts",
         "Custom replacement & architectural styles",
         "Acoustic dampening and UV interior protection"
-      ],
-      gallery: [
-        "/assets/images/custom-window-replacement-showcase.jpg",
-        "/assets/images/gallery-windows-frame-2.jpg",
-        "/assets/images/gallery-windows-frame-3.jpg",
-        "/assets/images/windows-hero.jpg",
-        "/assets/images/gallery-windows-frame-1.jpg",
-        "/assets/images/project-4.jpg"
       ]
     },
     {
@@ -488,7 +480,7 @@ export const LIMA_CONFIG = {
       categoryTag: "Curb Appeal & Security",
       shortDesc: "Upgrade your home's entrance with durable, stylish, and professionally installed exterior doors.",
       fullDesc: "Your exterior doors are your home's first impression and primary security barrier. We install high-durability fiberglass, steel, and artisan wood entrance doors, patio sliders, and French doors built to resist warping, drafts, and forced entry.",
-      image: "/assets/images/service-doors.jpg",
+      image: "/assets/images/architectural-entryway-door-showcase.jpg",
       altText: "Contemporary residential exterior front door with architectural hardware",
       videoUrl: "/assets/videos/doors-scroll-keyint.mp4",
       mobileVideoUrl: "/assets/videos/mobile/doors-720.mp4",
@@ -534,14 +526,6 @@ export const LIMA_CONFIG = {
         "High-density thermal insulation cores",
         "Weather-resistant finishes and custom thresholds",
         "Smooth-glide patio sliders and multi-panel systems"
-      ],
-      gallery: [
-        "/assets/images/architectural-entryway-door-showcase.jpg",
-        "/assets/images/gallery-doors-frame-2.jpg",
-        "/assets/images/gallery-doors-frame-3.jpg",
-        "/assets/images/gallery-doors-frame-1.jpg",
-        "/assets/images/project-1.jpg",
-        "/assets/images/contact-colorado-home.jpg"
       ]
     },
     {
@@ -596,14 +580,6 @@ export const LIMA_CONFIG = {
         "Breathable moisture and wind barrier installation",
         "Modern architectural colors and natural wood grains",
         "Precision mitered corners and architectural trim"
-      ],
-      gallery: [
-        "/assets/images/complete-siding-trim-showcase.jpg",
-        "/assets/images/contact-colorado-home.jpg",
-        "/assets/images/gallery-siding-frame-2.jpg",
-        "/assets/images/siding-nova.jpg",
-        "/assets/images/gallery-siding-frame-3.jpg",
-        "/assets/images/gallery-siding-frame-1.jpg"
       ]
     },
     {
@@ -658,14 +634,6 @@ export const LIMA_CONFIG = {
         "Engineered footings and heavy-duty load framing",
         "Integrated railings, stairs, and modern accents",
         "Built-in perimeter and stair step low-voltage LED lighting"
-      ],
-      gallery: [
-        "/assets/images/colorado-mountain-view-deck-showcase.jpg",
-        "/assets/images/colorado-deck-showcase.jpg",
-        "/assets/images/gallery-decks-frame-2.jpg",
-        "/assets/images/gallery-decks-frame-3.jpg",
-        "/assets/images/gallery-decks-frame-1.jpg",
-        "/assets/images/gallery-windows-frame-2.jpg"
       ]
     }
   ] as ServiceItem[],
@@ -688,9 +656,9 @@ export const LIMA_CONFIG = {
         "Architectural matte black composite frames"
       ],
       gallery: [
-        "/assets/images/project-1.jpg",
-        "/assets/images/project-4.jpg",
-        "/assets/images/service-windows.jpg"
+        "/images/house3-1.jpg",
+        "/images/windows.jpg",
+        "/assets/images/gallery-windows-frame-3.jpg"
       ],
       year: "2024",
       scope: "LOW-E TRIPLE PANE",
@@ -713,8 +681,9 @@ export const LIMA_CONFIG = {
         "Low-E insulated decorative sidelight"
       ],
       gallery: [
-        "/assets/images/project-5.jpg",
-        "/assets/images/service-doors.jpg"
+        "/images/door-1.jpg",
+        "/images/door-2.jpg",
+        "/assets/images/gallery-doors-frame-3.jpg"
       ],
       year: "2024",
       scope: "FIBERGLASS MULTI-LOCK",
@@ -776,9 +745,9 @@ export const LIMA_CONFIG = {
         "ColorPlus UV-resistant architectural finish"
       ],
       gallery: [
-        "/assets/images/project-2.jpg",
-        "/assets/images/project-3.jpg",
-        "/assets/images/siding-nova.jpg"
+        "/assets/images/siding-etapa-1-isolamento.jpg",
+        "/assets/images/siding-etapa-2-hardiewrap.jpg",
+        "/assets/images/siding-etapa-3-finalizado.jpg"
       ],
       year: "2024",
       scope: "HARDIEWRAP & CEDAR TRIM",
@@ -801,8 +770,9 @@ export const LIMA_CONFIG = {
         "Integrated low-voltage stair and perimeter LED lighting"
       ],
       gallery: [
-        "/assets/images/service-decks.jpg",
-        "/assets/images/project-6.jpg"
+        "/assets/images/colorado-deck-showcase.jpg",
+        "/assets/images/gallery-decks-frame-2.jpg",
+        "/assets/images/gallery-decks-frame-3.jpg"
       ],
       year: "2024",
       scope: "STRUCTURAL GLULAM & CABLE",
@@ -814,8 +784,8 @@ export const LIMA_CONFIG = {
       category: "windows",
       categoryLabel: "Windows",
       location: "Loveland, CO",
-      image: "/assets/images/project-4.jpg",
-      altText: "Modern residential bedroom and living windows with dark architectural frames in Loveland, CO",
+      image: "/images/windows.jpg",
+      altText: "New sliding window framing a foothills view from inside a Loveland home",
       description: "High-efficiency double-hung window retrofit eliminating drafts and brightening living spaces.",
       longDescription: "A whole-home window retrofit replacing old aluminum drafty sliders with high-performance double-hung units. Both sashes tilt inward for effortless cleaning, while advanced dual weather-stripping keeps indoor temperatures steady year-round.",
       features: [
@@ -825,8 +795,8 @@ export const LIMA_CONFIG = {
         "Sound-dampening acoustic laminate"
       ],
       gallery: [
-        "/assets/images/project-4.jpg",
-        "/assets/images/project-1.jpg"
+        "/images/house3-1.jpg",
+        "/assets/images/siding-etapa-3-finalizado.jpg"
       ],
       year: "2024",
       scope: "DUAL-SASH RETROFIT",
@@ -838,8 +808,8 @@ export const LIMA_CONFIG = {
       category: "doors",
       categoryLabel: "Doors",
       location: "Loveland, CO",
-      image: "/assets/images/service-doors.jpg",
-      altText: "Seamless indoor-outdoor patio door system in Loveland, CO",
+      image: "/assets/images/gallery-doors-frame-2.jpg",
+      altText: "Two installers fitting a double glass door system",
       description: "Smooth-gliding patio door system establishing seamless transitions between living room and patio.",
       longDescription: "This custom 3-panel multi-slide door system disappears into a hidden wall pocket, transforming a traditional living room into a sun-drenched open-air entertaining pavilion overlooking the foothills.",
       features: [
@@ -849,8 +819,8 @@ export const LIMA_CONFIG = {
         "Thermally broken aluminum exterior"
       ],
       gallery: [
-        "/assets/images/service-doors.jpg",
-        "/assets/images/project-5.jpg"
+        "/images/door-2.jpg",
+        "/assets/images/gallery-doors-frame-1.jpg"
       ],
       year: "2025",
       scope: "3-PANEL MULTI-SLIDE",
@@ -862,8 +832,8 @@ export const LIMA_CONFIG = {
       category: "siding",
       categoryLabel: "Siding",
       location: "Loveland, CO",
-      image: "/assets/images/project-3.jpg",
-      altText: "Modern architectural facade with mixed material cedar and charcoal siding in Loveland, CO",
+      image: "/images/house2-3.jpg",
+      altText: "Dark vertical siding with a cedar accent panel and new covered deck",
       description: "Architectural siding installation combining horizontal wood accents with durable dark exterior siding.",
       longDescription: "A standout architectural hybrid: western red cedar tongue-and-groove siding stained with penetrating UV oil, paired with vertical board-and-batten fiber cement siding in charcoal.",
       features: [
@@ -873,8 +843,8 @@ export const LIMA_CONFIG = {
         "Custom flashing at material transitions"
       ],
       gallery: [
-        "/assets/images/project-3.jpg",
-        "/assets/images/project-2.jpg"
+        "/images/house2-1.jpg",
+        "/images/house2-2.jpg"
       ],
       year: "2024",
       scope: "RED CEDAR & ACCENT PANELS",
@@ -886,8 +856,8 @@ export const LIMA_CONFIG = {
       category: "decks",
       categoryLabel: "Decks",
       location: "Loveland, CO",
-      image: "/assets/images/project-6.jpg",
-      altText: "Finished composite deck with integrated railings in Loveland, CO",
+      image: "/assets/images/service-decks.jpg",
+      altText: "Finished low-maintenance deck and stairs on a dark-sided mountain home",
       description: "UV-stabilized composite deck build with concealed fasteners and modern safety railing system.",
       longDescription: "Zero-splinter, zero-stain composite decking engineered for heavy use and high-altitude Colorado sun. Resists mold, rot, scratching, and fading.",
       features: [
@@ -897,8 +867,8 @@ export const LIMA_CONFIG = {
         "Matching composite fascia and stair risers"
       ],
       gallery: [
-        "/assets/images/project-6.jpg",
-        "/assets/images/service-decks.jpg"
+        "/assets/images/gallery-decks-frame-1.jpg",
+        "/assets/images/gallery-decks-frame-3.jpg"
       ],
       year: "2024",
       scope: "CAPPED POLYMER DECKING",

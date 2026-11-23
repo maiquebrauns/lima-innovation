@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import type { Map as MapLibreMap, Marker, StyleSpecification } from "maplibre-gl";
+import type { FeatureCollection, LineString } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Plus, Minus, RotateCcw, MapPin, Building2, CheckCircle2, Navigation, Compass } from "lucide-react";
-import { LIMA_CONFIG } from "@/data/content";
+import { Plus, Minus, RotateCcw } from "lucide-react";
+import { button } from "@/lib/ui";
 
 // Geographic data for Northern Colorado service areas
 export interface ServiceLocation {
@@ -100,15 +102,35 @@ const INITIAL_ZOOM = 9.4;
 
 export function ServiceAreaMap() {
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<any>(null);
-  const markersRef = useRef<{ [key: string]: any }>({});
+  const mapInstanceRef = useRef<MapLibreMap | null>(null);
+  const markersRef = useRef<Record<string, Marker>>({});
   
   const [selectedLocation, setSelectedLocation] = useState<ServiceLocation>(
     NORTHERN_COLORADO_LOCATIONS[0]
   );
-  const [hoveredLocation, setHoveredLocation] = useState<ServiceLocation | null>(null);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
+
+  // Camera navigation to selected location
+  const focusCity = (loc: ServiceLocation) => {
+    setSelectedLocation(loc);
+
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.flyTo({
+        center: [loc.lng, loc.lat],
+        zoom: loc.isPrimary ? 10.2 : 10.8,
+        speed: 1.2,
+        curve: 1.4,
+        essential: true,
+      });
+    }
+  };
+
+  // Keep the latest handler for marker clicks registered once at init.
+  const focusCityRef = useRef(focusCity);
+  useEffect(() => {
+    focusCityRef.current = focusCity;
+  });
 
   // Initialize MapLibre GL
   useEffect(() => {
@@ -127,7 +149,7 @@ export function ServiceAreaMap() {
 
         // High-contrast, crystal-clear OpenStreetMap basemap
         // Ultra-fast global CDN, zero API keys, fully visible road networks and towns
-        const osmStyle: any = {
+        const osmStyle: StyleSpecification = {
           version: 8,
           sources: {
             "osm-tiles": {
@@ -147,7 +169,7 @@ export function ServiceAreaMap() {
               id: "osm-bg",
               type: "background",
               paint: {
-                "background-color": "#f2efe9",
+                "background-color": "#F3F4F1",
               },
             },
             {
@@ -155,7 +177,9 @@ export function ServiceAreaMap() {
               type: "raster",
               source: "osm-tiles",
               paint: {
-                "raster-opacity": 0.95,
+                "raster-opacity": 1,
+                "raster-saturation": -0.65,
+                "raster-contrast": -0.05,
                 "raster-fade-duration": 0,
               },
             },
@@ -207,7 +231,7 @@ export function ServiceAreaMap() {
           if (!map.getSource("hub-connections")) {
             // Add GeoJSON for subtle decorative connecting lines between Loveland HQ and other cities
             const hub = NORTHERN_COLORADO_LOCATIONS[0];
-            const linesGeoJson: any = {
+            const linesGeoJson: FeatureCollection<LineString> = {
               type: "FeatureCollection",
               features: NORTHERN_COLORADO_LOCATIONS.filter((l) => !l.isPrimary).map((loc) => ({
                 type: "Feature",
@@ -236,9 +260,9 @@ export function ServiceAreaMap() {
               source: "hub-connections",
               paint: {
                 "line-color": "#A45A2A",
-                "line-width": 4,
-                "line-opacity": 0.35,
-                "line-blur": 2,
+                "line-width": 5,
+                "line-opacity": 0.15,
+                "line-blur": 1,
               },
             });
 
@@ -248,8 +272,8 @@ export function ServiceAreaMap() {
               type: "line",
               source: "hub-connections",
               paint: {
-                "line-color": "#E08A56",
-                "line-width": 2,
+                "line-color": "#A45A2A",
+                "line-width": 1.5,
                 "line-opacity": 0.9,
                 "line-dasharray": [2, 3],
               },
@@ -267,53 +291,23 @@ export function ServiceAreaMap() {
           // Add custom HTML Markers for each city
           NORTHERN_COLORADO_LOCATIONS.forEach((loc) => {
             const el = document.createElement("button");
-            el.className = "lima-marker group relative cursor-pointer focus:outline-none";
-            el.setAttribute("aria-label", `Select ${loc.city}, CO service hub`);
+            el.className = "lima-marker relative cursor-pointer";
+            el.setAttribute("aria-label", `Show ${loc.city}, CO`);
             el.setAttribute("type", "button");
 
-            // Marker visual markup
-            if (loc.isPrimary) {
-              // Loveland HQ Marker
-              el.innerHTML = `
-                <div class="relative flex items-center justify-center">
-                  <!-- Pulsing halo -->
-                  <span class="absolute w-10 h-10 -top-2.5 -left-2.5 rounded-full bg-[#A45A2A]/30 animate-ping pointer-events-none"></span>
-                  <!-- Outer Badge Ring -->
-                  <div class="w-7 h-7 rounded-full bg-[#1F302B] border-2 border-[#A45A2A] shadow-lg flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#A45A2A]"></span>
-                  </div>
-                  <!-- Floating Label -->
-                  <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1F302B]/95 text-[#F8F6F0] text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded border border-[#A45A2A]/40 shadow-md pointer-events-none">
-                    ${loc.city} <span class="text-[#A45A2A] font-bold">HQ</span>
-                  </div>
-                </div>
-              `;
-            } else {
-              // Surrounding Cities Markers
-              el.innerHTML = `
-                <div class="relative flex items-center justify-center">
-                  <!-- Outer Dot -->
-                  <div class="w-5 h-5 rounded-full bg-[#1F302B]/90 border-2 border-[#A45A2A]/80 shadow-md flex items-center justify-center transition-all duration-300 group-hover:scale-125 group-hover:border-[#F8F6F0]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#F8F6F0]"></span>
-                  </div>
-                  <!-- Compact Hover/Active Label -->
-                  <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1F302B]/90 text-[#F8F6F0] text-[9px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded border border-white/10 shadow-sm transition-opacity pointer-events-none">
-                    ${loc.city}
-                  </div>
-                </div>
-              `;
-            }
+            // Marker: square survey pin + label
+            const size = loc.isPrimary ? "w-4 h-4 bg-cedar" : "w-3 h-3 bg-forest";
+            el.innerHTML = `
+              <span class="relative flex flex-col items-center">
+                <span class="block ${size} border-2 border-white shadow-sm"></span>
+                <span class="absolute top-5 whitespace-nowrap bg-white/95 px-1.5 py-0.5 text-[12px] font-semibold text-forest border border-line">
+                  ${loc.city}${loc.isPrimary ? " (home base)" : ""}
+                </span>
+              </span>
+            `;
 
             el.addEventListener("click", () => {
-              focusCity(loc);
-            });
-
-            el.addEventListener("mouseenter", () => {
-              setHoveredLocation(loc);
-            });
-
-            el.addEventListener("mouseleave", () => {
-              setHoveredLocation(null);
+              focusCityRef.current(loc);
             });
 
             const marker = new maplibregl.Marker({
@@ -327,10 +321,10 @@ export function ServiceAreaMap() {
           });
 
         mapInstanceRef.current = map;
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("MapLibre GL failed to initialize:", err);
         if (isMounted) {
-          setMapError("Unable to load WebGL map. Displaying regional coverage view.");
+          setMapError("The map could not load on this device. Pick your town below.");
         }
       }
     }
@@ -346,23 +340,8 @@ export function ServiceAreaMap() {
     };
   }, []);
 
-  // Camera navigation to selected location
-  const focusCity = useCallback((loc: ServiceLocation) => {
-    setSelectedLocation(loc);
-
-    if (mapInstanceRef.current) {
-      mapInstanceRef.current.flyTo({
-        center: [loc.lng, loc.lat],
-        zoom: loc.isPrimary ? 10.2 : 10.8,
-        speed: 1.2,
-        curve: 1.4,
-        essential: true,
-      });
-    }
-  }, []);
-
   // Reset to initial geographic overview
-  const resetView = useCallback(() => {
+  const resetView = () => {
     setSelectedLocation(NORTHERN_COLORADO_LOCATIONS[0]);
     if (mapInstanceRef.current) {
       mapInstanceRef.current.flyTo({
@@ -373,7 +352,7 @@ export function ServiceAreaMap() {
         essential: true,
       });
     }
-  }, []);
+  };
 
   const handleRequestService = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -386,7 +365,7 @@ export function ServiceAreaMap() {
       );
 
       // Smooth scroll to contact/quote section
-      const contactEl = document.getElementById("contact");
+      const contactEl = document.getElementById("quote");
       if (contactEl) {
         contactEl.scrollIntoView({ behavior: "smooth" });
       }
@@ -413,179 +392,71 @@ export function ServiceAreaMap() {
     }
   };
 
+  const distanceLine = selectedLocation.isPrimary
+    ? "Our home base"
+    : `${selectedLocation.distanceFromHub} ${selectedLocation.direction.toLowerCase()} of Loveland`;
+
   return (
-    <div className="w-full flex flex-col gap-4">
-      {/* 1. MAP CANVAS CONTAINER */}
-      <div className="relative w-full h-[500px] sm:h-[540px] lg:h-[580px] rounded-2xl overflow-hidden bg-[#0e1016] border border-[#2D443D] shadow-2xl">
-        
-        {/* Map Canvas - High-contrast architectural OpenStreetMap basemap */}
-        <div 
-          ref={mapContainerRef} 
-          className="absolute inset-0 w-full h-full [&_.maplibregl-canvas]:filter [&_.maplibregl-canvas]:invert-[94%] [&_.maplibregl-canvas]:hue-rotate-[180deg] [&_.maplibregl-canvas]:brightness-[88%] [&_.maplibregl-canvas]:contrast-[122%] [&_.maplibregl-canvas]:saturate-[70%]"
-        />
+    <div className="flex w-full flex-col gap-4">
+      <div className="relative h-[440px] w-full overflow-hidden border border-line bg-snow sm:h-[520px]">
+        <div ref={mapContainerRef} className="absolute inset-0 h-full w-full" />
 
-        {/* Loading state skeleton */}
         {!isMapLoaded && !mapError && (
-          <div className="absolute inset-0 bg-[#14221D] flex flex-col items-center justify-center gap-3 z-30 text-[#F8F6F0]">
-            <div className="w-10 h-10 rounded-full border-2 border-[#A45A2A] border-t-transparent animate-spin" />
-            <span className="text-xs font-mono uppercase tracking-widest text-[#F8F6F0]/80">
-              Loading Northern Colorado Cartography...
-            </span>
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-snow text-granite">
+            Loading map…
           </div>
         )}
 
-        {/* Fallback view if WebGL is unavailable */}
         {mapError && (
-          <div className="absolute inset-0 bg-[#14221D] p-6 flex flex-col justify-between z-30 text-white">
-            <div className="space-y-2">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A45A2A]">
-                Regional Coverage
-              </span>
-              <h3 className="text-xl font-bold">Northern Colorado Exterior Services</h3>
-              <p className="text-white/70 text-xs">{mapError}</p>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              {NORTHERN_COLORADO_LOCATIONS.map((loc) => (
-                <button
-                  key={loc.id}
-                  onClick={() => setSelectedLocation(loc)}
-                  className={`p-3 rounded-lg text-left border text-xs transition-colors ${
-                    selectedLocation.id === loc.id
-                      ? "bg-[#1F302B] border-[#A45A2A] text-white"
-                      : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"
-                  }`}
-                >
-                  <div className="font-bold">{loc.city}, CO</div>
-                  <div className="text-[10px] text-white/60">{loc.note}</div>
-                </button>
-              ))}
-            </div>
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-snow p-6 text-center text-granite">
+            {mapError}
           </div>
         )}
 
-        {/* 2. MINIMALIST LIQUID-GLASS LOCATION OVERLAY */}
-        <div className="absolute top-5 left-5 z-20 pointer-events-auto">
-          <div className="bg-[#14201C]/50 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 text-white shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300 min-w-[210px] sm:min-w-[250px] flex flex-col gap-3.5">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E08A56] animate-pulse shrink-0 shadow-[0_0_8px_#E08A56]" />
-                <h3 className="text-xl sm:text-2xl font-light tracking-tight text-white leading-none">
-                  {selectedLocation.city}
-                  <span className="text-xs font-mono font-normal text-white/50 ml-1.5 uppercase">
-                    {selectedLocation.state}
-                  </span>
-                </h3>
-              </div>
-              {selectedLocation.isPrimary && (
-                <span className="text-[10px] font-mono uppercase tracking-wider font-bold bg-[#A45A2A]/90 text-white px-2 py-0.5 rounded-full border border-white/15 shadow-sm">
-                  HQ
-                </span>
-              )}
-            </div>
-
-            {/* Premium Frosted Liquid-Glass Request Button */}
-            <a
-              href="#contact"
-              onClick={handleRequestService}
-              className="group relative overflow-hidden inline-flex items-center justify-center w-full gap-2 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 active:bg-white/15 backdrop-blur-md border border-white/25 hover:border-white/45 shadow-[0_4px_20px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-            >
-              {/* Subtle top specular glass light */}
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />
-              <span>Request Service</span>
-              <Navigation className="w-3.5 h-3.5 text-[#E08A56] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          </div>
+        {/* Selected town card */}
+        <div className="absolute left-3 top-3 z-20 w-[min(300px,calc(100%-4.5rem))] border border-line bg-paper p-4 sm:left-5 sm:top-5 sm:p-5">
+          <p className="text-sm font-semibold text-granite" aria-live="polite">
+            {distanceLine}
+          </p>
+          <p className="font-display mt-1 text-[32px] text-forest">
+            {selectedLocation.city}, {selectedLocation.state}
+          </p>
+          <a href="#quote" onClick={handleRequestService} className={`${button("primary")} mt-4 w-full`}>
+            Request service in {selectedLocation.city}
+          </a>
         </div>
 
-        {/* 3. MINIMAL MAP CONTROLS (Top Right) */}
-        <div className="absolute top-4 right-4 z-20 flex flex-col gap-1.5 pointer-events-auto">
-          <button
-            onClick={zoomIn}
-            type="button"
-            aria-label="Zoom in map"
-            className="w-8 h-8 rounded-lg bg-[#1F302B]/90 hover:bg-[#1F302B] backdrop-blur-md border border-[#2D443D] text-[#F8F6F0] flex items-center justify-center transition-colors shadow-md hover:border-[#A45A2A] cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
+        {/* Map controls */}
+        <div className="absolute right-3 top-3 z-20 flex flex-col border border-line bg-paper sm:right-5 sm:top-5">
+          <button onClick={zoomIn} type="button" aria-label="Zoom in" className="flex h-11 w-11 items-center justify-center text-forest hover:bg-snow">
+            <Plus aria-hidden="true" className="h-4 w-4" />
           </button>
-          <button
-            onClick={zoomOut}
-            type="button"
-            aria-label="Zoom out map"
-            className="w-8 h-8 rounded-lg bg-[#1F302B]/90 hover:bg-[#1F302B] backdrop-blur-md border border-[#2D443D] text-[#F8F6F0] flex items-center justify-center transition-colors shadow-md hover:border-[#A45A2A] cursor-pointer"
-          >
-            <Minus className="w-4 h-4" />
+          <button onClick={zoomOut} type="button" aria-label="Zoom out" className="flex h-11 w-11 items-center justify-center border-t border-line text-forest hover:bg-snow">
+            <Minus aria-hidden="true" className="h-4 w-4" />
           </button>
-          <button
-            onClick={resetView}
-            type="button"
-            aria-label="Reset map to Northern Colorado overview"
-            title="Reset overview"
-            className="w-8 h-8 rounded-lg bg-[#1F302B]/90 hover:bg-[#1F302B] backdrop-blur-md border border-[#2D443D] text-[#F8F6F0] flex items-center justify-center transition-colors shadow-md hover:border-[#A45A2A] cursor-pointer mt-1"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
+          <button onClick={resetView} type="button" aria-label="Show the whole service area" className="flex h-11 w-11 items-center justify-center border-t border-line text-forest hover:bg-snow">
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
           </button>
         </div>
-
-        {/* 4. NORTH COMPASS BADGE (Bottom Left) */}
-        <div className="absolute bottom-3 left-4 z-20 pointer-events-none hidden sm:flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase text-white/50 bg-[#1F302B]/80 backdrop-blur-xs px-2.5 py-1 rounded-md border border-white/5">
-          <Compass className="w-3.5 h-3.5 text-[#A45A2A]" />
-          <span>North Colorado Basin</span>
-        </div>
-
       </div>
 
-      {/* 5. ACCESSIBLE CITY SELECTION CHIPS (Below Map) */}
-      <div 
-        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"
-        role="tablist"
-        aria-label="Northern Colorado Service Locations"
-      >
+      <div role="group" aria-label="Towns we serve" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {NORTHERN_COLORADO_LOCATIONS.map((loc) => {
           const isSelected = selectedLocation.id === loc.id;
           return (
             <button
               key={loc.id}
-              role="tab"
-              aria-selected={isSelected}
+              type="button"
+              aria-pressed={isSelected}
               onClick={() => focusCity(loc)}
-              className={`p-3 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
-                isSelected
-                  ? "bg-[#1F302B] text-white border-[#1F302B] shadow-md"
-                  : "bg-white text-neutral-800 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50"
+              className={`flex min-h-16 flex-col justify-center rounded-[2px] border px-4 py-3 text-left transition-colors ${
+                isSelected ? "border-forest bg-forest text-paper" : "border-line bg-paper text-forest hover:border-forest"
               }`}
             >
-              <div className="flex items-center justify-between w-full mb-1">
-                <MapPin
-                  className={`w-3.5 h-3.5 ${
-                    isSelected
-                      ? "text-white/80"
-                      : loc.isPrimary
-                      ? "text-[#A45A2A]"
-                      : "text-neutral-400"
-                  }`}
-                />
-                {loc.isPrimary && (
-                  <span
-                    className={`text-[9px] font-mono uppercase tracking-wider font-bold px-1.5 py-0.2 rounded ${
-                      isSelected
-                        ? "bg-white/20 text-white"
-                        : "bg-[#1F302B] text-white"
-                    }`}
-                  >
-                    HQ
-                  </span>
-                )}
-              </div>
-              <div className="font-extrabold text-xs sm:text-sm tracking-tight truncate">
-                {loc.city}
-              </div>
-              <div
-                className={`text-[10px] mt-0.5 truncate ${
-                  isSelected ? "text-white/70" : "text-neutral-500"
-                }`}
-              >
-                {loc.isPrimary ? "Primary Hub" : loc.distanceFromHub}
-              </div>
+              <span className="font-semibold">{loc.city}</span>
+              <span className={`text-sm ${isSelected ? "text-paper/75" : "text-granite"}`}>
+                {loc.isPrimary ? "Home base" : loc.distanceFromHub}
+              </span>
             </button>
           );
         })}
