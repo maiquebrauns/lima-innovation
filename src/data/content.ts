@@ -39,10 +39,7 @@ export interface ProjectItem {
   gallery?: string[];
   features?: string[];
   year?: string;
-  area?: string;
   scope?: string;
-  timeline?: string;
-  budgetStatus?: string;
 }
 
 export interface ProjectGalleryItem {
@@ -54,102 +51,133 @@ export interface ProjectGalleryItem {
   location: string;
 }
 
-export const ALL_PROJECT_GALLERY_IMAGES: ProjectGalleryItem[] = [
+export type ServiceId = "windows" | "doors" | "siding" | "decks";
+
+export interface RecentJob {
+  id: number;
+  src: string;
+  alt: string;
+  title: string;
+  location: string;
+  service: ServiceId;
+}
+
+/** Real job-site photos taken by the Lima Innovations crew. */
+export const RECENT_JOBS: RecentJob[] = [
   {
     id: 1,
     src: "/images/house5.jpg",
     alt: "Mountain estate transformation in Northern Colorado",
     title: "Mountain Estate Transformation",
-    tag: "Multi-Level Residence",
     location: "Northern Colorado",
+    service: "siding",
   },
   {
     id: 2,
     src: "/images/door-1.jpg",
     alt: "Architectural Craftsman entry doors with brick arch",
     title: "Craftsman Grand Entryway",
-    tag: "Custom Double Doors",
     location: "Loveland, CO",
+    service: "doors",
   },
   {
     id: 3,
     src: "/images/house2-1.jpg",
     alt: "Modern dark siding renovation with covered entry deck and pergola",
     title: "Modern Dark Siding & Deck",
-    tag: "Siding & Covered Deck",
     location: "Fort Collins, CO",
+    service: "siding",
   },
   {
     id: 4,
     src: "/images/house7.jpg",
     alt: "Architectural light lap siding with patio terrace and windows",
     title: "Architectural Lap Siding & Windows",
-    tag: "Exterior Renovation",
     location: "Windsor, CO",
+    service: "siding",
   },
   {
     id: 5,
     src: "/images/door-2.jpg",
     alt: "Artisan dual entry doors with decorative stained glass interior view",
     title: "Artisan Dual Entry Doors",
-    tag: "Interior Glass Detailing",
     location: "Estes Park, CO",
+    service: "doors",
   },
   {
     id: 6,
     src: "/images/house3-1.jpg",
     alt: "High-performance Anlin energy-saving windows with fresh siding",
     title: "High-Performance Window Wall",
-    tag: "Energy Glazing & Siding",
     location: "Berthoud, CO",
+    service: "windows",
   },
   {
     id: 7,
     src: "/images/house2-3.jpg",
     alt: "Contemporary alpine residence with vertical dark architectural cladding and deck",
     title: "Alpine Architectural Cladding",
-    tag: "Mountain Modern",
     location: "Northern Colorado",
+    service: "siding",
   },
   {
     id: 8,
     src: "/images/house4-1.jpg",
     alt: "Two-story horizontal lap siding and window installation in Colorado pines",
     title: "Two-Story Alpine Siding",
-    tag: "All-Weather Lap Siding",
     location: "Red Feather Lakes, CO",
+    service: "siding",
   },
   {
     id: 9,
     src: "/images/windows.jpg",
     alt: "Custom replacement interior window overlooking mountain views",
     title: "Panoramic Window Replacement",
-    tag: "Custom Frame Glazing",
     location: "Loveland, CO",
+    service: "windows",
   },
   {
     id: 10,
     src: "/images/house6-1.jpg",
     alt: "Complete exterior siding and crisp white trim modernization",
     title: "Exterior Siding & Trim Modernization",
-    tag: "Full Facade Update",
     location: "Longmont, CO",
+    service: "siding",
   },
   {
     id: 11,
     src: "/images/house2-2.jpg",
     alt: "Detail of vertical board-and-batten dark siding and entry terrace",
     title: "Vertical Board-and-Batten & Terrace",
-    tag: "Architectural Detailing",
     location: "Fort Collins, CO",
+    service: "siding",
   },
   {
     id: 12,
     src: "/images/house6-2.jpg",
     alt: "Residential siding transformation with stone pathway",
     title: "Curb Appeal Exterior Transformation",
-    tag: "Complete Exterior Upgrade",
     location: "Northern Colorado",
+    service: "siding",
+  },
+];
+
+export const PROCESS_STEPS: { title: string; body: string }[] = [
+  {
+    title: "Call or request a quote",
+    body: "Tell us what you want to change. We reply within one business day.",
+  },
+  {
+    title: "On-site measure and written quote",
+    body: "We visit, measure, talk through options and leave you a clear written quote.",
+  },
+  {
+    title: "Installation",
+    body: "Our crew installs, keeps the site tidy and keeps you posted as work moves.",
+  },
+  {
+    title: "Final walkthrough",
+    body: "We walk the finished work with you and fix anything that isn't right.",
   },
 ];
 
@@ -371,7 +399,7 @@ export const LIMA_CONFIG = {
     tagline: "Quality Exterior Improvements. Built to Last.",
     primaryLocation: "Loveland, Colorado",
     region: "Northern Colorado",
-    phone: "970 7751830",
+    phone: "(970) 775-1830",
     phoneHref: "tel:+19707751830",
     email: "magiollilima@hotmail.com",
     emailHref: "mailto:magiollilima@hotmail.com",
@@ -651,8 +679,7 @@ export const LIMA_CONFIG = {
       features: [
         "Argon-insulated triple-pane glass",
         "Concealed heavy-duty weatherstripping",
-        "Architectural matte black composite frames",
-        "Lifetime structural warranty"
+        "Architectural matte black composite frames"
       ],
       gallery: [
         "/assets/images/project-1.jpg",
@@ -660,10 +687,7 @@ export const LIMA_CONFIG = {
         "/assets/images/service-windows.jpg"
       ],
       year: "2024",
-      area: "2,400 SQ FT",
       scope: "LOW-E TRIPLE PANE",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 2,
@@ -687,10 +711,7 @@ export const LIMA_CONFIG = {
         "/assets/images/service-doors.jpg"
       ],
       year: "2024",
-      area: "CUSTOM ENTRY",
       scope: "FIBERGLASS MULTI-LOCK",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 3,
@@ -753,10 +774,7 @@ export const LIMA_CONFIG = {
         "/assets/images/siding-nova.jpg"
       ],
       year: "2024",
-      area: "3,850 SQ FT",
       scope: "HARDIEWRAP & CEDAR TRIM",
-      timeline: "-4 DAYS",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 4,
@@ -780,10 +798,7 @@ export const LIMA_CONFIG = {
         "/assets/images/project-6.jpg"
       ],
       year: "2024",
-      area: "950 SQ FT",
       scope: "STRUCTURAL GLULAM & CABLE",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 5,
@@ -807,10 +822,7 @@ export const LIMA_CONFIG = {
         "/assets/images/project-1.jpg"
       ],
       year: "2024",
-      area: "2,100 SQ FT",
       scope: "DUAL-SASH RETROFIT",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 6,
@@ -834,10 +846,7 @@ export const LIMA_CONFIG = {
         "/assets/images/project-5.jpg"
       ],
       year: "2025",
-      area: "OPEN-AIR LIVING",
       scope: "3-PANEL MULTI-SLIDE",
-      timeline: "ON SCHEDULE",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 7,
@@ -861,10 +870,7 @@ export const LIMA_CONFIG = {
         "/assets/images/project-2.jpg"
       ],
       year: "2024",
-      area: "4,100 SQ FT",
       scope: "RED CEDAR & ACCENT PANELS",
-      timeline: "+2 DAYS",
-      budgetStatus: "ON TARGET"
     },
     {
       id: 8,
@@ -876,7 +882,7 @@ export const LIMA_CONFIG = {
       image: "/assets/images/project-6.jpg",
       altText: "Finished composite deck with integrated railings in Loveland, CO",
       description: "UV-stabilized composite deck build with concealed fasteners and modern safety railing system.",
-      longDescription: "Zero-splinter, zero-stain composite decking engineered for heavy use and high-altitude Colorado sun. Resists mold, rot, scratching, and fading with a 30-year manufacturer warranty.",
+      longDescription: "Zero-splinter, zero-stain composite decking engineered for heavy use and high-altitude Colorado sun. Resists mold, rot, scratching, and fading.",
       features: [
         "Capped polymer composite core",
         "Grooved board profiles with hidden clips",
@@ -888,10 +894,7 @@ export const LIMA_CONFIG = {
         "/assets/images/service-decks.jpg"
       ],
       year: "2024",
-      area: "1,200 SQ FT",
       scope: "CAPPED POLYMER DECKING",
-      timeline: "-3 DAYS",
-      budgetStatus: "ON TARGET"
     }
   ] as ProjectItem[]
 };

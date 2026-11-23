@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { ServiceItem, LIMA_CONFIG, SERVICE_GALLERY_IMAGES, ALL_PROJECT_GALLERY_IMAGES } from "@/data/content";
+import { ServiceItem, LIMA_CONFIG, SERVICE_GALLERY_IMAGES } from "@/data/content";
 import { CleanServiceQuoteForm } from "@/components/CleanServiceQuoteForm";
 
 interface SpatialGlassCard {
@@ -37,7 +37,7 @@ export function ServiceDetailExperience({ service }: ServiceDetailExperienceProp
 
   const galleryItems =
     SERVICE_GALLERY_IMAGES[service.id] ||
-    ALL_PROJECT_GALLERY_IMAGES.slice(0, 6);
+    [];
 
   const handleCardSelect = (idx: number) => {
     setActiveGalleryIdx(idx);

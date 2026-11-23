@@ -1,34 +1,53 @@
-import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LIMA_CONFIG } from "@/data/content";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${LIMA_CONFIG.company.brandName} ${LIMA_CONFIG.company.brandSuffix} | Exterior Improvements in Loveland, CO`,
+  title: "Lima Innovations | Windows, doors, siding and decks in Loveland, CO",
   description:
-    "Premier installation and replacement of windows, doors, siding, and custom decks in Loveland and Northern Colorado. Built for high performance and lasting durability.",
+    "Loveland-based exterior contractor installing windows, doors, siding and decks across Northern Colorado. Free on-site estimates.",
   keywords: [
     "window installation Loveland CO",
-    "doors replacement Colorado",
-    "siding contractors Northern Colorado",
-    "deck builders Loveland",
+    "door replacement Northern Colorado",
+    "siding contractor Loveland",
+    "deck builder Northern Colorado",
     "Lima Innovations",
   ],
   icons: {
     icon: "/assets/images/favicon.svg",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1F302B",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: LIMA_CONFIG.company.legalName,
+  telephone: "+1-970-775-1830",
+  email: LIMA_CONFIG.company.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Loveland",
+    addressRegion: "CO",
+    addressCountry: "US",
+  },
+  areaServed: LIMA_CONFIG.serviceAreas.map((a) => ({
+    "@type": "City",
+    name: `${a.city}, ${a.state}`,
+  })),
 };
 
 export default function RootLayout({
@@ -37,10 +56,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable} scroll-smooth`}>
-      <body className="min-h-screen flex flex-col bg-[#F8F6F0] text-[#1E2322] font-sans antialiased selection:bg-[#A45A2A] selection:text-white">
+    <html lang="en" data-scroll-behavior="smooth" className={archivo.variable}>
+      <body className="min-h-screen flex flex-col">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
