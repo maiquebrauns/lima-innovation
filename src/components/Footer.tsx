@@ -8,7 +8,7 @@ const COMPANY_LINKS = [
   { href: "/#projects", label: "Projects" },
   { href: "/#process", label: "How it works" },
   { href: "/#service-area", label: "Service area" },
-  { href: "/#quote", label: "Get a free quote" },
+  { href: "#quote", label: "Get a free quote" },
 ];
 
 const linkClass = "inline-flex min-h-11 items-center text-paper/85 underline-offset-4 hover:text-paper hover:underline sm:min-h-9";

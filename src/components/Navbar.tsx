@@ -112,26 +112,6 @@ export function Navbar() {
     };
   }, [servicesOpen]);
 
-  // Smooth in-page scrolling for "#x" and "/#x" links while on the home page.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const link = (e.target as HTMLElement).closest("a");
-      const href = link?.getAttribute("href");
-      if (!href) return;
-      const isHash = href.startsWith("#") || (href.startsWith("/#") && window.location.pathname === "/");
-      if (!isHash) return;
-      const el = document.getElementById(href.replace(/^\/?#/, ""));
-      if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.pushState(null, "", href.replace(/^\//, ""));
-      setMenuOpen(false);
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
-
   // Arriving on the home page with a hash from another route.
   useEffect(() => {
     if (!isHome || !window.location.hash) return;
@@ -143,6 +123,14 @@ export function Navbar() {
   }, [isHome]);
 
   const light = isHome && overHero && !menuOpen;
+  // Every content page has its own #quote form (pre-filled for that service/project).
+  const hasLocalQuote = isHome || pathname.startsWith("/services") || pathname.startsWith("/projects");
+  const quoteHref = hasLocalQuote ? "#quote" : "/#quote";
+  // Release the scroll lock synchronously so the link's own scroll-to-anchor can run.
+  const closeMenu = () => {
+    document.body.style.overflow = "";
+    setMenuOpen(false);
+  };
   const linkColor = light ? "text-paper hover:text-paper/75" : "text-forest hover:text-cedar";
 
   return (
@@ -227,7 +215,7 @@ export function Navbar() {
               <Phone aria-hidden="true" className="h-4 w-4 text-cedar" />
               {phone}
             </a>
-            <Link href="/#quote" className={button("primary")}>
+            <Link href={quoteHref} className={button("primary")}>
               Get a free quote
             </Link>
           </div>
@@ -284,14 +272,14 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!menuOpen}
-        className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto overscroll-contain bg-paper lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto overscroll-contain bg-paper lg:hidden"
       >
         <nav aria-label="Mobile" className={`${container} flex min-h-full flex-col py-6`}>
           <p className="text-sm font-semibold text-granite">Services</p>
           <ul className="mt-2 border-t border-line">
             {LIMA_CONFIG.services.map((s) => (
               <li key={s.id} className="border-b border-line">
-                <Link href={`/services/${s.id}`} className="flex min-h-14 items-center justify-between font-display text-[28px] text-forest">
+                <Link href={`/services/${s.id}`} onClick={closeMenu} className="flex min-h-14 items-center justify-between font-display text-[28px] text-forest">
                   {s.title}
                   <span className="text-sm font-normal text-granite [font-stretch:100%]">{s.categoryTag}</span>
                 </Link>
@@ -301,17 +289,17 @@ export function Navbar() {
           <ul className="mt-6">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="flex min-h-12 items-center text-lg font-semibold text-forest">
+                <Link href={l.href} onClick={closeMenu} className="flex min-h-12 items-center text-lg font-semibold text-forest">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
           <div className="mt-auto flex flex-col gap-3 pt-8">
-            <Link href="/#quote" className={`${button("primary", "lg")} w-full`}>
+            <Link href={quoteHref} onClick={closeMenu} className={`${button("primary", "lg")} w-full`}>
               Get a free quote
             </Link>
-            <a href={phoneHref} className={`${button("secondary", "lg")} w-full tabular-nums`}>
+            <a href={phoneHref} onClick={closeMenu} className={`${button("secondary", "lg")} w-full tabular-nums`}>
               <Phone aria-hidden="true" className="h-4 w-4" />
               Call {phone}
             </a>

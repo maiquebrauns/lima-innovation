@@ -108,8 +108,25 @@ export function ProjectDetailExperience({ project }: ProjectDetailProps) {
         </div>
       </section>
 
+      {steps.length > 0 && (
+        <section aria-labelledby="stages-title" className="bg-paper py-16 sm:py-24">
+          <div className={container}>
+            <SectionHeader id="stages-title" title="How the work came together" measure={`${steps.length} stages`} />
+            <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {steps.map((s, i) => (
+                <li key={s.title} className="border-t border-forest/40 pt-6">
+                  <span className="font-display block text-[48px] leading-none text-cedar">{i + 1}</span>
+                  <h3 className="font-display mt-4 text-[24px] text-forest">{s.title}</h3>
+                  <p className="mt-3 text-[16px] text-granite">{s.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {project.gallery && project.gallery.length > 0 && (
-        <section aria-labelledby="photos-title" className="bg-paper py-16 sm:py-24">
+        <section aria-labelledby="photos-title" className={`${steps.length > 0 ? "bg-snow" : "bg-paper"} py-16 sm:py-24`}>
           <div className={container}>
             <SectionHeader
               id="photos-title"

@@ -24,15 +24,24 @@ interface ScrollVideoStageProps {
 
 /**
  * Scroll-scrubbed installation footage with the current step docked over it
- * and a dimension line tracking progress. Renders nothing under reduced motion;
- * pages always render the same steps as a list elsewhere.
+ * and a dimension line tracking progress. Under reduced motion it shows the
+ * poster as a still image; pages render the steps as a list next to it.
  */
 export function ScrollVideoStage({ src, mobileSrc, poster, steps, topOffset = 72, label }: ScrollVideoStageProps) {
   const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const { progress, ready, reducedMotion } = useScrollVideo({ containerRef, videoRef, src, mobileSrc });
 
-  if (reducedMotion) return null;
+  if (reducedMotion) {
+    if (!poster) return null;
+    return (
+      <div className={container}>
+        <div className="relative aspect-[16/9] overflow-hidden bg-line">
+          <Image src={poster} alt={label} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />
+        </div>
+      </div>
+    );
+  }
 
   const found = steps.findIndex((s) => progress >= s.start && progress < s.end);
   const activeIdx = found !== -1 ? found : progress >= 1 ? steps.length - 1 : 0;
