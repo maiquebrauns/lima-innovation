@@ -372,7 +372,7 @@ export function ServiceAreaMap() {
 
       // Smooth focus on city input
       setTimeout(() => {
-        const cityInput = document.getElementById("quote-city-input") as HTMLInputElement;
+        const cityInput = document.getElementById("quote-city") as HTMLInputElement;
         if (cityInput) {
           cityInput.focus();
         }

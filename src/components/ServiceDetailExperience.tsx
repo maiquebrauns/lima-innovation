@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { ServiceItem, LIMA_CONFIG, SERVICE_GALLERY_IMAGES } from "@/data/content";
-import { CleanServiceQuoteForm } from "@/components/CleanServiceQuoteForm";
+import { QuoteForm } from "@/components/QuoteForm";
 
 interface SpatialGlassCard {
   id: string;
@@ -736,7 +736,7 @@ export function ServiceDetailExperience({ service }: ServiceDetailExperienceProp
       </section>
 
       {/* 4. CLEAN REDUCED QUOTE FORM SECTION */}
-      <CleanServiceQuoteForm serviceId={service.id} serviceTitle={service.title} />
+      <QuoteForm defaultService={service.id} />
     </div>
   );
 }

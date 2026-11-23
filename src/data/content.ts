@@ -406,7 +406,7 @@ export const LIMA_CONFIG = {
     email: "magiollilima@hotmail.com",
     emailHref: "mailto:magiollilima@hotmail.com",
     address: "Loveland, Colorado",
-    businessHours: "Mon - Sat: 8:00 AM - 6:00 PM",
+    businessHours: "Monday to Saturday, 8 am to 6 pm",
     licenseInfo: "Licensed & Fully Insured",
   },
 

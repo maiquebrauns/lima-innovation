@@ -13,6 +13,7 @@
   --color-ink: #18211e;
   --color-granite: #5b625e;
   --color-line: #d3d7d1;
+  --color-error: #b3261e;
 
   --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
 }

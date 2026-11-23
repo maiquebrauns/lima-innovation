@@ -8,7 +8,7 @@ import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ServiceAreaMap } from "@/components/ServiceAreaMap";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { QuoteSection } from "@/components/QuoteSection";
+import { QuoteForm } from "@/components/QuoteForm";
 import { container } from "@/lib/ui";
 
 export default function HomePage() {
@@ -43,7 +43,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <QuoteSection />
+      <QuoteForm />
     </>
   );
 }
