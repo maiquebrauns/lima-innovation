@@ -1,7 +1,21 @@
-import { redirect } from "next/navigation";
-import { LIMA_CONFIG } from "@/data/content";
+import React from "react";
+import type { Metadata } from "next";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { ProcessSection } from "@/components/home/ProcessSection";
+import { QuoteForm } from "@/components/QuoteForm";
+
+export const metadata: Metadata = {
+  title: "Exterior services | Lima Innovations",
+  description:
+    "Window, door, siding and deck installation across Loveland and Northern Colorado. Free on-site estimates.",
+};
 
 export default function ServicesIndexPage() {
-  const firstServiceId = LIMA_CONFIG.services[0]?.id || "windows";
-  redirect(`/services/${firstServiceId}`);
+  return (
+    <div className="pt-[72px]">
+      <ServicesSection as="h1" title="Exterior services" />
+      <ProcessSection />
+      <QuoteForm />
+    </div>
+  );
 }

@@ -19,10 +19,10 @@ interface ServicePageProps {
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const service = LIMA_CONFIG.services.find((s) => s.id === resolvedParams.serviceId);
-  if (!service) return { title: "Service Not Found | Lima Innovations" };
+  if (!service) return { title: "Service not found | Lima Innovations" };
 
   return {
-    title: `${service.title} | ${LIMA_CONFIG.company.brandName}`,
+    title: `${service.title} | Lima Innovations`,
     description: service.shortDesc,
   };
 }
