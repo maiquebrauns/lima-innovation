@@ -97,8 +97,16 @@ export const NORTHERN_COLORADO_LOCATIONS: ServiceLocation[] = [
 ];
 
 // Initial camera center bounding Northern Colorado service zone
-const INITIAL_CENTER: [number, number] = [-104.92, 40.38];
-const INITIAL_ZOOM = 9.4;
+/** Frame that always contains every town we serve, at any screen width. */
+const SERVICE_BOUNDS: [[number, number], [number, number]] = [
+  [-105.16, 40.13],
+  [-104.66, 40.62],
+];
+
+/** On wider screens the town card sits over the map's left side. */
+function mapPadding() {
+  return window.innerWidth >= 640 ? { top: 48, bottom: 48, left: 360, right: 80 } : 32;
+}
 
 export function ServiceAreaMap() {
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -191,9 +199,9 @@ export function ServiceAreaMap() {
         const map = new maplibregl.Map({
           container: mapContainerRef.current,
           style: osmStyle,
-          center: INITIAL_CENTER,
-          zoom: INITIAL_ZOOM,
-          minZoom: 8.5,
+          bounds: SERVICE_BOUNDS,
+          fitBoundsOptions: { padding: mapPadding() },
+          minZoom: 8,
           maxZoom: 13.5,
           maxBounds: [
             [-105.7, 39.8], // Southwest bound (Longmont/Boulder foothills)
@@ -344,13 +352,7 @@ export function ServiceAreaMap() {
   const resetView = () => {
     setSelectedLocation(NORTHERN_COLORADO_LOCATIONS[0]);
     if (mapInstanceRef.current) {
-      mapInstanceRef.current.flyTo({
-        center: INITIAL_CENTER,
-        zoom: INITIAL_ZOOM,
-        speed: 1.2,
-        curve: 1.4,
-        essential: true,
-      });
+      mapInstanceRef.current.fitBounds(SERVICE_BOUNDS, { padding: mapPadding(), duration: 900 });
     }
   };
 
@@ -398,7 +400,8 @@ export function ServiceAreaMap() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="relative h-[440px] w-full overflow-hidden border border-line bg-snow sm:h-[520px]">
+      <div className="relative flex flex-col gap-3 sm:block">
+      <div className="relative h-[360px] w-full overflow-hidden border border-line bg-snow sm:h-[520px]">
         <div ref={mapContainerRef} className="absolute inset-0 h-full w-full" />
 
         {!isMapLoaded && !mapError && (
@@ -413,19 +416,6 @@ export function ServiceAreaMap() {
           </div>
         )}
 
-        {/* Selected town card */}
-        <div className="absolute left-3 top-3 z-20 w-[min(300px,calc(100%-4.5rem))] border border-line bg-paper p-4 sm:left-5 sm:top-5 sm:p-5">
-          <p className="text-sm font-semibold text-granite" aria-live="polite">
-            {distanceLine}
-          </p>
-          <p className="font-display mt-1 text-[32px] text-forest">
-            {selectedLocation.city}, {selectedLocation.state}
-          </p>
-          <a href="#quote" onClick={handleRequestService} className={`${button("primary")} mt-4 w-full`}>
-            Request service in {selectedLocation.city}
-          </a>
-        </div>
-
         {/* Map controls */}
         <div className="absolute right-3 top-3 z-20 flex flex-col border border-line bg-paper sm:right-5 sm:top-5">
           <button onClick={zoomIn} type="button" aria-label="Zoom in" className="flex h-11 w-11 items-center justify-center text-forest hover:bg-snow">
@@ -438,6 +428,21 @@ export function ServiceAreaMap() {
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
           </button>
         </div>
+      </div>
+
+      {/* Selected town card */}
+        <div className="border border-line bg-paper p-4 sm:absolute sm:left-5 sm:top-5 sm:z-20 sm:w-[300px] sm:p-5">
+          <p className="text-sm font-semibold text-granite" aria-live="polite">
+            {distanceLine}
+          </p>
+          <p className="font-display mt-1 text-[28px] text-forest sm:text-[32px]">
+            {selectedLocation.city}, {selectedLocation.state}
+          </p>
+          <a href="#quote" onClick={handleRequestService} className={`${button("primary")} mt-4 w-full`}>
+            Request service in {selectedLocation.city}
+          </a>
+        </div>
+
       </div>
 
       <div role="group" aria-label="Towns we serve" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
