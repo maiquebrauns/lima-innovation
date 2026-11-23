@@ -38,6 +38,7 @@ export interface ProjectItem {
   mobileVideoUrl?: string;
   videoPoster?: string;
   videoCaptions?: { text: string; start: number; end: number }[];
+  roadmap?: RoadmapStep[];
   gallery?: string[];
   features?: string[];
   year?: string;

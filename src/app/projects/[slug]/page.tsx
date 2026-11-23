@@ -19,10 +19,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = LIMA_CONFIG.projects.find((p) => p.slug === slug);
-  if (!project) return { title: "Project Not Found | Lima Innovations" };
+  if (!project) return { title: "Project not found | Lima Innovations" };
 
   return {
-    title: `${project.title} | ${LIMA_CONFIG.company.brandName}`,
+    title: `${project.title} | Lima Innovations`,
     description: project.description,
   };
 }
