@@ -16,6 +16,7 @@ export interface ServiceItem {
   altText: string;
   highlights: string[];
   videoUrl?: string;
+  mobileVideoUrl?: string;
   videoPoster?: string;
   videoCaptions?: { text: string; start: number; end: number }[];
   roadmap?: RoadmapStep[];
@@ -34,6 +35,7 @@ export interface ProjectItem {
   description: string;
   longDescription?: string;
   videoUrl?: string;
+  mobileVideoUrl?: string;
   videoPoster?: string;
   videoCaptions?: { text: string; start: number; end: number }[];
   gallery?: string[];
@@ -427,6 +429,7 @@ export const LIMA_CONFIG = {
       image: "/assets/images/service-windows.jpg",
       altText: "Modern residential window installation showcasing natural mountain light",
       videoUrl: "/assets/videos/windows-install-scroll-v3.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/windows-720.mp4",
       videoPoster: "/assets/videos/windows-install-poster-v3.jpg",
       videoCaptions: [
         { text: "Scaffolding erection and structural masonry opening prep.", start: 0.05, end: 0.28 },
@@ -488,6 +491,7 @@ export const LIMA_CONFIG = {
       image: "/assets/images/service-doors.jpg",
       altText: "Contemporary residential exterior front door with architectural hardware",
       videoUrl: "/assets/videos/doors-scroll-keyint.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/doors-720.mp4",
       videoPoster: "/assets/videos/doors-poster.jpg",
       videoCaptions: [
         { text: "Structural squaring, header reinforcement, and laser leveling.", start: 0.05, end: 0.28 },
@@ -549,6 +553,7 @@ export const LIMA_CONFIG = {
       image: "/assets/images/siding-nova.jpg",
       altText: "Modern dark panel siding renovation with covered entry deck",
       videoUrl: "/videos/facade-renovation.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/siding-720.mp4",
       videoPoster: "/assets/videos/transformation-poster.jpg",
       videoCaptions: [
         { text: "Every transformation starts with a solid foundation.", start: 0.05, end: 0.28 },
@@ -610,6 +615,7 @@ export const LIMA_CONFIG = {
       image: "/assets/images/service-decks.jpg",
       altText: "Beautiful residential outdoor deck with mountain and forest view",
       videoUrl: "/assets/videos/decks-scroll-keyint.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/decks-720.mp4",
       videoPoster: "/assets/videos/decks-poster.jpg",
       videoCaptions: [
         { text: "Precision vertical posts and anchor foundation.", start: 0.05, end: 0.28 },
@@ -725,6 +731,7 @@ export const LIMA_CONFIG = {
       description: "Full exterior siding replacement using premium weather-resistant panels and precision corner miter joints.",
       longDescription: "An end-to-end exterior transformation combining durable fiber cement horizontal lap siding with custom-milled cedar trim accents. Engineered to provide an impenetrable moisture barrier against wind-driven hail, freeze-thaw cycles, and summer sun.",
       videoUrl: "/videos/facade-renovation.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/siding-720.mp4",
       videoPoster: "/assets/videos/transformation-poster.jpg",
       videoCaptions: [
         { text: "Every transformation starts with a solid foundation.", start: 0.05, end: 0.28 },
