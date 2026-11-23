@@ -420,7 +420,7 @@ export const LIMA_CONFIG = {
   services: [
     {
       id: "windows",
-      title: "WINDOWS",
+      title: "Windows",
       categoryTag: "Energy Efficiency & Comfort",
       shortDesc: "Improve your home's comfort, efficiency, and appearance with professionally installed windows.",
       fullDesc: "Colorado's dramatic temperature shifts demand high-performance glazing. We deliver precision window installations featuring advanced low-E glass, heavy-duty insulating frames, and custom architectural fits that lower energy bills and keep your home cozy year-round.",
@@ -481,7 +481,7 @@ export const LIMA_CONFIG = {
     },
     {
       id: "doors",
-      title: "DOORS",
+      title: "Doors",
       categoryTag: "Curb Appeal & Security",
       shortDesc: "Upgrade your home's entrance with durable, stylish, and professionally installed exterior doors.",
       fullDesc: "Your exterior doors are your home's first impression and primary security barrier. We install high-durability fiberglass, steel, and artisan wood entrance doors, patio sliders, and French doors built to resist warping, drafts, and forced entry.",
@@ -542,7 +542,7 @@ export const LIMA_CONFIG = {
     },
     {
       id: "siding",
-      title: "SIDING",
+      title: "Siding",
       categoryTag: "All-Weather Defense",
       shortDesc: "Protect your home from the elements while giving your exterior a fresh, updated look.",
       fullDesc: "Protect your exterior from high-altitude UV rays, heavy mountain snow, and severe hail storms. We specialize in robust fiber cement, engineered wood, and premium composite siding that dramatically boosts curb appeal while providing a durable barrier.",
@@ -603,7 +603,7 @@ export const LIMA_CONFIG = {
     },
     {
       id: "decks",
-      title: "DECKS",
+      title: "Decks",
       categoryTag: "Outdoor Colorado Living",
       shortDesc: "Create a space to enjoy Colorado's outdoors with a deck designed around your home and lifestyle.",
       fullDesc: "Take full advantage of 300 days of Colorado sunshine. From spacious multi-level entertainment decks to private cedar and composite outdoor retreats, we engineer sturdy structures designed to handle snow loads and mountain living.",
