@@ -3,13 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { LIMA_CONFIG } from "@/data/content";
-import { button, container } from "@/lib/ui";
+import { btnArrow, button, container } from "@/lib/ui";
 
 const NAV_LINKS = [
   { href: "/#work", label: "Work" },
-  { href: "/#process", label: "Process" },
   { href: "/#service-area", label: "Service area" },
 ];
 
@@ -36,31 +35,12 @@ export function Navbar() {
   const isHome = pathname === "/";
   const isServicePage = pathname.startsWith("/services/");
 
-  const [overHero, setOverHero] = useState(isHome);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const { phone, phoneHref } = LIMA_CONFIG.company;
-
-  // Transparent over the home hero, solid everywhere else.
-  useEffect(() => {
-    if (!isHome) return;
-    const onScroll = () => {
-      const hero = document.getElementById("hero");
-      const heroEnd = hero ? hero.offsetHeight - window.innerHeight : 40;
-      setOverHero(window.scrollY < heroEnd);
-    };
-    const raf = requestAnimationFrame(onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [isHome]);
 
   // Header height drives scroll-padding for anchor links.
   useEffect(() => {
@@ -122,34 +102,34 @@ export function Navbar() {
     return () => clearTimeout(timer);
   }, [isHome]);
 
-  const light = isHome && overHero && !menuOpen;
   // Every content page has its own #quote form (pre-filled for that service/project).
-  const hasLocalQuote = isHome || pathname.startsWith("/services") || pathname.startsWith("/projects");
+  const hasLocalQuote = isHome || pathname.startsWith("/services");
   const quoteHref = hasLocalQuote ? "#quote" : "/#quote";
   // Release the scroll lock synchronously so the link's own scroll-to-anchor can run.
   const closeMenu = () => {
     document.body.style.overflow = "";
     setMenuOpen(false);
   };
-  const linkColor = light ? "text-paper hover:text-paper/75" : "text-forest hover:text-cedar";
+  const linkColor = "text-forest hover:text-cedar";
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-          light
-            ? "border-b border-transparent bg-gradient-to-b from-forest/70 to-transparent"
-            : "border-b border-line bg-paper"
-        }`}
+        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper shadow-[0_2px_12px_rgba(24,33,30,0.08)]"
       >
         <div className={`${container} flex h-[72px] items-center justify-between gap-6`}>
           <Link
             href="/"
-            className={`flex items-center gap-2.5 ${light ? "text-paper" : "text-forest"}`}
+            className="group flex items-center gap-3 text-forest"
             aria-label="Lima Innovations, home"
           >
-            <LogoMark className="h-7 w-8 text-cedar" />
-            <span className="font-display text-[22px] leading-none">Lima Innovations</span>
+            <LogoMark className="h-8 w-9 text-forest transition-colors group-hover:text-cedar" />
+            <span className="flex flex-col">
+              <span className="text-[21px] font-extrabold leading-none tracking-[0.12em]">LIMA</span>
+              <span className="mt-1 text-[10px] font-semibold leading-none tracking-[0.22em] text-granite">
+                INNOVATIONS LLC
+              </span>
+            </span>
           </Link>
 
           {/* Desktop navigation */}
@@ -215,9 +195,10 @@ export function Navbar() {
               <Phone aria-hidden="true" className="h-4 w-4 text-cedar" />
               {phone}
             </a>
-            <Link href={quoteHref} className={button("primary")}>
+            <a href={quoteHref} className={button("primary")}>
               Get a free quote
-            </Link>
+              <ArrowRight aria-hidden="true" className={btnArrow} />
+            </a>
           </div>
 
           {/* Mobile controls */}
@@ -225,7 +206,7 @@ export function Navbar() {
             <a
               href={phoneHref}
               aria-label={`Call ${phone}`}
-              className={`flex h-11 w-11 items-center justify-center ${light ? "text-paper" : "text-forest"}`}
+              className="flex h-11 w-11 items-center justify-center text-forest"
             >
               <Phone aria-hidden="true" className="h-5 w-5" />
             </a>
@@ -236,7 +217,7 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((v) => !v)}
-              className={`flex h-11 w-11 items-center justify-center ${light ? "text-paper" : "text-forest"}`}
+              className="flex h-11 w-11 items-center justify-center text-forest"
             >
               {menuOpen ? <X aria-hidden="true" className="h-6 w-6" /> : <Menu aria-hidden="true" className="h-6 w-6" />}
             </button>
@@ -271,6 +252,7 @@ export function Navbar() {
       {/* Mobile menu sheet */}
       <div
         id="mobile-menu"
+        data-lenis-prevent
         hidden={!menuOpen}
         className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto overscroll-contain bg-paper lg:hidden"
       >
@@ -296,9 +278,9 @@ export function Navbar() {
             ))}
           </ul>
           <div className="mt-auto flex flex-col gap-3 pt-8">
-            <Link href={quoteHref} onClick={closeMenu} className={`${button("primary", "lg")} w-full`}>
+            <a href={quoteHref} onClick={closeMenu} className={`${button("primary", "lg")} w-full`}>
               Get a free quote
-            </Link>
+            </a>
             <a href={phoneHref} onClick={closeMenu} className={`${button("secondary", "lg")} w-full tabular-nums`}>
               <Phone aria-hidden="true" className="h-4 w-4" />
               Call {phone}

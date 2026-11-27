@@ -47,7 +47,7 @@ export function RecentJobs() {
             type="button"
             aria-pressed={active}
             onClick={() => setFilter(f)}
-            className={`min-h-11 rounded-[2px] border px-4 text-[15px] font-semibold transition-colors ${
+            className={`min-h-11 rounded-[3px] border px-4 text-[15px] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.96] motion-reduce:active:scale-100 ${
               active ? "border-forest bg-forest text-paper" : "border-line bg-paper text-forest hover:border-forest"
             }`}
           >
@@ -70,16 +70,16 @@ export function RecentJobs() {
         />
 
         <ul aria-live="polite" className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-          {jobs.map((job) => (
-            <li key={job.id}>
+          {jobs.map((job, i) => (
+            <li key={`${filter}-${job.id}`} data-reveal data-reveal-delay={String((i % 4) * 80)}>
               <figure>
-                <div className="relative aspect-[4/5] overflow-hidden bg-line">
+                <div className="group relative aspect-[4/5] overflow-hidden rounded-[3px] bg-line">
                   <Image
                     src={job.src}
                     alt={job.alt}
                     fill
                     sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
                 <figcaption className="mt-3">

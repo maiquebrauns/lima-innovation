@@ -3,13 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { LIMA_CONFIG, ServiceId } from "@/data/content";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { button, container } from "@/lib/ui";
+import { ArrowRight } from "lucide-react";
+import { QuoteLink } from "@/components/QuoteLink";
+import { btnArrow, button, container } from "@/lib/ui";
 
 const SERVICE_IMAGES: Record<ServiceId, { src: string; position?: string }> = {
   windows: { src: "/images/house3-1.jpg", position: "50% 40%" },
   doors: { src: "/images/door-1.jpg", position: "50% 60%" },
   siding: { src: "/assets/images/siding-nova.jpg", position: "50% 55%" },
-  decks: { src: "/assets/images/colorado-deck-showcase.jpg" },
+  decks: { src: "/images/jobs/decks-01.jpg", position: "50% 70%" },
 };
 
 interface ServicesSectionProps {
@@ -37,17 +39,23 @@ export function ServicesSection({ as = "h2", title = "What we install" }: Servic
             const name = service.title.toLowerCase();
             return (
               <li key={service.id} className="grid gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-12 lg:gap-14">
-                <div className={`relative aspect-[5/4] overflow-hidden bg-line lg:col-span-7 ${i % 2 ? "lg:order-last" : ""}`}>
+                <Link
+                  href={`/services/${service.id}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  data-reveal={i % 2 ? "right" : "left"}
+                  className={`group relative block aspect-[5/4] overflow-hidden rounded-[3px] bg-line lg:col-span-7 ${i % 2 ? "lg:order-last" : ""}`}
+                >
                   <Image
                     src={img.src}
                     alt={service.altText}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     style={{ objectPosition: img.position ?? "50% 50%" }}
                   />
-                </div>
-                <div className="flex flex-col justify-center lg:col-span-5">
+                </Link>
+                <div className="flex flex-col justify-center lg:col-span-5" data-reveal data-reveal-delay="120">
                   <p className="text-sm font-semibold text-cedar">{service.categoryTag}</p>
                   <ItemHeading className="font-display mt-2 text-[clamp(2.25rem,4vw,3rem)] text-forest">
                     {service.title}
@@ -61,9 +69,13 @@ export function ServicesSection({ as = "h2", title = "What we install" }: Servic
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8">
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <QuoteLink service={service.id} className={button("primary")}>
+                      Get a free {name} quote
+                      <ArrowRight aria-hidden="true" className={btnArrow} />
+                    </QuoteLink>
                     <Link href={`/services/${service.id}`} className={button("secondary")}>
-                      See {name} work and process
+                      More about {name}
                     </Link>
                   </div>
                 </div>

@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Loader2, Mail, Phone } from "lucide-react";
+import { ArrowRight, Loader2, Mail, Phone } from "lucide-react";
 import { LIMA_CONFIG } from "@/data/content";
 import { QuoteData, QuoteErrors, SERVICE_OPTIONS, sendQuote, validateQuote } from "@/lib/quote";
-import { button, container } from "@/lib/ui";
+import { btnArrow, button, container } from "@/lib/ui";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
@@ -39,8 +39,16 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
       setData((d) => ({ ...d, city }));
       setCityFromMap(true);
     };
+    const onService = (e: Event) => {
+      const service = (e as CustomEvent<{ service?: string }>).detail?.service;
+      if (service) setData((d) => ({ ...d, service }));
+    };
     window.addEventListener("lima:select-city", onSelect);
-    return () => window.removeEventListener("lima:select-city", onSelect);
+    window.addEventListener("lima:select-service", onService);
+    return () => {
+      window.removeEventListener("lima:select-city", onSelect);
+      window.removeEventListener("lima:select-service", onService);
+    };
   }, []);
 
   const update = (field: keyof QuoteData) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -88,7 +96,7 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="bg-forest py-20 text-paper sm:py-28">
       <div className={`${container} grid gap-12 lg:grid-cols-12 lg:gap-16`}>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5" data-reveal="left">
           <h2 id={`${id}-title`} className="font-display text-[clamp(2.375rem,5vw,3.75rem)]">
             {title}
           </h2>
@@ -122,7 +130,7 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
           </dl>
         </div>
 
-        <div className="bg-paper p-6 text-ink sm:p-10 lg:col-span-7">
+        <div className="bg-paper p-6 text-ink sm:p-10 lg:col-span-7" data-reveal="right" data-reveal-delay="120">
           <div aria-live="polite" role="status">
             {status === "sent" && (
               <div className="py-6">
@@ -261,7 +269,10 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
                       Sending…
                     </>
                   ) : (
-                    "Request my free quote"
+                    <>
+                      Request my free quote
+                      <ArrowRight aria-hidden="true" className={btnArrow} />
+                    </>
                   )}
                 </button>
                 <p className="text-sm text-granite">We only use your details to reply to this request.</p>

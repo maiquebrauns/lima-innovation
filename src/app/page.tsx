@@ -1,14 +1,13 @@
 import React from "react";
 import { LIMA_CONFIG } from "@/data/content";
 import { HeroSection } from "@/components/HeroSection";
-import { TrustStrip } from "@/components/home/TrustStrip";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { RecentJobs } from "@/components/home/RecentJobs";
-import { FeaturedProjects } from "@/components/home/FeaturedProjects";
-import { ProcessSection } from "@/components/home/ProcessSection";
 import { ServiceAreaMap } from "@/components/ServiceAreaMap";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { QuoteForm } from "@/components/QuoteForm";
+import { CtaBand } from "@/components/CtaBand";
+import { BeforeAfterSection } from "@/components/BeforeAfterSection";
 import { container } from "@/lib/ui";
 
 export default function HomePage() {
@@ -17,11 +16,10 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <TrustStrip />
       <ServicesSection />
       <RecentJobs />
-      <FeaturedProjects />
-      <ProcessSection />
+      <BeforeAfterSection className="bg-snow" />
+      <CtaBand />
 
       <section id="service-area" aria-labelledby="service-area-title" className="bg-snow py-20 sm:py-28">
         <div className={container}>
@@ -39,7 +37,9 @@ export default function HomePage() {
             }
             measure={`${LIMA_CONFIG.serviceAreas.length} towns`}
           />
-          <ServiceAreaMap />
+          <div data-reveal="zoom" data-lenis-prevent>
+            <ServiceAreaMap />
+          </div>
         </div>
       </section>
 

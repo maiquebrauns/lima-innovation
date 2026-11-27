@@ -1,87 +1,39 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Phone } from "lucide-react";
+import { ArrowRight, Check, Phone } from "lucide-react";
 import { LIMA_CONFIG } from "@/data/content";
-import { useScrollVideo } from "@/lib/useScrollVideo";
-import { button, container } from "@/lib/ui";
+import { btnArrow, button, container } from "@/lib/ui";
 
-/** Build stages visible in the hero timelapse, at their share of the clip. */
-const STAGES = [
-  { at: 0, label: "Weather wrap" },
-  { at: 0.25, label: "Siding" },
-  { at: 0.5, label: "Deck and trim" },
-  { at: 0.75, label: "Finished" },
-];
-
-const POSTER = "/assets/videos/hero-scroll-poster.jpg";
+const POINTS = ["Free on-site estimates", "Written quote before work starts", "Licensed & insured"];
 
 export function HeroSection() {
-  const containerRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const { progress, ready, reducedMotion } = useScrollVideo({
-    containerRef,
-    videoRef,
-    src: "/assets/videos/hero-scroll-keyint.mp4",
-    mobileSrc: "/assets/videos/mobile/hero-720.mp4",
-  });
-
-  const activeStage = STAGES.reduce((acc, s, i) => (progress >= s.at ? i : acc), 0);
   const { phone, phoneHref } = LIMA_CONFIG.company;
 
   return (
-    <section
-      id="hero"
-      ref={containerRef}
-      aria-labelledby="hero-title"
-      className={`relative bg-forest ${reducedMotion ? "h-[100svh]" : "h-[260vh]"}`}
-    >
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <Image
-          src={POSTER}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}
-        />
-        {!reducedMotion && (
-          <video
-            ref={videoRef}
-            muted
-            playsInline
-            preload="none"
-            aria-hidden="true"
-            tabIndex={-1}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-              ready ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        )}
-
-        {/* Legibility: one bottom-up forest wash */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-forest via-forest/55 to-forest/0 sm:via-forest/40"
-        />
-
-        <div className={`${container} relative flex h-full flex-col justify-end pb-28 sm:pb-32`}>
-          <h1
-            id="hero-title"
-            className="font-display max-w-[15ch] text-[clamp(2.75rem,7vw,5.25rem)] text-paper"
-          >
+    <section id="hero" aria-labelledby="hero-title" className="bg-forest pt-[72px] text-paper">
+      <div className={`${container} grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24`}>
+        <div className="lg:col-span-6">
+          <p data-reveal className="text-sm font-semibold tracking-[0.14em] text-[#e0a77d]">LOVELAND, COLORADO</p>
+          <h1 data-reveal data-reveal-delay="80" id="hero-title" className="font-display mt-4 max-w-[15ch] text-[clamp(2.6rem,6vw,4.75rem)]">
             Windows, doors, siding and decks built for Colorado weather.
           </h1>
-          <p className="mt-5 max-w-[46ch] text-pretty text-lg text-paper/85 sm:text-xl">
-            Lima Innovations is a Loveland-based exterior contractor serving Northern Colorado. Free on-site
-            estimates.
+          <p data-reveal data-reveal-delay="160" className="mt-6 max-w-[46ch] text-pretty text-lg text-paper/85 sm:text-xl">
+            Lima Innovations is a local exterior contractor serving Northern Colorado, with careful installs and
+            honest, written pricing.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/#quote" className={button("primary", "lg")}>
+          <ul data-reveal data-reveal-delay="240" className="mt-7 space-y-2.5">
+            {POINTS.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-[16px] text-paper/90">
+                <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#e0a77d]" strokeWidth={3} />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <div data-reveal data-reveal-delay="320" className="mt-9 flex flex-wrap gap-3">
+            <a href="#quote" className={button("primary", "lg")}>
               Get a free quote
-            </Link>
+              <ArrowRight aria-hidden="true" className={btnArrow} />
+            </a>
             <a href={phoneHref} className={`${button("ghost-light", "lg")} tabular-nums`}>
               <Phone aria-hidden="true" className="h-4 w-4" />
               Call {phone}
@@ -89,40 +41,32 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Build-stage dimension line, advancing with the scroll */}
-        {!reducedMotion && (
-          <div aria-hidden="true" className={`${container} absolute inset-x-0 bottom-0 pb-7`}>
-            <div className="relative h-3">
-              <span className="absolute left-0 top-0 h-3 w-px bg-paper/70" />
-              <span className="absolute right-0 top-0 h-3 w-px bg-paper/70" />
-              <span className="absolute inset-x-0 top-1.5 border-t border-paper/35" />
-              <span
-                className="absolute inset-x-0 top-[5px] h-[3px] origin-left bg-cedar"
-                style={{ transform: `scaleX(${progress})` }}
+        <div className="relative lg:col-span-6">
+          <figure data-reveal="zoom" data-reveal-delay="150" className="relative ml-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-[3px] bg-pine shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+            <Image
+              src="/images/house2-3.jpg"
+              alt="Dark vertical siding and new entry deck on a Fort Collins home"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 520px"
+              className="object-cover"
+            />
+            <figcaption className="absolute right-4 top-4 rounded-[2px] bg-paper px-3 py-1.5 text-[13px] font-semibold text-forest shadow">
+              Siding and deck, Fort Collins
+            </figcaption>
+          </figure>
+          <div data-reveal="left" data-reveal-delay="450" className="absolute -bottom-8 left-2 hidden lg:block">
+            <div className="relative aspect-[4/5] w-[200px] -rotate-[7deg] overflow-hidden rounded-[3px] border-[6px] border-paper shadow-[0_18px_40px_rgba(0,0,0,0.4)] transition-transform duration-300 ease-out hover:-rotate-[3deg] hover:scale-[1.03] motion-reduce:transition-none xl:w-[230px]">
+              <Image
+                src="/images/door-1.jpg"
+                alt="Craftsman double entry doors under a brick arch in Loveland"
+                fill
+                sizes="230px"
+                className="object-cover"
               />
-              {STAGES.slice(1).map((s) => (
-                <span
-                  key={s.label}
-                  className="absolute top-0.5 h-2 w-px bg-paper/60"
-                  style={{ left: `${s.at * 100}%` }}
-                />
-              ))}
-            </div>
-            <div className="relative mt-2 h-5 text-sm font-semibold">
-              {STAGES.map((s, i) => (
-                <span
-                  key={s.label}
-                  className={`absolute whitespace-nowrap transition-colors ${
-                    i === activeStage ? "text-paper" : "hidden text-paper/55 sm:inline"
-                  }`}
-                  style={{ left: `${s.at * 100}%` }}
-                >
-                  {s.label}
-                </span>
-              ))}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

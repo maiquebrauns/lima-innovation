@@ -3,6 +3,9 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { LIMA_CONFIG } from "@/data/content";
 
 const archivo = Archivo({
@@ -56,7 +59,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={archivo.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        {/* Marks JS as available before first paint, so scroll-reveal can hide content without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen flex flex-col">
         <a href="#main" className="skip-link">
           Skip to content
@@ -72,6 +79,9 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <MobileCtaBar />
+        <ScrollReveal />
+        <SmoothScroll />
       </body>
     </html>
   );
