@@ -8,6 +8,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CtaBand } from "@/components/CtaBand";
 import { BeforeAfterSection } from "@/components/BeforeAfterSection";
+import { JobStory } from "@/components/JobStory";
 import { container } from "@/lib/ui";
 
 export default function HomePage() {
@@ -19,6 +20,7 @@ export default function HomePage() {
       <ServicesSection />
       <RecentJobs />
       <BeforeAfterSection className="bg-snow" />
+      <JobStory />
       <CtaBand />
 
       <section id="service-area" aria-labelledby="service-area-title" className="bg-snow py-20 sm:py-28">

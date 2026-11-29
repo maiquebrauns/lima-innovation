@@ -69,9 +69,10 @@ export function RecentJobs() {
           aside={filters}
         />
 
-        <ul aria-live="polite" className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+        <p role="status" className="sr-only">{measure}</p>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
           {jobs.map((job, i) => (
-            <li key={`${filter}-${job.id}`} data-reveal data-reveal-delay={String((i % 4) * 80)}>
+            <li key={job.id} data-reveal data-reveal-delay={String((i % 4) * 80)}>
               <figure>
                 <div className="group relative aspect-[4/5] overflow-hidden rounded-[3px] bg-line">
                   <Image

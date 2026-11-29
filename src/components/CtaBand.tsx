@@ -21,7 +21,7 @@ export function CtaBand({
       <div className={`${container} flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:gap-10`}>
         <div data-reveal>
           <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)]">{title}</h2>
-          <p className="mt-2 max-w-[52ch] text-lg text-paper/90">{body}</p>
+          <p className="mt-2 max-w-[52ch] text-lg text-paper">{body}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3" data-reveal data-reveal-delay="120">
           <a

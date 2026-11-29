@@ -71,7 +71,10 @@ export function BeforeAfter({
   }, []);
 
   return (
-    <div ref={frameRef} className={`group relative select-none overflow-hidden rounded-[3px] bg-line ${aspect}`}>
+    <div
+      ref={frameRef}
+      className={`group relative select-none overflow-hidden rounded-[3px] bg-line has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-[3px] has-[input:focus-visible]:outline-cedar ${aspect}`}
+    >
       <Image src={after} alt={afterAlt} fill sizes={sizes} className="pointer-events-none object-cover" style={{ objectPosition: position }} draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <Image src={before} alt={beforeAlt} fill sizes={sizes} className="pointer-events-none object-cover" style={{ objectPosition: position }} draggable={false} />
@@ -110,7 +113,8 @@ export function BeforeAfter({
           setTouched(true);
           touchedRef.current = true;
         }}
-        aria-label={`${label}: drag to compare before and after`}
+        aria-label={`${label}: compare before and after`}
+        aria-valuetext={`${Math.round(pos)}% before`}
         className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
       />
     </div>

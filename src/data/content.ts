@@ -232,6 +232,63 @@ export const BEFORE_AFTER: BeforeAfterItem[] = [
   },
 ];
 
+export type JobPhase = "Start" | "Middle" | "Finish";
+
+export interface JobStoryStep {
+  phase: JobPhase;
+  title: string;
+  body: string;
+  src: string;
+  alt: string;
+}
+
+/**
+ * One real siding job told from tear-off to final walkthrough. Every photo is
+ * the same farmhouse, taken by the crew as the work moved.
+ */
+export const JOB_STORY: { title: string; service: string; location: string; steps: JobStoryStep[] } = {
+  title: "Farmhouse re-side, start to finish",
+  service: "James Hardie lap siding",
+  location: "Northern Colorado",
+  steps: [
+    {
+      phase: "Start",
+      title: "Old siding off, down to the studs",
+      body: "We strip the old siding so we can see what's behind the walls: rot, gaps and missing insulation. Nothing gets covered up.",
+      src: "/images/jobs/siding-04.jpg",
+      alt: "Farmhouse wall stripped to bare studs, windows covered in plastic during tear-off",
+    },
+    {
+      phase: "Middle",
+      title: "Walls insulated while they're open",
+      body: "With the cavities exposed, the crew fills them with spray foam insulation. It's the one time the walls are this easy to reach.",
+      src: "/images/jobs/siding-05.jpg",
+      alt: "Crew member on scaffolding beside walls filled with teal spray foam insulation",
+    },
+    {
+      phase: "Middle",
+      title: "HardieWrap weather barrier",
+      body: "James Hardie's HardieWrap goes on over the whole house to keep wind and water out of the wall before any siding is hung.",
+      src: "/images/jobs/siding-06.jpg",
+      alt: "Farmhouse fully wrapped in white HardieWrap weather barrier with a crew member at work",
+    },
+    {
+      phase: "Finish",
+      title: "New lap siding and trim",
+      body: "Fiber cement lap siding, corner boards and window trim go up, then gutters go back on.",
+      src: "/images/jobs/siding-07.jpg",
+      alt: "The same side of the farmhouse finished in white lap siding with new trim and gutters",
+    },
+    {
+      phase: "Finish",
+      title: "Final walkthrough",
+      body: "We walk the finished house with the owner and fix anything that isn't right before we call it done.",
+      src: "/images/jobs/siding-08.jpg",
+      alt: "Front of the finished farmhouse in white siding under a clear blue sky",
+    },
+  ],
+};
+
 export const PROCESS_STEPS: { title: string; body: string }[] = [
   {
     title: "Call or request a quote",
