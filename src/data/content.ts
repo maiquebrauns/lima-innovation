@@ -16,6 +16,7 @@ export interface ServiceItem {
   altText: string;
   highlights: string[];
   videoUrl?: string;
+  mobileVideoUrl?: string;
   videoPoster?: string;
   videoCaptions?: { text: string; start: number; end: number }[];
   roadmap?: RoadmapStep[];
@@ -34,15 +35,14 @@ export interface ProjectItem {
   description: string;
   longDescription?: string;
   videoUrl?: string;
+  mobileVideoUrl?: string;
   videoPoster?: string;
   videoCaptions?: { text: string; start: number; end: number }[];
+  roadmap?: RoadmapStep[];
   gallery?: string[];
   features?: string[];
   year?: string;
-  area?: string;
   scope?: string;
-  timeline?: string;
-  budgetStatus?: string;
 }
 
 export interface ProjectGalleryItem {
@@ -54,314 +54,606 @@ export interface ProjectGalleryItem {
   location: string;
 }
 
-export const ALL_PROJECT_GALLERY_IMAGES: ProjectGalleryItem[] = [
+export type ServiceId = "windows" | "doors" | "siding" | "decks";
+
+export interface RecentJob {
+  id: number;
+  src: string;
+  alt: string;
+  title: string;
+  location: string;
+  service: ServiceId;
+}
+
+/** Real job-site photos taken by the Lima Innovations crew. */
+export const RECENT_JOBS: RecentJob[] = [
+  {
+    id: 13,
+    src: "/images/jobs/decks-08.jpg",
+    alt: "Cedar deck with a metal-roof gazebo and covered pergola over a stamped concrete patio",
+    title: "Cedar Deck & Gazebo",
+    location: "Northern Colorado",
+    service: "decks",
+  },
+  {
+    id: 15,
+    src: "/images/jobs/siding-07.jpg",
+    alt: "Single-story home finished in white James Hardie lap siding",
+    title: "James Hardie Lap Siding",
+    location: "Northern Colorado",
+    service: "siding",
+  },
+  {
+    id: 16,
+    src: "/images/jobs/siding-15.jpg",
+    alt: "Modern home with cream lap siding and crisp white corner trim",
+    title: "Modern Siding & Trim",
+    location: "Northern Colorado",
+    service: "siding",
+  },
   {
     id: 1,
     src: "/images/house5.jpg",
     alt: "Mountain estate transformation in Northern Colorado",
     title: "Mountain Estate Transformation",
-    tag: "Multi-Level Residence",
     location: "Northern Colorado",
+    service: "siding",
   },
   {
     id: 2,
     src: "/images/door-1.jpg",
     alt: "Architectural Craftsman entry doors with brick arch",
     title: "Craftsman Grand Entryway",
-    tag: "Custom Double Doors",
     location: "Loveland, CO",
+    service: "doors",
   },
   {
     id: 3,
     src: "/images/house2-1.jpg",
     alt: "Modern dark siding renovation with covered entry deck and pergola",
     title: "Modern Dark Siding & Deck",
-    tag: "Siding & Covered Deck",
     location: "Fort Collins, CO",
+    service: "siding",
   },
   {
     id: 4,
     src: "/images/house7.jpg",
     alt: "Architectural light lap siding with patio terrace and windows",
     title: "Architectural Lap Siding & Windows",
-    tag: "Exterior Renovation",
     location: "Windsor, CO",
+    service: "siding",
   },
   {
     id: 5,
     src: "/images/door-2.jpg",
     alt: "Artisan dual entry doors with decorative stained glass interior view",
     title: "Artisan Dual Entry Doors",
-    tag: "Interior Glass Detailing",
     location: "Estes Park, CO",
+    service: "doors",
   },
   {
     id: 6,
     src: "/images/house3-1.jpg",
     alt: "High-performance Anlin energy-saving windows with fresh siding",
     title: "High-Performance Window Wall",
-    tag: "Energy Glazing & Siding",
     location: "Berthoud, CO",
+    service: "windows",
   },
   {
     id: 7,
     src: "/images/house2-3.jpg",
     alt: "Contemporary alpine residence with vertical dark architectural cladding and deck",
     title: "Alpine Architectural Cladding",
-    tag: "Mountain Modern",
     location: "Northern Colorado",
+    service: "siding",
   },
   {
     id: 8,
     src: "/images/house4-1.jpg",
     alt: "Two-story horizontal lap siding and window installation in Colorado pines",
     title: "Two-Story Alpine Siding",
-    tag: "All-Weather Lap Siding",
     location: "Red Feather Lakes, CO",
+    service: "siding",
   },
   {
     id: 9,
     src: "/images/windows.jpg",
     alt: "Custom replacement interior window overlooking mountain views",
     title: "Panoramic Window Replacement",
-    tag: "Custom Frame Glazing",
     location: "Loveland, CO",
+    service: "windows",
   },
   {
     id: 10,
     src: "/images/house6-1.jpg",
     alt: "Complete exterior siding and crisp white trim modernization",
     title: "Exterior Siding & Trim Modernization",
-    tag: "Full Facade Update",
     location: "Longmont, CO",
+    service: "siding",
   },
   {
     id: 11,
     src: "/images/house2-2.jpg",
     alt: "Detail of vertical board-and-batten dark siding and entry terrace",
     title: "Vertical Board-and-Batten & Terrace",
-    tag: "Architectural Detailing",
     location: "Fort Collins, CO",
+    service: "siding",
   },
   {
     id: 12,
     src: "/images/house6-2.jpg",
     alt: "Residential siding transformation with stone pathway",
     title: "Curb Appeal Exterior Transformation",
-    tag: "Complete Exterior Upgrade",
     location: "Northern Colorado",
+    service: "siding",
   },
 ];
 
+export interface BeforeAfterItem {
+  service: ServiceId;
+  title: string;
+  caption: string;
+  before: string;
+  after: string;
+  beforeAlt: string;
+  afterAlt: string;
+  /** Crop focus inside the square frame. */
+  position?: string;
+}
+
+/** Same spot photographed before and after the work, aligned for the drag slider. */
+export const BEFORE_AFTER: BeforeAfterItem[] = [
+  {
+    service: "windows",
+    title: "Sliding window replacement",
+    caption: "New Anlin slider set in the opening, then trimmed out and finished with new lap siding.",
+    before: "/images/before-after/window-before.jpg",
+    after: "/images/before-after/window-after.jpg",
+    beforeAlt: "New sliding window set into bare OSB sheathing, before trim and siding",
+    afterAlt: "The same sliding window finished with trim and tan lap siding",
+  },
+];
+
+export type JobPhase = "Start" | "Middle" | "Finish";
+
+export interface JobStoryStep {
+  phase: JobPhase;
+  title: string;
+  body: string;
+  src: string;
+  alt: string;
+}
+
 /**
- * 6 curated, themed high-resolution photos per service
- * Perfectly matches each service's architectural specialty in Northern Colorado
+ * One real siding job told from tear-off to final walkthrough. Every photo is
+ * the same farmhouse, taken by the crew as the work moved.
  */
+export const JOB_STORY: { title: string; service: string; location: string; steps: JobStoryStep[] } = {
+  title: "Farmhouse re-side, start to finish",
+  service: "James Hardie lap siding",
+  location: "Northern Colorado",
+  steps: [
+    {
+      phase: "Start",
+      title: "Old siding off, down to the studs",
+      body: "We strip the old siding so we can see what's behind the walls: rot, gaps and missing insulation. Nothing gets covered up.",
+      src: "/images/jobs/siding-04.jpg",
+      alt: "Farmhouse wall stripped to bare studs, windows covered in plastic during tear-off",
+    },
+    {
+      phase: "Middle",
+      title: "Walls insulated while they're open",
+      body: "With the cavities exposed, the crew fills them with spray foam insulation. It's the one time the walls are this easy to reach.",
+      src: "/images/jobs/siding-05.jpg",
+      alt: "Crew member on scaffolding beside walls filled with teal spray foam insulation",
+    },
+    {
+      phase: "Middle",
+      title: "HardieWrap weather barrier",
+      body: "James Hardie's HardieWrap goes on over the whole house to keep wind and water out of the wall before any siding is hung.",
+      src: "/images/jobs/siding-06.jpg",
+      alt: "Farmhouse fully wrapped in white HardieWrap weather barrier with a crew member at work",
+    },
+    {
+      phase: "Finish",
+      title: "New lap siding and trim",
+      body: "Fiber cement lap siding, corner boards and window trim go up, then gutters go back on.",
+      src: "/images/jobs/siding-07.jpg",
+      alt: "The same side of the farmhouse finished in white lap siding with new trim and gutters",
+    },
+    {
+      phase: "Finish",
+      title: "Final walkthrough",
+      body: "We walk the finished house with the owner and fix anything that isn't right before we call it done.",
+      src: "/images/jobs/siding-08.jpg",
+      alt: "Front of the finished farmhouse in white siding under a clear blue sky",
+    },
+  ],
+};
+
+export const PROCESS_STEPS: { title: string; body: string }[] = [
+  {
+    title: "Call or request a quote",
+    body: "Tell us what you want to change. We reply within one business day.",
+  },
+  {
+    title: "On-site measure and written quote",
+    body: "We visit, measure, talk through options and leave you a clear written quote.",
+  },
+  {
+    title: "Installation",
+    body: "Our crew installs, keeps the site tidy and keeps you posted as work moves.",
+  },
+  {
+    title: "Final walkthrough",
+    body: "We walk the finished work with you and fix anything that isn't right.",
+  },
+];
+
+/** Real job-site photos per service: finished work and in-progress steps. */
 export const SERVICE_GALLERY_IMAGES: Record<string, ProjectGalleryItem[]> = {
   windows: [
     {
       id: 1,
-      src: "/assets/images/custom-window-replacement-showcase.jpg",
-      alt: "Custom residential window replacement in Loveland, CO",
-      title: "Custom Low-E Window Replacement",
-      tag: "Panoramic Mountain Glazing",
-      location: "Loveland, CO",
-    },
-    {
-      id: 2,
       src: "/images/house3-1.jpg",
-      alt: "High-performance energy saving windows with dark frames in Berthoud, CO",
-      title: "High-Performance Energy Window Wall",
-      tag: "Double-Hung Low-E",
-      location: "Berthoud, CO",
-    },
-    {
-      id: 3,
-      src: "/images/windows.jpg",
-      alt: "Custom replacement interior window overlooking mountain views in Estes Park, CO",
-      title: "Alpine Vista Picture Windows",
-      tag: "Thermal Framing",
-      location: "Estes Park, CO",
-    },
-    {
-      id: 4,
-      src: "/assets/images/after-windows.jpg",
-      alt: "Full-frame energy star replacement windows in Fort Collins, CO",
-      title: "Full-Frame Efficiency Upgrade",
-      tag: "Energy Star Glazing",
-      location: "Fort Collins, CO",
-    },
-    {
-      id: 5,
-      src: "/assets/images/gallery-windows-frame-1.jpg",
-      alt: "Precision casement window installation in Windsor, CO",
-      title: "Architectural Casement Windows",
-      tag: "Weather-Sealed Fit",
-      location: "Windsor, CO",
-    },
-    {
-      id: 6,
-      src: "/assets/images/project-4.jpg",
-      alt: "Modern residential bedroom and living windows in Longmont, CO",
-      title: "Triple-Pane Glazing Package",
-      tag: "Acoustic & UV Defense",
-      location: "Longmont, CO",
-    },
-  ],
-
-  doors: [
-    {
-      id: 1,
-      src: "/images/door-1.jpg",
-      alt: "Architectural Craftsman entry doors with brick arch in Loveland, CO",
-      title: "Craftsman Grand Entryway",
-      tag: "Custom Double Doors",
-      location: "Loveland, CO",
+      alt: "Energy-efficient windows with dark frames",
+      title: "High-performance window wall",
+      tag: "windows",
+      location: "Northern Colorado",
     },
     {
       id: 2,
-      src: "/images/door-2.jpg",
-      alt: "Artisan dual entry doors with decorative stained glass in Estes Park, CO",
-      title: "Artisan Dual Entry Doors",
-      tag: "Decorative Stained Glass",
-      location: "Estes Park, CO",
+      src: "/images/windows.jpg",
+      alt: "Custom replacement window, interior view",
+      title: "Picture window with a view",
+      tag: "windows",
+      location: "Northern Colorado",
     },
     {
       id: 3,
-      src: "/assets/images/architectural-entryway-door-showcase.jpg",
-      alt: "Solid wood architectural front door with satin nickel hardware in Loveland, CO",
-      title: "Architectural Front Entry Door",
-      tag: "Precision Wood Craftsmanship",
-      location: "Loveland, CO",
+      src: "/images/jobs/windows-01.jpg",
+      alt: "New windows with fresh lap siding",
+      title: "New windows with fresh lap siding",
+      tag: "windows",
+      location: "Northern Colorado",
     },
     {
       id: 4,
-      src: "/assets/images/after-doors.jpg",
-      alt: "High-security insulated fiberglass front door in Northern Colorado",
-      title: "High-Security Insulated Entrance",
-      tag: "Multi-Point Deadbolt",
+      src: "/images/jobs/windows-02.jpg",
+      alt: "Window install over insulation board",
+      title: "Window install over insulation board",
+      tag: "windows",
       location: "Northern Colorado",
     },
     {
       id: 5,
-      src: "/assets/images/service-doors.jpg",
-      alt: "Seamless sliding patio glass door system in Fort Collins, CO",
-      title: "Smooth-Gliding Patio Sliders",
-      tag: "Indoor-Outdoor Living",
-      location: "Fort Collins, CO",
+      src: "/images/jobs/windows-03.jpg",
+      alt: "Replacement window, flashed and wrapped",
+      title: "Replacement window, flashed and wrapped",
+      tag: "windows",
+      location: "Northern Colorado",
     },
     {
       id: 6,
-      src: "/assets/images/project-5.jpg",
-      alt: "Contemporary exterior front door with glass sidelight in Windsor, CO",
-      title: "Modern Entry with Glass Sidelight",
-      tag: "Thermal Core Construction",
-      location: "Windsor, CO",
+      src: "/images/jobs/windows-04.jpg",
+      alt: "Mobile home window replacement",
+      title: "Mobile home window replacement",
+      tag: "windows",
+      location: "Northern Colorado",
+    },
+    {
+      id: 7,
+      src: "/images/jobs/windows-05.jpg",
+      alt: "Interior view during window install",
+      title: "Interior view during window install",
+      tag: "windows",
+      location: "Northern Colorado",
+    },
+    {
+      id: 8,
+      src: "/images/jobs/windows-06.jpg",
+      alt: "New slider window, interior",
+      title: "New slider window, interior",
+      tag: "windows",
+      location: "Northern Colorado",
     },
   ],
-
+  doors: [
+    {
+      id: 1,
+      src: "/images/door-1.jpg",
+      alt: "Craftsman double entry doors under a brick arch",
+      title: "Craftsman double entry doors",
+      tag: "doors",
+      location: "Northern Colorado",
+    },
+    {
+      id: 2,
+      src: "/images/door-2.jpg",
+      alt: "Double entry doors with decorative glass, interior view",
+      title: "Double doors with leaded glass",
+      tag: "doors",
+      location: "Northern Colorado",
+    },
+    {
+      id: 3,
+      src: "/images/jobs/doors-01.jpg",
+      alt: "Entry door with new house wrap",
+      title: "Entry door with new house wrap",
+      tag: "doors",
+      location: "Northern Colorado",
+    },
+    {
+      id: 4,
+      src: "/images/jobs/doors-02.jpg",
+      alt: "Framing a new door opening",
+      title: "Framing a new door opening",
+      tag: "doors",
+      location: "Northern Colorado",
+    },
+    {
+      id: 5,
+      src: "/images/jobs/doors-03.jpg",
+      alt: "Rebuilt opening, ready for the door",
+      title: "Rebuilt opening, ready for the door",
+      tag: "doors",
+      location: "Northern Colorado",
+    },
+  ],
   siding: [
     {
       id: 1,
-      src: "/assets/images/complete-siding-trim-showcase.jpg",
-      alt: "Complete exterior siding and architectural trim renovation in Loveland, CO",
-      title: "Complete Siding & Trim Modernization",
-      tag: "All-Weather Fiber Cement",
-      location: "Loveland, CO",
+      src: "/assets/images/siding-nova.jpg",
+      alt: "Dark vertical siding with a covered entry",
+      title: "Modern dark cladding",
+      tag: "siding",
+      location: "Northern Colorado",
     },
     {
       id: 2,
-      src: "/assets/images/siding-nova.jpg",
-      alt: "Modern dark panel siding renovation with covered entry in Fort Collins, CO",
-      title: "Modern Dark Cladding Facade",
-      tag: "Architectural Panels",
-      location: "Fort Collins, CO",
+      src: "/assets/images/siding-etapa-2-hardiewrap.jpg",
+      alt: "House wrapped in HardieWrap weather barrier",
+      title: "HardieWrap before new siding",
+      tag: "siding",
+      location: "Northern Colorado",
     },
     {
       id: 3,
-      src: "/assets/images/after-siding.jpg",
-      alt: "Residential exterior siding transformation with crisp trim in Longmont, CO",
-      title: "Engineered Wood Lap Siding",
-      tag: "Hail & UV Defense",
-      location: "Longmont, CO",
+      src: "/assets/images/siding-etapa-3-finalizado.jpg",
+      alt: "Finished fiber cement lap siding",
+      title: "Fiber cement siding, finished",
+      tag: "siding",
+      location: "Northern Colorado",
     },
     {
       id: 4,
-      src: "/assets/images/siding-etapa-3-finalizado.jpg",
-      alt: "Laser-aligned fiber cement siding with mitered trim in Berthoud, CO",
-      title: "Precision Mitered Trim Cladding",
-      tag: "Moisture Barrier HardieWrap",
-      location: "Berthoud, CO",
+      src: "/images/house4-1.jpg",
+      alt: "Two-story home with new lap siding in the pines",
+      title: "Two-story lap siding",
+      tag: "siding",
+      location: "Northern Colorado",
     },
     {
       id: 5,
-      src: "/images/house2-2.jpg",
-      alt: "Vertical board-and-batten dark siding in Windsor, CO",
-      title: "Vertical Board-and-Batten Accent",
-      tag: "Mountain Modern",
-      location: "Windsor, CO",
+      src: "/images/jobs/siding-01.jpg",
+      alt: "Before: weathered wood siding",
+      title: "Before: weathered wood siding",
+      tag: "siding",
+      location: "Northern Colorado",
     },
     {
       id: 6,
-      src: "/images/house4-1.jpg",
-      alt: "Two-story horizontal lap siding in Colorado pines in Red Feather Lakes, CO",
-      title: "Two-Story Alpine Lap Siding",
-      tag: "Full Facade Envelope",
-      location: "Red Feather Lakes, CO",
+      src: "/images/jobs/siding-02.jpg",
+      alt: "House wrap and new windows going in",
+      title: "House wrap and new windows going in",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 7,
+      src: "/images/jobs/siding-03.jpg",
+      alt: "New lap siding, finished",
+      title: "New lap siding, finished",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 8,
+      src: "/images/jobs/siding-04.jpg",
+      alt: "Old siding stripped to the studs",
+      title: "Old siding stripped to the studs",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 9,
+      src: "/images/jobs/siding-05.jpg",
+      alt: "Insulating the walls before wrap",
+      title: "Insulating the walls before wrap",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 10,
+      src: "/images/jobs/siding-06.jpg",
+      alt: "HardieWrap weather barrier",
+      title: "HardieWrap weather barrier",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 11,
+      src: "/images/jobs/siding-07.jpg",
+      alt: "Finished James Hardie lap siding",
+      title: "Finished James Hardie lap siding",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 12,
+      src: "/images/jobs/siding-08.jpg",
+      alt: "Complete exterior, front view",
+      title: "Complete exterior, front view",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 13,
+      src: "/images/jobs/siding-09.jpg",
+      alt: "New siding with trim and gable details",
+      title: "New siding with trim and gable details",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 14,
+      src: "/images/jobs/siding-10.jpg",
+      alt: "Mobile home: Kingspan wrap",
+      title: "Mobile home: Kingspan wrap",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 15,
+      src: "/images/jobs/siding-11.jpg",
+      alt: "Weather barrier on a manufactured home",
+      title: "Weather barrier on a manufactured home",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 16,
+      src: "/images/jobs/siding-12.jpg",
+      alt: "Repairing rotted sheathing",
+      title: "Repairing rotted sheathing",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 17,
+      src: "/images/jobs/siding-13.jpg",
+      alt: "New sheathing before siding",
+      title: "New sheathing before siding",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 18,
+      src: "/images/jobs/siding-14.jpg",
+      alt: "Finished siding on a modern home",
+      title: "Finished siding on a modern home",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 19,
+      src: "/images/jobs/siding-15.jpg",
+      alt: "Clean trim and corner details",
+      title: "Clean trim and corner details",
+      tag: "siding",
+      location: "Northern Colorado",
+    },
+    {
+      id: 20,
+      src: "/images/jobs/siding-16.jpg",
+      alt: "Vertical metal siding, dark finish",
+      title: "Vertical metal siding, dark finish",
+      tag: "siding",
+      location: "Northern Colorado",
     },
   ],
-
   decks: [
     {
       id: 1,
-      src: "/assets/images/colorado-mountain-view-deck-showcase.jpg",
-      alt: "Custom elevated timber outdoor deck overlooking Colorado foothills in Loveland, CO",
-      title: "Colorado Mountain View Timber Deck",
-      tag: "Heavy-Timber Framework",
-      location: "Loveland, CO",
+      src: "/images/jobs/decks-08.jpg",
+      alt: "Cedar deck with gazebo and covered pergola",
+      title: "Cedar deck with gazebo and covered pergola",
+      tag: "decks",
+      location: "Northern Colorado",
+    },
+    {
+      id: 8,
+      src: "/images/jobs/decks-09.jpg",
+      alt: "Cedar front porch deck with stone steps",
+      title: "Cedar front porch deck with stone steps",
+      tag: "decks",
+      location: "Northern Colorado",
+    },
+    {
+      id: 9,
+      src: "/images/jobs/decks-10.jpg",
+      alt: "Elevated composite deck with white railing",
+      title: "Elevated composite deck with white railing",
+      tag: "decks",
+      location: "Northern Colorado",
+    },
+    {
+      id: 10,
+      src: "/images/jobs/decks-11.jpg",
+      alt: "Covered entry deck and composite stairs",
+      title: "Covered entry deck and composite stairs",
+      tag: "decks",
+      location: "Northern Colorado",
+    },
+    {
+      id: 11,
+      src: "/images/jobs/decks-12.jpg",
+      alt: "Wraparound deck with mountain views",
+      title: "Wraparound deck with mountain views",
+      tag: "decks",
+      location: "Northern Colorado",
     },
     {
       id: 2,
-      src: "/assets/images/colorado-deck-showcase.jpg",
-      alt: "Multi-level cedar deck for outdoor entertaining in Fort Collins, CO",
-      title: "Multi-Level Outdoor Living Deck",
-      tag: "Natural Cedar & Redwood",
-      location: "Fort Collins, CO",
+      src: "/images/jobs/decks-02.jpg",
+      alt: "Upper deck and entry",
+      title: "Upper deck and entry",
+      tag: "decks",
+      location: "Northern Colorado",
     },
     {
       id: 3,
-      src: "/assets/images/after-decks.jpg",
-      alt: "Finished multi-level deck overlooking mountain view in Estes Park, CO",
-      title: "Custom Elevated Alpine Deck",
-      tag: "Snow Load Engineered",
-      location: "Estes Park, CO",
+      src: "/images/jobs/decks-03.jpg",
+      alt: "Exterior stairs to the upper deck",
+      title: "Exterior stairs to the upper deck",
+      tag: "decks",
+      location: "Northern Colorado",
     },
     {
       id: 4,
-      src: "/assets/images/project-6.jpg",
-      alt: "Low-maintenance composite deck with integrated railings in Windsor, CO",
-      title: "Low-Maintenance Composite Decking",
-      tag: "Concealed Fastener System",
-      location: "Windsor, CO",
+      src: "/images/jobs/decks-04.jpg",
+      alt: "Railing cap detail",
+      title: "Railing cap detail",
+      tag: "decks",
+      location: "Northern Colorado",
     },
     {
       id: 5,
-      src: "/assets/images/gallery-decks-frame-2.jpg",
-      alt: "Glulam beam framing with helical pier foundation in Red Feather Lakes, CO",
-      title: "Engineered Helical Framing Deck",
-      tag: "Frost-Line Pier Support",
-      location: "Red Feather Lakes, CO",
+      src: "/images/jobs/decks-05.jpg",
+      alt: "Deck stairs and railing work",
+      title: "Deck stairs and railing work",
+      tag: "decks",
+      location: "Northern Colorado",
     },
     {
       id: 6,
-      src: "/assets/images/service-decks.jpg",
-      alt: "Finished residential deck with slimline cable railing in Berthoud, CO",
-      title: "Modern Deck with Slimline Railings",
-      tag: "Integrated Lighting & Stairs",
-      location: "Berthoud, CO",
+      src: "/images/jobs/decks-06.jpg",
+      alt: "Pergola framing over the deck",
+      title: "Pergola framing over the deck",
+      tag: "decks",
+      location: "Northern Colorado",
+    },
+    {
+      id: 7,
+      src: "/images/jobs/decks-07.jpg",
+      alt: "Deck during the siding job",
+      title: "Deck during the siding job",
+      tag: "decks",
+      location: "Northern Colorado",
     },
   ],
 };
+
 
 export const LIMA_CONFIG = {
   company: {
@@ -371,12 +663,12 @@ export const LIMA_CONFIG = {
     tagline: "Quality Exterior Improvements. Built to Last.",
     primaryLocation: "Loveland, Colorado",
     region: "Northern Colorado",
-    phone: "970 7751830",
+    phone: "(970) 775-1830",
     phoneHref: "tel:+19707751830",
     email: "magiollilima@hotmail.com",
     emailHref: "mailto:magiollilima@hotmail.com",
     address: "Loveland, Colorado",
-    businessHours: "Mon - Sat: 8:00 AM - 6:00 PM",
+    businessHours: "Monday to Saturday, 8 am to 6 pm",
     licenseInfo: "Licensed & Fully Insured",
   },
 
@@ -392,13 +684,14 @@ export const LIMA_CONFIG = {
   services: [
     {
       id: "windows",
-      title: "WINDOWS",
+      title: "Windows",
       categoryTag: "Energy Efficiency & Comfort",
       shortDesc: "Improve your home's comfort, efficiency, and appearance with professionally installed windows.",
       fullDesc: "Colorado's dramatic temperature shifts demand high-performance glazing. We deliver precision window installations featuring advanced low-E glass, heavy-duty insulating frames, and custom architectural fits that lower energy bills and keep your home cozy year-round.",
-      image: "/assets/images/service-windows.jpg",
+      image: "/images/house3-1.jpg",
       altText: "Modern residential window installation showcasing natural mountain light",
       videoUrl: "/assets/videos/windows-install-scroll-v3.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/windows-720.mp4",
       videoPoster: "/assets/videos/windows-install-poster-v3.jpg",
       videoCaptions: [
         { text: "Scaffolding erection and structural masonry opening prep.", start: 0.05, end: 0.28 },
@@ -441,25 +734,18 @@ export const LIMA_CONFIG = {
         "Precision weather-sealing against Colorado drafts",
         "Custom replacement & architectural styles",
         "Acoustic dampening and UV interior protection"
-      ],
-      gallery: [
-        "/assets/images/custom-window-replacement-showcase.jpg",
-        "/assets/images/gallery-windows-frame-2.jpg",
-        "/assets/images/gallery-windows-frame-3.jpg",
-        "/assets/images/windows-hero.jpg",
-        "/assets/images/gallery-windows-frame-1.jpg",
-        "/assets/images/project-4.jpg"
       ]
     },
     {
       id: "doors",
-      title: "DOORS",
+      title: "Doors",
       categoryTag: "Curb Appeal & Security",
       shortDesc: "Upgrade your home's entrance with durable, stylish, and professionally installed exterior doors.",
       fullDesc: "Your exterior doors are your home's first impression and primary security barrier. We install high-durability fiberglass, steel, and artisan wood entrance doors, patio sliders, and French doors built to resist warping, drafts, and forced entry.",
-      image: "/assets/images/service-doors.jpg",
+      image: "/images/door-1.jpg",
       altText: "Contemporary residential exterior front door with architectural hardware",
       videoUrl: "/assets/videos/doors-scroll-keyint.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/doors-720.mp4",
       videoPoster: "/assets/videos/doors-poster.jpg",
       videoCaptions: [
         { text: "Structural squaring, header reinforcement, and laser leveling.", start: 0.05, end: 0.28 },
@@ -502,25 +788,18 @@ export const LIMA_CONFIG = {
         "High-density thermal insulation cores",
         "Weather-resistant finishes and custom thresholds",
         "Smooth-glide patio sliders and multi-panel systems"
-      ],
-      gallery: [
-        "/assets/images/architectural-entryway-door-showcase.jpg",
-        "/assets/images/gallery-doors-frame-2.jpg",
-        "/assets/images/gallery-doors-frame-3.jpg",
-        "/assets/images/gallery-doors-frame-1.jpg",
-        "/assets/images/project-1.jpg",
-        "/assets/images/contact-colorado-home.jpg"
       ]
     },
     {
       id: "siding",
-      title: "SIDING",
+      title: "Siding",
       categoryTag: "All-Weather Defense",
       shortDesc: "Protect your home from the elements while giving your exterior a fresh, updated look.",
       fullDesc: "Protect your exterior from high-altitude UV rays, heavy mountain snow, and severe hail storms. We specialize in robust fiber cement, engineered wood, and premium composite siding that dramatically boosts curb appeal while providing a durable barrier.",
       image: "/assets/images/siding-nova.jpg",
       altText: "Modern dark panel siding renovation with covered entry deck",
       videoUrl: "/videos/facade-renovation.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/siding-720.mp4",
       videoPoster: "/assets/videos/transformation-poster.jpg",
       videoCaptions: [
         { text: "Every transformation starts with a solid foundation.", start: 0.05, end: 0.28 },
@@ -563,25 +842,18 @@ export const LIMA_CONFIG = {
         "Breathable moisture and wind barrier installation",
         "Modern architectural colors and natural wood grains",
         "Precision mitered corners and architectural trim"
-      ],
-      gallery: [
-        "/assets/images/complete-siding-trim-showcase.jpg",
-        "/assets/images/contact-colorado-home.jpg",
-        "/assets/images/gallery-siding-frame-2.jpg",
-        "/assets/images/siding-nova.jpg",
-        "/assets/images/gallery-siding-frame-3.jpg",
-        "/assets/images/gallery-siding-frame-1.jpg"
       ]
     },
     {
       id: "decks",
-      title: "DECKS",
+      title: "Decks",
       categoryTag: "Outdoor Colorado Living",
       shortDesc: "Create a space to enjoy Colorado's outdoors with a deck designed around your home and lifestyle.",
       fullDesc: "Take full advantage of 300 days of Colorado sunshine. From spacious multi-level entertainment decks to private cedar and composite outdoor retreats, we engineer sturdy structures designed to handle snow loads and mountain living.",
-      image: "/assets/images/service-decks.jpg",
-      altText: "Beautiful residential outdoor deck with mountain and forest view",
+      image: "/images/jobs/decks-08.jpg",
+      altText: "Cedar deck with a metal-roof gazebo and covered pergola under a blue Colorado sky",
       videoUrl: "/assets/videos/decks-scroll-keyint.mp4",
+      mobileVideoUrl: "/assets/videos/mobile/decks-720.mp4",
       videoPoster: "/assets/videos/decks-poster.jpg",
       videoCaptions: [
         { text: "Precision vertical posts and anchor foundation.", start: 0.05, end: 0.28 },
@@ -624,274 +896,7 @@ export const LIMA_CONFIG = {
         "Engineered footings and heavy-duty load framing",
         "Integrated railings, stairs, and modern accents",
         "Built-in perimeter and stair step low-voltage LED lighting"
-      ],
-      gallery: [
-        "/assets/images/colorado-mountain-view-deck-showcase.jpg",
-        "/assets/images/colorado-deck-showcase.jpg",
-        "/assets/images/gallery-decks-frame-2.jpg",
-        "/assets/images/gallery-decks-frame-3.jpg",
-        "/assets/images/gallery-decks-frame-1.jpg",
-        "/assets/images/gallery-windows-frame-2.jpg"
       ]
     }
-  ] as ServiceItem[],
-
-  projects: [
-    {
-      id: 1,
-      slug: "custom-window-replacement",
-      title: "Custom Window Replacement",
-      category: "windows",
-      categoryLabel: "Windows",
-      location: "Loveland, CO",
-      image: "/assets/images/custom-window-replacement-showcase.jpg",
-      altText: "Professional installer securing custom residential window frame in Loveland, CO",
-      description: "Complete full-frame window replacement optimizing mountain view sightlines and interior thermal comfort.",
-      longDescription: "Engineered specifically for Loveland's microclimate and mountain weather swings. This project replaced deteriorating single-pane glass with custom-dimensioned, low-E triple-pane frames that withstand high-altitude UV radiation while cutting seasonal heating costs.",
-      features: [
-        "Argon-insulated triple-pane glass",
-        "Concealed heavy-duty weatherstripping",
-        "Architectural matte black composite frames",
-        "Lifetime structural warranty"
-      ],
-      gallery: [
-        "/assets/images/project-1.jpg",
-        "/assets/images/project-4.jpg",
-        "/assets/images/service-windows.jpg"
-      ],
-      year: "2024",
-      area: "2,400 SQ FT",
-      scope: "LOW-E TRIPLE PANE",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 2,
-      slug: "architectural-entryway-door",
-      title: "Architectural Entryway Door",
-      category: "doors",
-      categoryLabel: "Doors",
-      location: "Loveland, CO",
-      image: "/assets/images/architectural-entryway-door-showcase.jpg",
-      altText: "Artisan craftsman laser leveling and hanging solid wood entry door in Loveland, CO",
-      description: "High-security insulated front door with sleek satin nickel hardware and custom weatherstripping.",
-      longDescription: "A statement entrance blending structural security and artisan exterior styling. Installed with heavy-duty multi-point locking deadbolts and insulated polyurethane thermal cores that block cold drafts from Northern Colorado winter storms.",
-      features: [
-        "Reinforced fiberglass woodgrain skin",
-        "Thermal break aluminum threshold",
-        "Multi-point deadbolt security locking",
-        "Low-E insulated decorative sidelight"
-      ],
-      gallery: [
-        "/assets/images/project-5.jpg",
-        "/assets/images/service-doors.jpg"
-      ],
-      year: "2024",
-      area: "CUSTOM ENTRY",
-      scope: "FIBERGLASS MULTI-LOCK",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 3,
-      slug: "complete-siding-and-trim-renovation",
-      title: "Complete Siding & Trim Renovation",
-      category: "siding",
-      categoryLabel: "Siding",
-      location: "Loveland, CO",
-      image: "/assets/images/complete-siding-trim-showcase.jpg",
-      altText: "Exterior siding specialist installing weather-tight horizontal lap panels in Loveland, CO",
-      description: "Full exterior siding replacement using premium weather-resistant panels and precision corner miter joints.",
-      longDescription: "An end-to-end exterior transformation combining durable fiber cement horizontal lap siding with custom-milled cedar trim accents. Engineered to provide an impenetrable moisture barrier against wind-driven hail, freeze-thaw cycles, and summer sun.",
-      videoUrl: "/videos/facade-renovation.mp4",
-      videoPoster: "/assets/videos/transformation-poster.jpg",
-      videoCaptions: [
-        { text: "Every transformation starts with a solid foundation.", start: 0.05, end: 0.28 },
-        { text: "Protection begins beneath the surface.", start: 0.30, end: 0.52 },
-        { text: "Precision in every siding detail.", start: 0.55, end: 0.78 },
-        { text: "A renewed exterior. Built to last.", start: 0.80, end: 0.98 }
-      ],
-      roadmap: [
-        {
-          step: 1,
-          title: "Tear-Off & Substrate Inspection",
-          description: "Stripping deteriorated exterior cladding, evaluating structural sheathing integrity, and repairing sub-wall framing.",
-          start: 0,
-          end: 0.25
-        },
-        {
-          step: 2,
-          title: "HardieWrap Weather Barrier System",
-          description: "Applying non-woven breathable weather resistive barrier with sealed flashing tape around all penetrations and corners.",
-          start: 0.25,
-          end: 0.50
-        },
-        {
-          step: 3,
-          title: "Laser-Aligned Fiber Cement Installation",
-          description: "Fastening high-durability horizontal lap panels and natural cedar trim accents with calibrated blind-nailing fasteners.",
-          start: 0.50,
-          end: 0.75
-        },
-        {
-          step: 4,
-          title: "Mitered Corners & Architectural Sealants",
-          description: "Precision-cutting seamless corner joints, applying elastomeric architectural sealants, and inspecting UV-cured finish.",
-          start: 0.75,
-          end: 1.0
-        }
-      ],
-      features: [
-        "Class A fire-rated fiber cement siding",
-        "Breathable weather-resistant barrier (HardieWrap)",
-        "Precision mitered aluminum corners and cedar headers",
-        "ColorPlus UV-resistant architectural finish"
-      ],
-      gallery: [
-        "/assets/images/project-2.jpg",
-        "/assets/images/project-3.jpg",
-        "/assets/images/siding-nova.jpg"
-      ],
-      year: "2024",
-      area: "3,850 SQ FT",
-      scope: "HARDIEWRAP & CEDAR TRIM",
-      timeline: "-4 DAYS",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 4,
-      slug: "colorado-mountain-view-deck",
-      title: "Colorado Mountain View Deck",
-      category: "decks",
-      categoryLabel: "Decks",
-      location: "Loveland, CO",
-      image: "/assets/images/colorado-mountain-view-deck-showcase.jpg",
-      altText: "Deck builder fastening cedar planks with Rocky Mountain vista in Loveland, CO",
-      description: "Heavy-timber deck build designed for outdoor entertaining, high snow load capacity, and lasting beauty.",
-      longDescription: "Crafted to take full advantage of Colorado's 300 days of sunshine. Built on engineered concrete helical piers with heavy structural glulam beams designed to effortlessly support deep winter snow loads while maintaining a seamless indoor-outdoor transition.",
-      features: [
-        "Structural glulam beam framing with powder-coated brackets",
-        "Concealed stainless steel deck fastener system",
-        "Slimline black aluminum cable baluster railings",
-        "Integrated low-voltage stair and perimeter LED lighting"
-      ],
-      gallery: [
-        "/assets/images/service-decks.jpg",
-        "/assets/images/project-6.jpg"
-      ],
-      year: "2024",
-      area: "950 SQ FT",
-      scope: "STRUCTURAL GLULAM & CABLE",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 5,
-      slug: "energy-star-double-hung-windows",
-      title: "Energy Star Double-Hung Windows",
-      category: "windows",
-      categoryLabel: "Windows",
-      location: "Loveland, CO",
-      image: "/assets/images/project-4.jpg",
-      altText: "Modern residential bedroom and living windows with dark architectural frames in Loveland, CO",
-      description: "High-efficiency double-hung window retrofit eliminating drafts and brightening living spaces.",
-      longDescription: "A whole-home window retrofit replacing old aluminum drafty sliders with high-performance double-hung units. Both sashes tilt inward for effortless cleaning, while advanced dual weather-stripping keeps indoor temperatures steady year-round.",
-      features: [
-        "Dual-sash inward tilt for easy cleaning",
-        "Low-E glass coating with UV fade prevention",
-        "Reinforced composite thermal sash frames",
-        "Sound-dampening acoustic laminate"
-      ],
-      gallery: [
-        "/assets/images/project-4.jpg",
-        "/assets/images/project-1.jpg"
-      ],
-      year: "2024",
-      area: "2,100 SQ FT",
-      scope: "DUAL-SASH RETROFIT",
-      timeline: "ON TIME",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 6,
-      slug: "patio-multi-slide-glass-doors",
-      title: "Patio Multi-Slide Glass Doors",
-      category: "doors",
-      categoryLabel: "Doors",
-      location: "Loveland, CO",
-      image: "/assets/images/service-doors.jpg",
-      altText: "Seamless indoor-outdoor patio door system in Loveland, CO",
-      description: "Smooth-gliding patio door system establishing seamless transitions between living room and patio.",
-      longDescription: "This custom 3-panel multi-slide door system disappears into a hidden wall pocket, transforming a traditional living room into a sun-drenched open-air entertaining pavilion overlooking the foothills.",
-      features: [
-        "Heavy-duty tandem ball-bearing rollers",
-        "Flush-mounted ADA sill threshold",
-        "Impact-resistant tempered safety glass",
-        "Thermally broken aluminum exterior"
-      ],
-      gallery: [
-        "/assets/images/service-doors.jpg",
-        "/assets/images/project-5.jpg"
-      ],
-      year: "2025",
-      area: "OPEN-AIR LIVING",
-      scope: "3-PANEL MULTI-SLIDE",
-      timeline: "ON SCHEDULE",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 7,
-      slug: "cedar-and-dark-accent-siding",
-      title: "Cedar & Dark Accent Siding",
-      category: "siding",
-      categoryLabel: "Siding",
-      location: "Loveland, CO",
-      image: "/assets/images/project-3.jpg",
-      altText: "Modern architectural facade with mixed material cedar and charcoal siding in Loveland, CO",
-      description: "Architectural siding installation combining horizontal wood accents with durable dark exterior siding.",
-      longDescription: "A standout architectural hybrid: western red cedar tongue-and-groove siding stained with penetrating UV oil, paired with vertical board-and-batten fiber cement siding in charcoal.",
-      features: [
-        "Clear grade Western Red Cedar siding",
-        "Rainscreen ventilation gap system",
-        "Corrosion-resistant stainless fasteners",
-        "Custom flashing at material transitions"
-      ],
-      gallery: [
-        "/assets/images/project-3.jpg",
-        "/assets/images/project-2.jpg"
-      ],
-      year: "2024",
-      area: "4,100 SQ FT",
-      scope: "RED CEDAR & ACCENT PANELS",
-      timeline: "+2 DAYS",
-      budgetStatus: "ON TARGET"
-    },
-    {
-      id: 8,
-      slug: "low-maintenance-composite-decking",
-      title: "Low-Maintenance Composite Decking",
-      category: "decks",
-      categoryLabel: "Decks",
-      location: "Loveland, CO",
-      image: "/assets/images/project-6.jpg",
-      altText: "Finished composite deck with integrated railings in Loveland, CO",
-      description: "UV-stabilized composite deck build with concealed fasteners and modern safety railing system.",
-      longDescription: "Zero-splinter, zero-stain composite decking engineered for heavy use and high-altitude Colorado sun. Resists mold, rot, scratching, and fading with a 30-year manufacturer warranty.",
-      features: [
-        "Capped polymer composite core",
-        "Grooved board profiles with hidden clips",
-        "Non-slip embossed natural woodgrain texture",
-        "Matching composite fascia and stair risers"
-      ],
-      gallery: [
-        "/assets/images/project-6.jpg",
-        "/assets/images/service-decks.jpg"
-      ],
-      year: "2024",
-      area: "1,200 SQ FT",
-      scope: "CAPPED POLYMER DECKING",
-      timeline: "-3 DAYS",
-      budgetStatus: "ON TARGET"
-    }
-  ] as ProjectItem[]
+  ] as ServiceItem[]
 };

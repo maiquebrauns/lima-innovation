@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cenas 1–3 · céu e chão atrás da casa · opções</title>
+<style>
+:root{--bg:#15110e;--card:#201a16;--line:#3a2f28;--txt:#f3ecdd;--mut:#a89c8c;--or:#e8581f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:20px 24px 28px}
+h1{font-weight:800;font-size:26px;letter-spacing:-.5px}
+.sub{color:var(--mut);font-size:14px;margin-top:4px;max-width:1100px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg);padding:14px 0 12px;margin-bottom:6px}
+button,select{font:inherit;font-size:14px;font-weight:700;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--or);border-color:var(--or);color:#fff}
+.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--mut);min-width:118px}
+#scrub{flex:1 1 220px;accent-color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid.solo{grid-template-columns:1fr}.grid.solo .panel:not(.focus){display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel header{display:flex;align-items:baseline;gap:10px;padding:12px 16px 10px}
+.tag{font-weight:800;font-size:13px;background:var(--or);color:#fff;border-radius:6px;padding:2px 8px}
+.panel.ref .tag{background:#5a4a3e}
+.panel h2{font-weight:700;font-size:19px}
+.panel header button{margin-left:auto;padding:4px 10px;font-size:12px}
+.panel p{color:var(--mut);font-size:13.5px;line-height:1.45;padding:0 16px 12px}
+.stage{position:relative;width:100%;overflow:hidden;background:#000}
+.stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}body{padding:16px}}
+/* filme em pé (9:16): todos os quadros numa fileira, cabendo na altura da tela */
+body.vert .grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+body.vert .panel header{flex-wrap:wrap;padding:10px 12px 8px}body.vert .panel h2{font-size:16px}body.vert .panel p{padding:0 12px 10px}
+body.vert .panel{display:flex;flex-direction:column}
+body.vert .panel p{flex:1;font-size:12.5px}
+body.vert .stage{width:min(100%,calc((100vh - 250px) * var(--ar)));margin:0 auto 12px}
+body.vert .grid.solo .stage{width:min(100%,calc((100vh - 190px) * var(--ar)))}
+@media (max-width:900px){body.vert .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<h1>Cenas 1–3 · céu e chão atrás da casa · 4 opções</h1>
+<p class="sub">A casa, o vento, o martelo e os textos ficam iguais. Muda o céu atrás e a faixa do chão embaixo, que também muda quando a casa fica pronta.</p>
+<div class="bar">
+  <button id="play" class="on">Pausar</button>
+  <button id="restart">Do início</button>
+  <select id="range"><option value="0-13.27" selected>Loop: cenas 1 a 3 inteiras (0–13,27 s)</option><option value="0-8.2">Loop: dor + virada (vento, tábua) (0–8,2 s)</option><option value="8.2-13.27">Loop: casa ficando pronta (8,2–13,27 s)</option></select>
+  <select id="speed"><option value="0.25">0,25x</option><option value="0.5">0,5x</option><option value="1" selected>1x</option></select>
+  <input id="scrub" type="range" step="0.01">
+  <span class="time" id="time">00:00.00</span>
+</div>
+<div class="grid" id="grid">
+  <section class="panel ref"><header><span class="tag">ATUAL</span><h2>Como está hoje</h2><button data-solo>ampliar</button></header>
+    <p>Céu liso escuro e chão liso verde-escuro.</p>
+    <div class="stage"><iframe src="fundo1-atual.html" loading="eager"></iframe><div class="load">carregando…</div></div></section>
+  <section class="panel"><header><span class="tag">A</span><h2>Bairro à noite → amanhecer</h2><button data-solo>ampliar</button></header>
+    <p>Céu com estrelas piscando e lua, morros e casas vizinhas com janelas acesas; chão de grama que balança com o vento e um caminho de pedras até a porta. Na reforma amanhece: estrelas somem, janelas apagam, a grama fica verde.</p>
+    <div class="stage"><iframe src="fundo1-opcao-A.html" loading="eager"></iframe><div class="load">carregando…</div></div></section>
+  <section class="panel"><header><span class="tag">B</span><h2>Canteiro de obra</h2><button data-solo>ampliar</button></header>
+    <p>Nuvens passando com o vento e montanhas apagadas; o chão vira terra de obra com cascalho, marcas de pneu, pilha de madeira e carrinho de mão. Na reforma, um rolo de grama desenrola por cima da terra e a madeira e o carrinho saem.</p>
+    <div class="stage"><iframe src="fundo1-opcao-B.html" loading="eager"></iframe><div class="load">carregando…</div></div></section>
+  <section class="panel"><header><span class="tag">C</span><h2>Tempestade nas montanhas</h2><button data-solo>ampliar</button></header>
+    <p>Montanhas do Colorado com neve no topo e nuvens pesadas; chuva inclinada pelo vento e um relâmpago no &quot;deserves better&quot;; o chão molhado reflete a casa e faz poças. Na reforma a chuva para, as nuvens abrem e o reflexo fica quente.</p>
+    <div class="stage"><iframe src="fundo1-opcao-C.html" loading="eager"></iframe><div class="load">carregando…</div></div></section>
+  <section class="panel"><header><span class="tag">D</span><h2>Planta de obra</h2><button data-solo>ampliar</button></header>
+    <p>Fundo azul de planta com grade que desliza e linhas de cota; o chão vira um corte técnico com hachura e uma régua de escala embaixo. Na reforma a planta esquenta e a grade some aos poucos.</p>
+    <div class="stage"><iframe src="fundo1-opcao-D.html" loading="eager"></iframe><div class="load">carregando…</div></div></section>
+</div>
+<script>
+const frames = [...document.querySelectorAll(".stage iframe")];
+const players = [];
+const $ = id => document.getElementById(id);
+let playing = true, last = performance.now(), SPEED = 1;
+let [BEG, END] = $("range").value.split("-").map(parseFloat), t = BEG;
+$("scrub").min = BEG; $("scrub").max = END;
+let W = 1920, H = 1080;
+const fit = () => (document.body.classList.toggle("vert", H > W), document.body.style.setProperty("--ar", W / H), frames.forEach(f => { const st = f.parentNode; st.style.aspectRatio = W + "/" + H; f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = "scale(" + (st.clientWidth / W) + ")"; }));
+new ResizeObserver(fit).observe(document.body); fit();
+frames.forEach((f, i) => f.addEventListener("load", async () => {
+  const win = f.contentWindow;
+  for (let n = 0; n < 200 && !(win.__timelines && win.__timelines.main); n++) await new Promise(r => setTimeout(r, 25));
+  try { await win.document.fonts.ready; } catch (e) {}
+  const tl = win.__timelines && win.__timelines.main;
+  if (!tl) { f.nextElementSibling.textContent = "erro ao carregar"; return; }
+  const root = win.document.querySelector('[data-composition-id="main"]');
+  if (root && root.dataset.width) { W = +root.dataset.width; H = +root.dataset.height; fit(); }
+  // no HyperFrames quem liga cada cena e toca os vídeos é o player; aqui isso é feito à mão
+  const clips = [...win.document.querySelectorAll(".clip[data-start]")].filter(el => el.tagName !== "VIDEO" && el.tagName !== "AUDIO").map(el => ({ el, s: +el.dataset.start, d: +el.dataset.duration }));
+  const vids = [...win.document.querySelectorAll("video[data-start]")].map(el => ({ el, s: +el.dataset.start, d: +el.dataset.duration, m: +(el.dataset.mediaStart || 0) }));
+  vids.forEach(v => { v.el.muted = true; v.el.preload = "auto"; });
+  players[i] = { tl, clips, vids };
+  f.nextElementSibling.remove();
+  render();
+}));
+function render() {
+  const tt = Math.max(.001, t);
+  players.forEach(p => { if (!p) return;
+    p.clips.forEach(c => { c.el.style.visibility = tt >= c.s && tt < c.s + c.d ? "" : "hidden"; });
+    p.vids.forEach(v => {
+      const on = tt >= v.s && tt < v.s + v.d, el = v.el, target = v.m + Math.min(Math.max(tt - v.s, 0), v.d);
+      el.style.visibility = on ? "" : "hidden";
+      if (on && playing) { if (el.playbackRate !== SPEED) el.playbackRate = SPEED; if (Math.abs(el.currentTime - target) > .2) el.currentTime = target; if (el.paused) el.play().catch(() => {}); }
+      else { if (!el.paused) el.pause(); if (Math.abs(el.currentTime - target) > .03) el.currentTime = target; }
+    });
+    p.tl.seek(tt, false);
+  });
+  const s = Math.floor(t), cs = Math.floor((t - s) * 100);
+  $("time").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") + "." + String(cs).padStart(2, "0");
+  $("scrub").value = t;
+}
+function tick(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing) { t += dt * SPEED; if (t >= END) t = BEG; render(); } requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pausar" : "Tocar"; $("play").classList.toggle("on", playing); render(); };
+$("restart").onclick = () => { t = BEG; render(); };
+$("range").onchange = e => { [BEG, END] = e.target.value.split("-").map(parseFloat); $("scrub").min = BEG; $("scrub").max = END; t = BEG; render(); };
+$("speed").onchange = e => { SPEED = parseFloat(e.target.value); };
+$("scrub").oninput = e => { t = parseFloat(e.target.value); render(); };
+document.querySelectorAll("[data-solo]").forEach(b => b.onclick = () => {
+  const panel = b.closest(".panel"), grid = $("grid"), was = panel.classList.contains("focus");
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("focus"));
+  document.querySelectorAll("[data-solo]").forEach(x => x.textContent = "ampliar");
+  grid.classList.toggle("solo", !was);
+  if (!was) { panel.classList.add("focus"); b.textContent = "ver todas"; }
+  requestAnimationFrame(fit);
+});
+document.addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); $("play").click(); } });
+</script>
+</body>
+</html>

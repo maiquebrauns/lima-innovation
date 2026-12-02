@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>promessa2 · opção B</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Archivo";src:url("assets/fonts/Archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--forest:#1f302b;--pine:#2e4a40;--cedar:#a45a2a;--cedar2:#c8743e;--snow:#f3f4f1;--ink:#18211e;--granite:#5b625e;--line:#d3d7d1;--mist:#b9c0bb;--f:"Archivo",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--forest)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--forest);font-family:var(--f);color:var(--snow)}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--forest)}
+.cam,.full{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 50%}
+svg.lay{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;will-change:transform}
+.hl{position:relative;isolation:isolate;margin-left:.16em}
+.pill{position:absolute;left:-.16em;right:-.02em;top:.06em;bottom:.02em;border-radius:.2em;background:var(--cedar);z-index:-1;transform-origin:0 50%;transform:scaleX(0)}
+.confetti{position:absolute;width:16px;height:9px;border-radius:2px;opacity:0}
+.t{position:absolute;left:80px;width:920px;font-weight:800;letter-spacing:-2px;line-height:1.08}
+.c{left:0;width:1080px;text-align:center}
+.ink{color:var(--ink)}
+.acc{color:var(--cedar2)}
+.grid{position:absolute;left:-160px;top:-160px;width:1400px;height:2400px;background-image:linear-gradient(rgba(243,244,241,.055) 2px,transparent 2px),linear-gradient(90deg,rgba(243,244,241,.055) 2px,transparent 2px);background-size:80px 80px}
+.grid.dk{background-image:linear-gradient(rgba(24,33,30,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(24,33,30,.06) 2px,transparent 2px)}
+/* logo do site: dois traços de montanha/telhado + LIMA / INNOVATIONS LLC */
+.logo{position:absolute;left:0;width:1080px;display:flex;align-items:center;justify-content:center;gap:28px}
+.logo.col{flex-direction:column;gap:18px}
+.mk{fill:none;stroke:var(--cedar2);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.nm{display:flex;flex-direction:column}
+.logo.col .nm{align-items:center}
+.l1{font-weight:800;letter-spacing:.12em;line-height:1}
+.l2{font-weight:600;letter-spacing:.22em;color:var(--mist);line-height:1;margin-top:.5em}
+.chips{position:absolute;left:0;top:1420px;width:1080px;display:flex;justify-content:center;gap:18px}
+.chip{height:78px;padding:0 30px;border-radius:39px;background:rgba(243,244,241,.1);border:3px solid rgba(243,244,241,.35);font:700 36px/72px var(--f);color:var(--snow)}
+.stk{position:absolute;left:0;width:1080px;text-align:center}
+.sticker{display:inline-flex;align-items:center;gap:18px;padding:22px 40px;border-radius:16px;background:var(--cedar);color:#fff;font:900 72px/1 var(--f);letter-spacing:-1px;white-space:nowrap;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.sticker.lt{background:var(--snow);color:var(--forest)}
+.sticker svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.dust{position:absolute;border-radius:50%;background:#b8b2a6;opacity:0}
+/* prancheta do orçamento */
+.clipb{position:absolute;width:640px;height:620px;border-radius:34px;background:var(--pine);padding:56px 34px 34px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.paper{position:relative;background:#fff;border-radius:14px;height:100%;padding:44px 44px}
+.paper h4{font:800 30px/1 var(--f);letter-spacing:.2em;color:var(--granite);margin-bottom:18px}
+.row{display:flex;align-items:center;gap:26px;font:700 46px/1 var(--f);color:var(--ink);height:108px;border-bottom:3px solid #e6e9e4}
+.box{width:62px;height:62px;border:5px solid var(--pine);border-radius:12px;display:block;flex:none}
+.box svg{width:100%;height:100%;overflow:visible}
+.ck{fill:none;stroke:var(--cedar);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.clipt{position:absolute;left:50%;top:-22px;width:220px;height:70px;margin-left:-110px;border-radius:16px;background:var(--cedar)}
+.stamp{position:absolute;padding:8px 30px;border:9px solid var(--cedar);border-radius:18px;color:var(--cedar);font:900 120px/1 var(--f);letter-spacing:2px;background:rgba(255,255,255,.75);white-space:nowrap}
+/* polaroids das obras */
+.pol{position:absolute;background:#fff;padding:20px 20px 0;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.pol img{display:block;object-fit:cover}
+.pol b{display:block;font:800 40px/90px var(--f);color:var(--ink);text-align:center;letter-spacing:-1px}
+.shine{position:absolute;left:0;top:0;width:220px;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));opacity:0}
+.flake{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.8);opacity:0}
+.mini{position:absolute;width:160px;background:#fff;padding:9px 9px 26px;box-shadow:0 14px 28px rgba(0,0,0,.22)}
+.mini img{display:block;width:142px;height:120px;object-fit:cover}
+.btn{display:inline-block;height:136px;padding:0 70px;border-radius:68px;background:var(--cedar);color:#fff;font:900 60px/136px var(--f);box-shadow:0 18px 50px rgba(164,90,42,.5)}
+</style>
+<script>window.__timelines = window.__timelines || {};</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="42.273" data-width="1080" data-height="1920">
+
+<!-- ===== CENAS 1 A 3: dor, virada e marca (a mesma casa do começo ao fim) ===== -->
+<section id="s1" class="scene clip" data-start="0" data-duration="13.273" data-track-index="1" style="z-index:1;background:#1c2a25">
+  <div class="full" id="warm1" style="background:linear-gradient(180deg,#24392f 0%,#3b4b3a 45%,#a45a2a 100%);opacity:0"></div>
+  <div class="cam" id="cam1">
+    <div id="sun1" style="position:absolute;left:300px;top:560px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,#f1c27d 0%,#e3a65a 55%,rgba(227,166,90,0) 72%)"></div>
+    <div class="cam" id="hw1"><svg class="lay" id="hs1"></svg></div>
+    <div class="t" id="l1" style="top:190px;font-size:80px">Drafty <span class="acc">windows.</span></div>
+    <div class="t" id="l2" style="top:282px;font-size:80px">Peeling <span class="acc">siding.</span></div>
+    <div class="t" id="l3" style="top:374px;font-size:80px">A <span class="acc">deck</span> you're afraid to step on.</div>
+    <div class="t c" id="v1a" style="top:220px;font-size:108px">Your home</div>
+    <div class="t c" id="v1b" style="top:338px;font-size:108px">deserves <span id="bt1">better.</span></div>
+    <div class="logo" id="lg1" style="top:220px">
+      <svg class="mk" viewBox="0 0 40 32" style="width:190px;height:152px;stroke-width:2.8"><path class="p1" d="M4 26L16 8L24 18L30 10L38 26"/><path class="p2" d="M12 26L16 20L20 26"/></svg>
+      <div class="nm"><div class="l1" style="font-size:112px">LIMA</div><div class="l2" style="font-size:30px">INNOVATIONS LLC</div></div>
+    </div>
+    <div class="chips"><div class="chip" id="cp1">Windows</div><div class="chip" id="cp2">Doors</div><div class="chip" id="cp3">Siding</div><div class="chip" id="cp4">Decks</div></div>
+    <div class="stk" style="top:1560px"><span class="sticker" id="dr1"><svg viewBox="0 0 40 40"><path d="M7 21l9 9 17-19"/></svg>Done right.</span></div>
+  </div>
+  <div class="full" id="ov1" style="background:#f3f4f1;opacity:0"></div>
+</section>
+
+<!-- ===== CENA 4: passo 1, medir e orçar ===== -->
+<section id="s2" class="scene clip" data-start="13.273" data-duration="4.955" data-track-index="2" style="z-index:2;background:#f3f4f1">
+  <div class="grid dk" id="gr2"></div>
+  <div class="cam" id="cam2">
+    <div class="t ink" id="a2" style="top:170px;font-size:78px">We come out,</div>
+    <div class="t ink" id="b2" style="top:256px;font-size:78px">measure everything,</div>
+    <div class="t ink" id="c2" style="top:342px;font-size:78px">a clear, <span id="f2">free</span> quote.</div>
+    <svg class="lay" id="sv2"></svg>
+    <div class="clipb" id="cb2" style="left:220px;top:1200px">
+      <div class="paper">
+        <h4>YOUR QUOTE</h4>
+        <div class="row"><i class="box"><svg viewBox="0 0 40 40"><path class="ck" pathLength="1" d="M8 21l8 8 16-18"/></svg></i>Site visit</div>
+        <div class="row"><i class="box"><svg viewBox="0 0 40 40"><path class="ck" pathLength="1" d="M8 21l8 8 16-18"/></svg></i>Measurements</div>
+        <div class="row" style="border:0"><i class="box"><svg viewBox="0 0 40 40"><path class="ck" pathLength="1" d="M8 21l8 8 16-18"/></svg></i>Written quote</div>
+      </div>
+      <div class="clipt"></div>
+      <div class="stamp" data-layout-allow-overlap id="st2" style="right:-30px;bottom:-50px">FREE</div>
+    </div>
+  </div>
+  <div class="full" id="ov2" style="background:#1f302b;opacity:0"></div>
+</section>
+
+<!-- ===== CENA 5: passo 2, a obra ===== -->
+<section id="s3" class="scene clip" data-start="18.227" data-duration="5.727" data-track-index="1" style="z-index:3">
+  <div class="grid" id="gr3"></div>
+  <div class="cam" id="cam3">
+    <div class="t" id="a3" style="top:170px;font-size:84px">Tear off the old.</div>
+    <div class="t" id="b3" style="top:264px;font-size:84px">Build it <span id="n3">new.</span></div>
+    <div class="pol" data-layout-allow-overlap id="p31" style="left:250px;top:470px;width:580px"><img src="assets/img/siding-04.jpg" style="width:540px;height:540px" alt=""><b>Tear-off</b></div>
+    <div class="pol" data-layout-allow-overlap id="p32" style="left:250px;top:470px;width:580px"><img src="assets/img/siding-06.jpg" style="width:540px;height:540px" alt=""><b>Weather barrier</b></div>
+    <div class="pol" data-layout-allow-overlap id="p33" style="left:250px;top:470px;width:580px"><img src="assets/img/siding-07.jpg" style="width:540px;height:540px" alt=""><b>New siding</b><div class="shine" id="sh3"></div></div>
+    <div id="sun3" style="position:absolute;left:800px;top:330px;width:200px;height:200px">
+      <svg viewBox="-100 -100 200 200" style="width:200px;height:200px;overflow:visible"><g id="rays3"></g><circle r="46" fill="#e9b45f"/></svg>
+    </div>
+    <div class="t" id="c3" style="top:1350px;font-size:84px">Made for</div>
+    <div class="t acc" id="d3" style="top:1444px;font-size:96px">Colorado weather.</div>
+  </div>
+  <div class="full" id="wp3" style="background:#f3f4f1;transform-origin:0 50%;transform:scaleX(0)"></div>
+</section>
+
+<!-- ===== CENA 6: prova, desde 2012 no norte do Colorado ===== -->
+<section id="s4" class="scene clip" data-start="23.955" data-duration="5.727" data-track-index="2" style="z-index:4;background:#f3f4f1">
+  <div class="cam" id="cam4">
+    <div class="stk" style="top:150px"><span class="stamp" id="st4" style="position:relative;display:inline-block;font-size:96px">SINCE 2012</span></div>
+    <div class="t c ink" id="a4" style="top:340px;font-size:70px">Homes all across</div>
+    <div class="t c ink" id="b4" style="top:420px;font-size:70px"><span class="acc">Northern Colorado</span></div>
+    <svg class="lay" id="sv4"></svg>
+    <div id="strip4"></div>
+  </div>
+  <div class="full" id="ov4" style="background:#1f302b;opacity:0"></div>
+</section>
+
+<!-- ===== CENAS 7 A 9: promessa, oferta e contato ===== -->
+<section id="s5" class="scene clip" data-start="29.682" data-duration="12.591" data-track-index="1" style="z-index:5;background:linear-gradient(180deg,#1f302b 0%,#2e4a40 48%,#a45a2a 100%)">
+  <div class="full" id="pa5">
+    <div id="sun5" style="position:absolute;left:280px;top:520px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#f3cb88 0%,#e7a95e 55%,rgba(231,169,94,0) 72%)"></div>
+    <div class="cam" id="hw5"><svg class="lay" id="hs5"></svg></div>
+    <div class="t c" id="a5" style="top:200px;font-size:88px">Quality exterior</div>
+    <div class="t c" id="b5" style="top:296px;font-size:88px">improvements.</div>
+    <div class="stk" style="top:1450px"><span class="sticker lt" id="bl5">BUILT TO LAST</span></div>
+  </div>
+  <div class="full" id="pb5">
+    <div class="clipb" id="cb5" style="left:220px;top:520px">
+      <div class="paper">
+        <h4>ESTIMATE</h4>
+        <div class="row">Windows · Doors</div>
+        <div class="row">Siding · Decks</div>
+        <div class="row" style="border:0">On-site visit</div>
+      </div>
+      <div class="clipt"></div>
+      <div class="stamp" data-layout-allow-overlap id="st5" style="left:120px;top:470px;font-size:96px">FREE</div>
+    </div>
+    <div class="t c" id="c5" style="top:1330px;font-size:80px">Get your free estimate</div>
+    <div class="t c acc" id="d5" style="top:1424px;font-size:132px">today.</div>
+  </div>
+  <div class="full" id="ov5" style="background:#1f302b;opacity:0"><div class="grid" id="gr5"></div></div>
+  <div class="full" id="pc5">
+    <div class="logo col" id="lg5" style="top:540px">
+      <svg class="mk" viewBox="0 0 40 32" style="width:300px;height:240px;stroke-width:2.6"><path class="p1" d="M4 26L16 8L24 18L30 10L38 26"/><path class="p2" d="M12 26L16 20L20 26"/></svg>
+      <div class="nm"><div class="l1" style="font-size:150px">LIMA</div><div class="l2" style="font-size:40px">INNOVATIONS LLC</div></div>
+    </div>
+    <div style="position:absolute;left:0;top:1170px;width:1080px;display:flex;justify-content:center;align-items:center;gap:28px">
+      <svg id="ph5" viewBox="0 0 100 100" style="width:110px;height:110px;flex:none"><circle cx="50" cy="50" r="50" fill="#a45a2a"/><path d="M34 26c4-2 7 0 9 5l3 7c1 3 0 5-2 7l-3 2c2 6 7 11 13 13l2-3c2-2 4-3 7-2l7 3c5 2 7 5 5 9-3 6-8 9-14 8-20-3-34-17-37-37-1-6 3-10 10-12z" fill="#f3f4f1"/></svg>
+      <div id="num5" style="font:800 100px/1 var(--f);letter-spacing:-2px;white-space:nowrap"><span id="n51">(970)</span> <span id="n52">775-</span><span id="n53">1830</span></div>
+    </div>
+    <div class="t c" id="e5" style="top:1320px;font-size:36px;font-weight:600;letter-spacing:.02em;color:var(--mist)">Since 2012 · Licensed &amp; Fully Insured</div>
+    <div class="stk" style="top:1470px"><span class="btn" id="bt5">Call now</span></div>
+  </div>
+</section>
+
+<!-- narração: voz sd63ZkbzEI8aQTTWX7VK (ElevenLabs Eleven v4). Para mover uma fala, mude só o data-start. -->
+<!-- S1 · drafty windows / peeling siding / deck --><audio id="vo01" class="clip" src="assets/audio/vo/sd63-110/take01.mp3" data-start="0.273" data-duration="4.808" data-track-index="10" data-volume="1"></audio>
+<!-- S2 · your home deserves better --><audio id="vo02" class="clip" src="assets/audio/vo/sd63-110/take02.mp3" data-start="5.636" data-duration="1.883" data-track-index="10" data-volume="1"></audio>
+<!-- S3 · Lima Innovations, windows, doors, siding and decks --><audio id="vo03" class="clip" src="assets/audio/vo/sd63-110/take03.mp3" data-start="8.091" data-duration="4.667" data-track-index="10" data-volume="1"></audio>
+<!-- S4 · passo 1, medir e orçar --><audio id="vo04" class="clip" src="assets/audio/vo/sd63-110/take04.mp3" data-start="13.455" data-duration="4.16" data-track-index="10" data-volume="1"></audio>
+<!-- S5 · passo 2, a obra --><audio id="vo05" class="clip" src="assets/audio/vo/sd63-110/take05.mp3" data-start="18.273" data-duration="5.102" data-track-index="10" data-volume="1"></audio>
+<!-- S6 · since 2012 --><audio id="vo06" class="clip" src="assets/audio/vo/sd63-110/take06.mp3" data-start="24.091" data-duration="5.167" data-track-index="10" data-volume="1"></audio>
+<!-- S7 · built to last --><audio id="vo07" class="clip" src="assets/audio/vo/sd63-110/take07.mp3" data-start="29.818" data-duration="3.274" data-track-index="10" data-volume="1"></audio>
+<!-- S8 · free estimate --><audio id="vo08" class="clip" src="assets/audio/vo/sd63-110/take08.mp3" data-start="33.636" data-duration="1.608" data-track-index="10" data-volume="1"></audio>
+<!-- S9 · telefone --><audio id="vo09" class="clip" src="assets/audio/vo/sd63-110/take09.mp3" data-start="35.818" data-duration="4.959" data-track-index="10" data-volume="1"></audio>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+(function(){
+const tl = gsap.timeline({ paused: true });
+// cores da marca para o código (as mesmas dos tokens CSS)
+const COR = { acento: "#a45a2a", acento2: "#c8743e", claro: "#f3f4f1", claro2: "#ffffff", amarelo: "#e3b04b", verde: "#7fa08f", apagado: "#5b625e" };
+// deslocamento global: se uma cena encolher ou crescer, aumente SHIFT no ponto certo em vez de reescrever os tempos seguintes.
+// Só posições numéricas > 0 mudam (os estados iniciais em 0 ficam onde estão).
+let SHIFT = 0, inShift = false;
+["to", "from", "fromTo", "set"].forEach(m => { const orig = tl[m]; tl[m] = function (...a) {
+  if (!inShift && SHIFT) { const k = a.length - 1; if (typeof a[k] === "number" && a[k] > 0) a[k] -= SHIFT; }
+  const prev = inShift; inShift = true; try { return orig.apply(this, a); } finally { inShift = prev; } }; });
+const S = (t, v) => tl.set(t, v, 0);
+// PRNG com semente fixa: faíscas e réguas sempre iguais em todo render
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+// transforms SVG escritos direto no atributo: o ponto de giro nunca muda, em qualquer quadro
+const TR = (sel, a, b, dur, ease, at, extra) => tl.fromTo(sel, { attr: { transform: a } }, Object.assign({ attr: { transform: b }, duration: dur, ease: ease, immediateRender: false }, extra || {}), at);
+/* ---------- texto vivo: cada letra vira um <span class="ch"> e ganha movimento próprio ---------- */
+let kseed = 4242; const krnd = () => (kseed = (kseed * 16807) % 2147483647) / 2147483647;
+const kr = (a, b) => a + krnd() * (b - a);
+const splitChars = sel => {
+  const out = [];
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      // cada palavra fica num bloco que não quebra; as letras dentro dela se movem soltas
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const wd = document.createElement("span"); wd.className = "wd";
+        [...part].forEach(chr => { const sp = document.createElement("span"); sp.className = "ch"; sp.textContent = chr; wd.appendChild(sp); out.push(sp); });
+        frag.appendChild(wd);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1 && c.tagName !== "BR") walk(c);
+  });
+  walk(document.querySelector(sel));
+  return out;
+};
+// letras espalhadas que se juntam na palavra (giro, escala e desfoque)
+const kAssemble = (chars, t, o = {}) => chars.forEach((c, i) => tl.fromTo(c,
+  { x: kr(-1, 1) * (o.r || 260), y: kr(-1, 1) * (o.r || 260) * .7 + (o.dy || 0), rotation: kr(-80, 80), scale: kr(.3, .7), opacity: 0, filter: "blur(10px)" },
+  { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: o.d || .5, ease: o.ease || "back.out(1.6)", immediateRender: false }, t + i * (o.st || .028)));
+// letras sobem do chão com desfoque, uma atrás da outra
+const kRise = (chars, t, o = {}) => chars.forEach((c, i) => tl.fromTo(c,
+  { y: o.y || 50, rotation: kr(-12, 12), opacity: 0, filter: "blur(8px)" },
+  { y: 0, rotation: 0, opacity: 1, filter: "blur(0px)", duration: o.d || .45, ease: "power3.out", immediateRender: false }, t + i * (o.st || .022)));
+// ondulação contínua enquanto o texto está parado na tela (termina sempre no lugar)
+const kWave = (chars, t0, t1, amp = 7) => chars.forEach((c, i) => {
+  const per = .42, start = t0 + (i % 12) * .045;
+  let n = Math.floor((t1 - start) / per); if (n < 2) return; if (n % 2) n -= 1;
+  tl.to(c, { y: -amp, rotation: (i % 2 ? 1 : -1) * 2.5, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, start);
+});
+// pulinho rápido em onda (quando algo "liga")
+const kBump = (chars, t, amp = 12) => chars.forEach((c, i) => tl.to(c, { y: -amp, duration: .12, ease: "power2.out", yoyo: true, repeat: 1 }, t + i * .018));
+// pílula de destaque que varre por trás da palavra (o texto fica claro em cima dela)
+const kPill = (el, t, color) => {
+  const w = typeof el === "string" ? document.querySelector(el) : el;
+  w.classList.add("hl");
+  const p = document.createElement("span"); p.className = "pill"; if (color) p.style.background = color; w.prepend(p);
+  tl.fromTo(p, { scaleX: 0 }, { scaleX: 1, duration: .32, ease: "back.out(1.7)", immediateRender: false }, t);
+  tl.to(w, { color: COR.claro2, duration: .12 }, t + .08);
+  tl.fromTo(w, { scale: 1 }, { scale: 1.06, duration: .12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t + .05);
+  return p;
+};
+// confete nas cores da marca, estoura do centro e cai
+const kConfetti = (parent, cx, cy, t, n = 46) => {
+  const box = document.querySelector(parent), cols = [COR.acento, COR.amarelo, COR.claro2, COR.verde, COR.acento2];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("span"); c.className = "confetti"; c.style.left = cx + "px"; c.style.top = cy + "px"; c.style.background = cols[i % cols.length]; box.appendChild(c);
+    const a = kr(-Math.PI * .95, -Math.PI * .05), v = kr(260, 640);
+    tl.set(c, { opacity: 1 }, t);
+    tl.fromTo(c, { x: 0, y: 0, rotation: 0 }, { x: Math.cos(a) * v, y: Math.sin(a) * v, rotation: kr(-540, 540), duration: .55, ease: "power3.out", immediateRender: false }, t);
+    tl.to(c, { y: "+=" + kr(260, 420), x: "+=" + kr(-60, 60), rotation: "+=" + kr(-360, 360), opacity: 0, duration: 1.1, ease: "power1.in" }, t + .55);
+  }
+};
+// ---- variações, para cada texto ter o seu jeito ----
+// ordem do centro para fora (as letras do meio chegam primeiro)
+const centerOut = chars => chars.map((c, i) => [c, Math.abs(i - (chars.length - 1) / 2)]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+// lente: cada letra nasce gigante e desfocada e encolhe para o lugar, do centro para fora
+const kZoomIn = (chars, t, o = {}) => centerOut(chars).forEach((c, i) => tl.fromTo(c,
+  { scale: o.s || 3, opacity: 0, filter: "blur(14px)", y: kr(-20, 20) },
+  { scale: 1, opacity: 1, filter: "blur(0px)", y: 0, duration: o.d || .45, ease: "expo.out", immediateRender: false }, t + i * (o.st || .03)));
+// virada 3D: cada letra gira em pé a partir do chão
+const kFlipIn = (chars, t, o = {}) => { chars.forEach(c => { c.parentNode.style.perspective = "700px"; });
+  chars.forEach((c, i) => tl.fromTo(c, { rotationX: -95, opacity: 0, transformOrigin: "50% 100%" },
+    { rotationX: 0, opacity: 1, duration: o.d || .5, ease: "back.out(2.2)", immediateRender: false }, t + i * (o.st || .035))); };
+// queda com quique: as letras caem de cima e quicam no lugar
+const kDrop = (chars, t, o = {}) => chars.forEach((c, i) => tl.fromTo(c,
+  { y: -(o.h || 260) - kr(0, 120), rotation: kr(-25, 25), opacity: 0 },
+  { y: 0, rotation: 0, opacity: 1, duration: o.d || .7, ease: "bounce.out", immediateRender: false }, t + i * (o.st || .04)));
+// janela: as letras sobem de dentro de uma fenda invisível (cada palavra corta o que está fora)
+const kSlit = (chars, t, o = {}) => { chars.forEach(c => { const w = c.parentNode; w.style.overflow = "hidden"; w.style.paddingBottom = ".14em"; w.style.marginBottom = "-.14em"; });
+  chars.forEach((c, i) => tl.fromTo(c, { yPercent: 110, rotation: 8 }, { yPercent: 0, rotation: 0, duration: o.d || .5, ease: "power4.out", immediateRender: false }, t + i * (o.st || .025))); };
+// máquina de escrever: as letras aparecem uma a uma com um pulinho
+const kType = (chars, t, o = {}) => chars.forEach((c, i) => {
+  tl.set(c, { opacity: 0 }, 0);
+  tl.fromTo(c, { opacity: 0, scale: 1.6, y: -6 }, { opacity: 1, scale: 1, y: 0, duration: .14, ease: "back.out(3)", immediateRender: false }, t + i * (o.st || .045));
+});
+// tremidinha: as letras giram de leve no próprio eixo, sem subir
+const kJitter = (chars, t0, t1, deg = 6) => chars.forEach((c, i) => {
+  const per = .16 + (i % 3) * .05; let n = Math.floor((t1 - t0) / per); if (n < 2) return; if (n % 2) n -= 1;
+  tl.to(c, { rotation: (i % 2 ? 1 : -1) * deg, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0 + (i % 5) * .03);
+});
+// respiração: as letras crescem e encolhem em onda
+const kPulse = (chars, t0, t1, k = 1.12) => chars.forEach((c, i) => {
+  const per = .38, start = t0 + (i % 10) * .05; let n = Math.floor((t1 - start) / per); if (n < 2) return; if (n % 2) n -= 1;
+  tl.to(c, { scale: k, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, start);
+});
+// queda com gravidade: as letras despencam girando para fora da tela
+const kFall = (chars, t, o = {}) => chars.forEach((c, i) => tl.to(c,
+  { y: kr(700, 1000), x: kr(-120, 120), rotation: kr(-160, 160), opacity: 0, duration: o.d || .55, ease: "power2.in" }, t + kr(0, .14)));
+// sugada: as letras correm para um ponto e somem
+const kSuck = (chars, t, o = {}) => chars.forEach((c, i) => {
+  // sem medir a página: cada letra anda para a esquerda na proporção da sua posição (mesmo resultado em todo render)
+  tl.to(c, { x: -(i * (o.step || 46)) + (o.x || 0), scale: .1, opacity: 0, filter: "blur(6px)", duration: o.d || .32, ease: "power3.in" }, t + (chars.length - i) * .006);
+});
+// a palavra explode em letras que voam girando
+const kExplode = (chars, t, o = {}) => chars.forEach((c, i) => {
+  const a = kr(0, Math.PI * 2), d = kr(250, o.r || 650);
+  tl.to(c, { x: Math.cos(a) * d + (o.dx || 0), y: Math.sin(a) * d * .8, rotation: kr(-220, 220), scale: kr(.4, 1.3), opacity: 0, filter: "blur(9px)", duration: o.d || .42, ease: "power3.in" }, t + krnd() * .08);
+});
+// estouro a partir da primeira letra (anima letterSpacing: o check do HyperFrames aponta gsap_non_transform_motion;
+// é esperado e o render sai bom porque o movimento é curto e rápido, 0,22 s com expo.out)
+const kSmooth = (sel, chars, t, o = {}) => {
+  const first = chars[0], rest = chars.slice(1), punct = o.punct ? rest.pop() : null;
+  const open = t + (o.first || .32), dOpen = o.open || .22;
+  S(sel, { transformOrigin: "0% 60%", letterSpacing: "-5px" });
+  S(rest.concat(punct ? [punct] : []), { opacity: 0 });
+  tl.set(sel, { opacity: 1, letterSpacing: "-0.62em" }, t);
+  tl.fromTo(sel, { scale: .82 }, { scale: 1, duration: (open - t) + dOpen + .25, ease: "power2.out", immediateRender: false }, t);
+  tl.fromTo(first, { opacity: 0, color: COR.apagado, filter: "blur(10px)" }, { opacity: 1, color: COR.claro, filter: "blur(0px)", duration: open - t, ease: "power2.out", immediateRender: false }, t);
+  // espaçamento bem negativo empilha as letras atrás da primeira; abrir o espaçamento faz o "estouro" para a direita
+  tl.fromTo(sel, { letterSpacing: "-0.62em" }, { letterSpacing: "-5px", duration: dOpen, ease: "expo.out", immediateRender: false }, open);
+  rest.forEach((c, i) => tl.fromTo(c, { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: dOpen + .06, ease: "power2.out", immediateRender: false }, open + i * .008));
+  if (punct) tl.fromTo(punct, { opacity: 0, scale: 0, transformOrigin: "50% 80%" }, { opacity: 1, scale: 1, duration: .26, ease: "back.out(2.6)", immediateRender: false }, open + dOpen - .04);
+  return open;
+};
+function kScan(word, t, tOut, o = {}) {
+  word.style.position = "relative";
+  const chs = [...word.querySelectorAll(".ch")];
+  // cada letra leva um degradê duro creme/laranja recortado no texto; mover o fundo faz o laranja subir
+  chs.forEach(c => Object.assign(c.style, { backgroundImage: "linear-gradient(to top," + COR.acento + " 50%," + COR.claro + " 50%)", backgroundSize: "100% 200%", backgroundRepeat: "no-repeat", webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", webkitTextFillColor: "transparent" }));
+  S(chs, { backgroundPosition: "0% 0%" });
+  const ln = document.createElement("span");
+  Object.assign(ln.style, { position: "absolute", left: "-3%", right: "-3%", bottom: (o.b || -4) + "px", height: (o.lh || 9) + "px", borderRadius: (o.lh || 9) / 2 + "px", background: COR.acento, transformOrigin: "0% 50%", display: "block" });
+  word.appendChild(ln);
+  S(ln, { scaleX: 0, y: 0, opacity: 1 });
+  const up = o.up || .24, H = o.H || -122;                                  // altura da palavra (linha 1.05 × 112 px) até passar do topo
+  // a linha nasce já subindo (não fica parada embaixo da palavra como sublinhado)
+  tl.to(ln, { scaleX: 1, duration: .14, ease: "power3.out" }, t + .1);
+  tl.to(ln, { y: H, duration: up, ease: "power2.inOut" }, t + .16);
+  tl.to(chs, { backgroundPosition: "0% 100%", duration: up, ease: "power2.inOut" }, t + .16);
+  // no topo a linha se recolhe para a direita e some; a palavra fica laranja, sem sublinhado
+  tl.to(ln, { scaleX: 0, transformOrigin: "100% 50%", duration: .1, ease: "power2.in" }, t + .16 + up);
+  tl.set(ln, { opacity: 0 }, t + .16 + up + .1);
+}
+
+/* ---------- ajudantes deste filme ---------- */
+const H = sel => { const c = splitChars(sel); S(c, { opacity: 0 }); return c; };
+const shake = (cam, t, deg = 1) => tl.to(cam, { rotation: deg, duration: .05, yoyo: true, repeat: 3, ease: "sine.inOut" }, t);
+const slam = (el, t, rot, cam) => { S(el, { opacity: 0 });
+  tl.fromTo(el, { scale: 2.4, rotation: rot * 3, opacity: 0 }, { scale: 1, rotation: rot, opacity: 1, duration: .32, ease: "back.out(2)", immediateRender: false }, t);
+  shake(cam, t + .28, 1.2); };
+const popIn = (el, t, d = .35, ease = "back.out(2.2)") => { S(el, { opacity: 0, scale: 0, transformOrigin: "50% 50%" });
+  tl.to(el, { opacity: 1, scale: 1, duration: d, ease: ease }, t); };
+const ripple = (el, t) => { S(el, { opacity: 0 });
+  tl.fromTo(el, { opacity: .55, scale: .4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.8, duration: .45, ease: "power2.out", immediateRender: false }, t); };
+
+
+
+/* ---------- ajudantes deste filme ---------- */
+const $ = s => document.querySelector(s);
+const sl = (sel, t, o) => { const c = splitChars(sel); S(c, { yPercent: 110 }); kSlit(c, t, o); return c; };
+const kOut = (els, t, d = .3) => tl.fromTo(els, { y: 0, opacity: 1, filter: "blur(0px)" }, { y: -60, opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in", stagger: .04, immediateRender: false }, t);
+const fadeIn = (el, t, d = .35) => { S(el, { opacity: 0 }); tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: "power1.out", immediateRender: false }, t); };
+const pop = (el, t, d = .4, ease = "back.out(2.2)") => { S(el, { opacity: 0, scale: 0 }); tl.fromTo(el, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: d, ease: ease, immediateRender: false }, t); };
+const draw = (el, t, d, from = 1, ease = "power2.inOut") => { S(el, { attr: { "stroke-dashoffset": from } }); tl.fromTo(el, { attr: { "stroke-dashoffset": from } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: ease, immediateRender: false }, t); };
+const ts = (cx, cy, s) => `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`;
+
+/* ---------- a casa (desenhada em código, velha embaixo e nova em cima) ---------- */
+function house(svg, sfx) {
+  const R = {};
+  const g = R.g = mk("g", {}, svg);
+  const defs = mk("defs", {}, g);
+  const cp = mk("clipPath", { id: "sid" + sfx }, defs);
+  R.clipR = mk("rect", { x: 150, y: 600, width: 900, height: 760 }, cp);
+  const lg = mk("linearGradient", { id: "gl" + sfx, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  mk("stop", { offset: 0, "stop-color": "#dcecf0" }, lg); mk("stop", { offset: 1, "stop-color": "#93bccb" }, lg);
+  mk("rect", { x: -200, y: 1300, width: 1480, height: 640, fill: "#15221d" }, g);
+  mk("rect", { x: -200, y: 1296, width: 1480, height: 10, fill: "#2e4a40" }, g);
+  // VELHA
+  const o = R.old = mk("g", {}, g);
+  mk("rect", { x: 640, y: 690, width: 50, height: 130, fill: "#4f524f" }, o);
+  mk("polygon", { points: "180,912 480,650 780,912", fill: "#4b4e4f" }, o);
+  mk("rect", { x: 220, y: 905, width: 520, height: 395, fill: "#858782" }, o);
+  for (let y = 933; y < 1300; y += 28) mk("rect", { x: 220, y: y, width: 520, height: 3, fill: "#6f716c" }, o);
+  [[270, 960], [570, 960]].forEach(([x, y]) => {
+    mk("rect", { x: x, y: y, width: 120, height: 120, fill: "#626664" }, o);
+    mk("rect", { x: x + 10, y: y + 10, width: 100, height: 100, fill: "#8f9898" }, o);
+    mk("rect", { x: x + 57, y: y + 10, width: 6, height: 100, fill: "#626664" }, o);
+    mk("rect", { x: x + 10, y: y + 57, width: 100, height: 6, fill: "#626664" }, o);
+  });
+  mk("polyline", { points: "284,972 306,998 296,1016 322,1044 316,1062", fill: "none", stroke: "#3f4342", "stroke-width": 3 }, o);
+  mk("circle", { cx: 480, cy: 822, r: 34, fill: "#626664" }, o);
+  mk("rect", { x: 420, y: 1110, width: 100, height: 190, fill: "#5f5a52" }, o);
+  mk("circle", { cx: 505, cy: 1210, r: 6, fill: "#3f3b36" }, o);
+  const od = mk("g", {}, o);
+  mk("rect", { x: 740, y: 1230, width: 210, height: 18, fill: "#716b63" }, od);
+  [752, 842, 932].forEach(x => mk("rect", { x: x, y: 1248, width: 12, height: 52, fill: "#5a554f" }, od));
+  mk("rect", { x: 740, y: 1156, width: 210, height: 8, fill: "#716b63" }, od);
+  for (let x = 752; x <= 940; x += 26) mk("rect", { x: x, y: 1164, width: 5, height: 66, fill: "#716b63" }, od);
+  R.plank = mk("rect", { x: 828, y: 1224, width: 76, height: 12, fill: "#8a837a" }, o);
+  R.crack = mk("polyline", { points: "830,1230 846,1226 856,1236 870,1227 884,1236 902,1229", fill: "none", stroke: "#1e1d1b", "stroke-width": 3, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, o);
+  R.board = mk("rect", { x: 232, y: 1090, width: 180, height: 26, fill: "#9a9c97", stroke: "#6f716c", "stroke-width": 2 }, o);
+  // NOVA
+  const n = R.neu = mk("g", {}, g);
+  const body = mk("g", { "clip-path": "url(#sid" + sfx + ")" }, n);
+  mk("rect", { x: 640, y: 690, width: 50, height: 130, fill: "#7a4a33" }, body);
+  mk("rect", { x: 632, y: 684, width: 66, height: 14, fill: "#1f302b" }, body);
+  mk("polygon", { points: "168,918 480,642 792,918", fill: "#1f302b" }, body);
+  mk("polygon", { points: "204,902 480,660 756,902", fill: "#2b4038" }, body);
+  mk("rect", { x: 220, y: 905, width: 520, height: 395, fill: "#f3f4f1" }, body);
+  for (let y = 933; y < 1300; y += 28) mk("rect", { x: 220, y: y, width: 520, height: 3, fill: "#d3d7d1" }, body);
+  mk("rect", { x: 220, y: 905, width: 14, height: 395, fill: "#2e4a40" }, body);
+  mk("rect", { x: 726, y: 905, width: 14, height: 395, fill: "#2e4a40" }, body);
+  mk("circle", { cx: 480, cy: 822, r: 36, fill: "#2e4a40" }, body);
+  mk("circle", { cx: 480, cy: 822, r: 26, fill: "url(#gl" + sfx + ")" }, body);
+  R.win = [[270, 960], [570, 960]].map(([x, y]) => {
+    const w = mk("g", {}, n);
+    mk("rect", { x: x - 6, y: y - 6, width: 132, height: 132, rx: 4, fill: "#1f302b" }, w);
+    mk("rect", { x: x + 8, y: y + 8, width: 104, height: 104, fill: "url(#gl" + sfx + ")" }, w);
+    mk("rect", { x: x + 57, y: y + 8, width: 6, height: 104, fill: "#f3f4f1" }, w);
+    mk("rect", { x: x + 8, y: y + 57, width: 104, height: 6, fill: "#f3f4f1" }, w);
+    mk("polygon", { points: `${x + 20},${y + 52} ${x + 46},${y + 14} ${x + 54},${y + 14} ${x + 28},${y + 52}`, fill: "#ffffff", opacity: .7 }, w);
+    mk("rect", { x: x - 14, y: y + 124, width: 148, height: 12, rx: 3, fill: "#a45a2a" }, w);
+    w.cx = x + 60; w.cy = y + 60; return w;
+  });
+  const d = R.door = mk("g", {}, n);
+  mk("rect", { x: 414, y: 1104, width: 112, height: 196, fill: "#1f302b" }, d);
+  mk("rect", { x: 422, y: 1112, width: 96, height: 188, fill: "#a45a2a" }, d);
+  mk("rect", { x: 436, y: 1128, width: 68, height: 60, rx: 4, fill: "#8b4a20" }, d);
+  mk("rect", { x: 436, y: 1204, width: 68, height: 80, rx: 4, fill: "#8b4a20" }, d);
+  mk("circle", { cx: 506, cy: 1198, r: 6, fill: "#e3b04b" }, d);
+  const dk = mk("g", {}, n);
+  R.posts = [752, 842, 932].map(x => mk("rect", { x: x, y: 1246, width: 14, height: 54, fill: "#8b4a20" }, dk));
+  R.planks = []; for (let i = 0; i < 5; i++) R.planks.push(mk("rect", { x: 736 + i * 44, y: 1226, width: 42, height: 20, rx: 2, fill: "#a45a2a" }, dk));
+  R.rail = mk("g", {}, dk);
+  mk("rect", { x: 736, y: 1150, width: 218, height: 10, rx: 3, fill: "#a45a2a" }, R.rail);
+  for (let x = 750; x <= 944; x += 24) mk("rect", { x: x, y: 1160, width: 6, height: 66, fill: "#c8743e" }, R.rail);
+  return R;
+}
+
+/* ===== CENA 1 ===== */
+// DOR: casa velha. Vento na janela (0,35), tábua descasca e cai (1,95), deck racha (3,75)
+const cam1 = $("#cam1"), hw1 = $("#hw1"), hs1 = $("#hs1");
+const H1 = house(hs1, "1");
+S(H1.clipR, { attr: { height: 0 } });
+H1.win.forEach(w => S(w, { attr: { transform: ts(w.cx, w.cy, 0) } }));
+S(H1.door, { attr: { transform: "translate(414 0) scale(0.001 1) translate(-414 0)" } });
+S(H1.planks, { opacity: 0 }); S(H1.posts, { opacity: 0 }); S(H1.rail, { opacity: 0 });
+/* ===== FUNDO DA CENA 1 ===== */
+{
+// camadas: céu (atrás do sol), relevo (entre o sol e a casa) e chão (dentro da casa, por cima do chão liso)
+  const sky = document.createElementNS(NS, "svg"); sky.setAttribute("class", "lay"); cam1.insertBefore(sky, $("#sun1"));
+  const mid = document.createElementNS(NS, "svg"); mid.setAttribute("class", "lay"); cam1.insertBefore(mid, $("#hw1"));
+  const gnd = mk("g", {}, H1.g); H1.g.insertBefore(gnd, H1.old);
+  let rs = 4049; const R = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+  const FIX = 11.9;   // a casa fica pronta e o fundo muda
+  const fillTo = (el, a, b, t, d) => tl.fromTo(el, { attr: { fill: a } }, { attr: { fill: b }, duration: d || 1, ease: "power1.inOut", immediateRender: false }, t);
+  const range = (pts, base) => "M-40 " + base + " " + pts.map(p => "L" + p[0] + " " + p[1]).join(" ") + " L1120 " + base + " Z";
+const stars = mk("g", {}, sky);
+      for (let i = 0; i < 64; i++) { const s = mk("circle", { cx: R() * 1080, cy: 80 + R() * 950, r: 1.5 + R() * 2.5, fill: "#f3f4f1", opacity: .5 }, stars);
+        tl.fromTo(s, { opacity: .15 }, { opacity: .9, duration: .5 + R() * .6, yoyo: true, repeat: 11, ease: "sine.inOut", immediateRender: false }, R() * 1.5); }
+      const moon = mk("g", {}, sky);
+      mk("path", { d: "M860 508 A52 52 0 1 0 860 612 A36 52 0 1 1 860 508 Z", fill: "#ece8dc" }, moon);
+      tl.fromTo([stars, moon], { opacity: 1 }, { opacity: 0, duration: 1, ease: "power1.in", immediateRender: false }, FIX);
+      const far = mk("path", { d: range([[0, 1150], [140, 1060], [260, 1120], [400, 1020], [560, 1110], [700, 1040], [860, 1120], [1000, 1050], [1080, 1090]], 1310), fill: "#22362f" }, mid);
+      const near = mk("path", { d: range([[0, 1210], [180, 1170], [380, 1220], [600, 1180], [820, 1230], [1080, 1190]], 1310), fill: "#1b2c26" }, mid);
+      fillTo(far, "#22362f", "#7a5a40", FIX); fillTo(near, "#1b2c26", "#4d4632", FIX);
+      // casas vizinhas com janelas acesas
+      const nb = (x, w, h) => { const g = mk("g", {}, mid);
+        mk("polygon", { points: (x - 10) + "," + (1300 - h) + " " + (x + w / 2) + "," + (1300 - h - 60) + " " + (x + w + 10) + "," + (1300 - h), fill: "#16241f" }, g);
+        mk("rect", { x: x, y: 1300 - h, width: w, height: h, fill: "#16241f" }, g);
+        const ws = [mk("rect", { x: x + 18, y: 1300 - h + 30, width: 26, height: 26, fill: "#e9b45f" }, g), mk("rect", { x: x + w - 44, y: 1300 - h + 30, width: 26, height: 26, fill: "#e9b45f" }, g)];
+        fillTo(ws, "#e9b45f", "#2a3b34", FIX + .3, .4); };
+      nb(-40, 150, 150); nb(960, 160, 130);
+      // grama, caminho e solo
+      const lawn = mk("rect", { x: -200, y: 1300, width: 1480, height: 620, fill: "#1a2f24" }, gnd);
+      fillTo(lawn, "#1a2f24", "#2c4a2f", FIX);
+      for (let k = 0; k < 7; k++) { const y = 1330 + k * 78, w = 70 + k * 16; mk("ellipse", { cx: 470 + k * k * 4, cy: y, rx: w / 2, ry: 14 + k * 2, fill: "#3a4540" }, gnd); }
+      const blades = mk("g", {}, gnd);
+      for (let x = -20; x < 1100; x += 14) { const h = 16 + R() * 22, b = mk("path", { d: "M" + x + " 1304 q4 " + -h / 2 + " 8 " + -h, fill: "none", stroke: "#2f5a3a", "stroke-width": 4, "stroke-linecap": "round" }, blades);
+        S(b, { attr: { transform: "rotate(0 " + x + " 1304)" } });
+        TR(b, "rotate(-6 " + x + " 1304)", "rotate(14 " + x + " 1304)", .45 + R() * .2, "sine.inOut", R() * .4, { yoyo: true, repeat: 25 }); }
+      tl.fromTo(blades.querySelectorAll("path"), { attr: { stroke: "#2f5a3a" } }, { attr: { stroke: "#5f9a4e" }, duration: 1, immediateRender: false }, FIX);
+}
+/* ===== fim do fundo da cena 1 ===== */
+S("#sun1", { y: 420, opacity: 0 });
+tl.fromTo(cam1, { scale: 1.08 }, { scale: 1, duration: 5.6, ease: "sine.out", immediateRender: false }, 0);
+sl("#l1", .3); sl("#l2", 1.95); sl("#l3", 3.5, { st: .018 });
+// VENTO DA CENA 1: rajadas constantes da esquerda para a direita, de 0 até a casa ser refeita (some em 11,9)
+const windG = mk("g", {}, hs1);
+let wf = 911; const wrnd = () => (wf = (wf * 16807) % 2147483647) / 2147483647;
+[700, 770, 860, 940, 1010, 1085, 1160, 1235].forEach((y, i) => {
+  const a = 14 + wrnd() * 16;
+  const w = mk("path", { d: `M-120 ${y} C 120 ${y - a}, 300 ${y + a}, 540 ${y} S 960 ${y - a}, 1200 ${y}`, fill: "none", stroke: "#f3f4f1", "stroke-width": 3 + (i % 3), "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0.16 1.6", "stroke-dashoffset": 0.16, opacity: .28 + wrnd() * .3 }, windG);
+  const per = .95 + wrnd() * .45;
+  for (let t0 = wrnd() * .9; t0 < 11.6; t0 += per) tl.fromTo(w, { attr: { "stroke-dashoffset": 0.16 } }, { attr: { "stroke-dashoffset": -1.02 }, duration: per * .92, ease: "power1.inOut", immediateRender: false }, t0);
+});
+// folhas levadas pelo vento
+for (let i = 0; i < 6; i++) {
+  const bob = mk("g", {}, windG), lf = mk("g", {}, bob);
+  mk("ellipse", { cx: 0, cy: 0, rx: 13, ry: 6, fill: i % 2 ? "#8a6a3a" : "#6f7d4a" }, lf);
+  mk("line", { x1: -13, y1: 0, x2: 13, y2: 0, stroke: "rgba(0,0,0,.25)", "stroke-width": 1.5 }, lf);
+  const y0 = 760 + wrnd() * 520, y1 = y0 - 60 + wrnd() * 120, dur = 2.0 + wrnd() * .8;
+  S(lf, { attr: { transform: `translate(-80 ${y0}) rotate(0)` } });
+  for (let t0 = i * .55 + wrnd() * .3; t0 < 11.6; t0 += dur + .4 + wrnd() * .8)
+    TR(lf, `translate(-80 ${y0}) rotate(0)`, `translate(1160 ${y1}) rotate(${540 + wrnd() * 360})`, dur, "none", t0);
+  S(bob, { attr: { transform: "translate(0 0)" } });
+  TR(bob, "translate(0 0)", "translate(0 -34)", .5, "sine.inOut", .2 + i * .1, { yoyo: true, repeat: 21 });
+}
+tl.fromTo(windG, { opacity: 1 }, { opacity: 0, duration: .6, ease: "power1.out", immediateRender: false }, 11.9);
+// fumaça: nuvem de poeira que abre e some (usada na tábua)
+let pf = 517; const prnd = () => (pf = (pf * 16807) % 2147483647) / 2147483647;
+const puff = (x, y, t, n, sp) => { for (let i = 0; i < n; i++) {
+  const c = mk("circle", { cx: x, cy: y, r: 4, fill: i % 3 ? "#cfc8bb" : "#b3ac9f" }, hs1);
+  const a = -Math.PI * (.08 + prnd() * .84), d = sp * (.5 + prnd() * .7);
+  S(c, { opacity: 0 });
+  tl.fromTo(c, { attr: { cx: x, cy: y, r: 4 + prnd() * 6 }, opacity: .9 }, { attr: { cx: x + Math.cos(a) * d * 1.4 + sp * .5, cy: y + Math.sin(a) * d * .7, r: 16 + prnd() * 18 }, opacity: 0, duration: .75 + prnd() * .35, ease: "power2.out", immediateRender: false }, t + prnd() * .05);
+} };
+// tábua de siding: bate com o vento (0,45 / 1,25), descasca (1,95), solta com fumaça (2,45), cai no chão e solta fumaça (2,87) e fica lá
+const B = (dx, dy, r) => `translate(${dx} ${dy}) rotate(${r} 232 1090)`;
+S(H1.board, { attr: { transform: B(0, 0, 0) }, opacity: 1 });
+[.45, 1.25].forEach(t0 => TR(H1.board, B(0, 0, 0), B(0, 0, 3), .12, "sine.inOut", t0, { yoyo: true, repeat: 5 }));
+TR(H1.board, B(0, 0, 0), B(0, 0, 24), .35, "back.out(2)", 1.95);
+TR(H1.board, B(0, 0, 24), B(0, 0, 18), .15, "sine.inOut", 2.3, { yoyo: true, repeat: 0 });
+TR(H1.board, B(0, 0, 18), B(40, 178, 2), .42, "power2.in", 2.45);
+TR(H1.board, B(40, 178, 2), B(46, 164, -4), .12, "power2.out", 2.87);
+TR(H1.board, B(46, 164, -4), B(50, 178, 1), .14, "power2.in", 2.99);
+puff(238, 1102, 2.45, 9, 70);
+puff(360, 1298, 2.87, 16, 130);
+puff(380, 1298, 3.13, 6, 60);
+shake(hw1, 2.88, .4);
+// deck racha e a tábua afunda
+draw(H1.crack, 3.75, .25, 1, "power2.out");
+S(H1.plank, { attr: { transform: "rotate(0 866 1230)" } });
+TR(H1.plank, "rotate(0 866 1230)", "rotate(7 866 1230)", .35, "bounce.out", 4.05);
+shake(hw1, 4.1, .5);
+kOut(["#l1", "#l2", "#l3"], 5.7);
+/* ===== fim da cena 1 ===== */
+
+/* ===== CENA 2 ===== */
+// VIRADA: a casa treme, a poeira sobe e para no ar; "Your home deserves better."
+kRise(H("#v1a"), 6.2, { st: .03, y: 70 });
+kRise(H("#v1b"), 6.75, { st: .03, y: 70 });
+kPill("#bt1", 7.35);
+shake(hw1, 6.25, 1.4); shake(hw1, 6.6, 1);
+let df = 31; const drnd = () => (df = (df * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement("div"); p.className = "dust"; const sz = 10 + drnd() * 16;
+  Object.assign(p.style, { width: sz + "px", height: sz + "px", left: (200 + drnd() * 780) + "px", top: (1286 + drnd() * 18) + "px" });
+  cam1.insertBefore(p, $("#l1"));
+  const t0 = 6.22 + drnd() * .16;
+  tl.fromTo(p, { x: 0, y: 0, opacity: 0, scale: .5 }, { x: (drnd() - .5) * 90, y: -(120 + drnd() * 360), opacity: .75, scale: 1, duration: 1.25, ease: "expo.out", immediateRender: false }, t0);
+  tl.fromTo(p, { opacity: .75 }, { opacity: 0, duration: .4, ease: "power1.in", immediateRender: false }, 8.45);
+}
+kOut(["#v1a", "#v1b"], 8.5);
+/* ===== fim da cena 2 ===== */
+
+/* ===== CENA 3 ===== */
+{
+// ---- céu esquentando, sol, casa velha some e saída ----
+/* ===== TEXTO DA CENA 3 ===== */
+{
+const lp1 = $("#lg1 .p1"), lp2 = $("#lg1 .p2");
+      S("#lg1", { opacity: 0 }); tl.set("#lg1", { opacity: 1 }, 8.85);
+      S([lp1, lp2], { attr: { "stroke-dasharray": 64 } });
+      draw(lp1, 8.9, .6, 64); draw(lp2, 9.25, .3, 64);
+      const ov = document.createElementNS(NS, "svg");
+      ov.setAttribute("class", "lay"); cam1.appendChild(ov);
+      const spark = (x, y, t) => { for (let i = 0; i < 6; i++) { const a = (200 + i * 28) * Math.PI / 180, l = mk("line", { stroke: "#e3b04b", "stroke-width": 4, "stroke-linecap": "round" }, ov);
+        S(l, { opacity: 0 });
+        tl.fromTo(l, { attr: { x1: x + Math.cos(a) * 8, y1: y + Math.sin(a) * 8, x2: x + Math.cos(a) * 12, y2: y + Math.sin(a) * 12 }, opacity: 1 }, { attr: { x1: x + Math.cos(a) * 34, y1: y + Math.sin(a) * 34, x2: x + Math.cos(a) * 52, y2: y + Math.sin(a) * 52 }, opacity: 0, duration: .28, ease: "power2.out", immediateRender: false }, t); } };
+      const L = splitChars("#lg1 .l1"), xs = [491, 551, 627, 728];
+      S(L, { opacity: 0, transformOrigin: "50% 100%" });
+      L.forEach((c, i) => {
+        const t = 9.2 + i * .17;
+        tl.set(c, { opacity: 1 }, t);
+        tl.fromTo(c, { y: -420, rotation: i % 2 ? 16 : -16 }, { y: 0, rotation: 0, duration: .3, ease: "power3.in", immediateRender: false }, t);
+        tl.fromTo(c, { scaleX: 1.18, scaleY: .78 }, { scaleX: 1, scaleY: 1, duration: .22, ease: "back.out(3)", immediateRender: false }, t + .3);
+        puff(xs[i], 322, t + .3, 5, 46); spark(xs[i], 318, t + .3);
+      });
+      shake(cam1, 9.72, .5);
+      kType(splitChars("#lg1 .l2"), 9.95, { st: .025 });
+      // adesivo cai e é pregado
+      const dr = $("#dr1");
+      S(dr, { opacity: 0, y: -320, rotation: -12 });
+      tl.fromTo(dr, { opacity: 0, y: -320, rotation: -12 }, { opacity: 1, y: 0, rotation: -3, duration: .3, ease: "power3.in", immediateRender: false }, 12.85);
+      [[282, 1588, 13.0], [798, 1561, 13.12], [286, 1656, 13.24], [802, 1629, 13.36]].forEach(([x, y, t]) => {
+        const n = mk("circle", { cx: x, cy: y, r: 8, fill: "#e9e4d8", stroke: "#5b625e", "stroke-width": 3 }, ov);
+        S(n, { attr: { transform: ts(x, y, 0) } }); TR(n, ts(x, y, 2.4), ts(x, y, 1), .14, "power3.in", t);
+        spark(x, y, t + .14); shake(cam1, t + .14, .35);
+      });
+}
+/* ===== fim do texto da cena 3 ===== */
+  S(".chips", { opacity: 0 });
+  tl.fromTo("#warm1", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "power1.inOut", immediateRender: false }, 11.9);
+  tl.fromTo("#sun1", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "power2.out", immediateRender: false }, 12.0);
+  tl.fromTo(H1.old, { opacity: 1 }, { opacity: 0, duration: .2, immediateRender: false }, 13.0);
+  tl.fromTo(cam1, { scale: 1 }, { scale: 1.18, duration: .4, ease: "power2.in", immediateRender: false }, 14.2);
+  tl.fromTo("#ov1", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.in", immediateRender: false }, 14.3);
+  // ícones dos serviços em traço, centrados em 0,0 (janela, porta, siding, deck)
+  const ICON = (k, g, c, w, extra) => {
+    const a = Object.assign({ fill: "none", stroke: c || "#f3f4f1", "stroke-width": w || 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, extra || {});
+    const P = d => mk("path", Object.assign({ d: d }, a), g);
+    if (k === "win") { P("M-24 -24 h48 v48 h-48 Z"); P("M0 -24 v48"); P("M-24 0 h48"); }
+    if (k === "door") { P("M-17 30 v-58 h34 v58"); P("M-28 30 h56"); P("M8 2 h2"); }
+    if (k === "sid") { P("M-26 -24 h52 v48 h-52 Z"); P("M-26 -12 h52"); P("M-26 0 h52"); P("M-26 12 h52"); }
+    if (k === "deck") { P("M-30 -22 h60"); P("M-30 4 h60"); P("M-22 -22 v26"); P("M0 -22 v26"); P("M22 -22 v26"); P("M-24 4 v24"); P("M24 4 v24"); }
+    return g;
+  };
+  const KINDS = ["win", "door", "sid", "deck"];
+  const revWin = (t, d) => H1.win.forEach((w, i) => TR(w, ts(w.cx, w.cy, 0), ts(w.cx, w.cy, 1), d || .45, "back.out(2)", t + i * .09));
+  const revDoor = t => TR(H1.door, "translate(414 0) scale(0.001 1) translate(-414 0)", "translate(414 0) scale(1 1) translate(-414 0)", .5, "back.out(1.6)", t);
+  const revSid = (t, d, ease) => tl.fromTo(H1.clipR, { attr: { height: 0 } }, { attr: { height: 760 }, duration: d || .75, ease: ease || "power2.inOut", immediateRender: false }, t);
+  const revDeck = t => {
+    tl.fromTo(H1.posts, { opacity: 0 }, { opacity: 1, duration: .2, stagger: .05, immediateRender: false }, t);
+    H1.planks.forEach((p, i) => tl.fromTo(p, { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: .4, ease: "bounce.out", immediateRender: false }, t + .05 + i * .07));
+  };
+  const revRail = t => tl.fromTo(H1.rail, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)", immediateRender: false }, t);
+  const top = mk("g", {}, hs1);   // camada por cima da casa e do vento
+// martelo: pivô na ponta do cabo; a cabeça bate à esquerda
+      const hm = mk("g", {}, top);
+      mk("rect", { x: -7, y: -4, width: 14, height: 118, rx: 6, fill: "#8b4a20" }, hm);
+      mk("rect", { x: -34, y: -26, width: 68, height: 32, rx: 6, fill: "#6b716d" }, hm);
+      mk("rect", { x: -34, y: -26, width: 68, height: 8, rx: 4, fill: "#9aa09c" }, hm);
+      const M = (x, y, r, s) => "translate(" + x + " " + y + ") rotate(" + r + " 0 110) scale(" + s + ")";
+      const spots = [[430, 1020, 10.45, 10.7], [560, 1190, 11.05, 11.3], [935, 1236, 12.55, 12.85]];
+      S(hm, { attr: { transform: M(430, 1020, 50, 0) } });
+      TR(hm, M(430, 1020, 50, 0), M(430, 1020, 50, 1), .25, "back.out(2)", 10.05);
+      const star = (x, y, t) => { for (let i = 0; i < 7; i++) { const a = i * 52 + 10, l = mk("line", { x1: x, y1: y, x2: x, y2: y, stroke: "#e3b04b", "stroke-width": 5, "stroke-linecap": "round" }, top);
+        const cx = Math.cos(a * Math.PI / 180), cy = Math.sin(a * Math.PI / 180); S(l, { opacity: 0 });
+        tl.fromTo(l, { attr: { x1: x + cx * 10, y1: y + cy * 10, x2: x + cx * 14, y2: y + cy * 14 }, opacity: 1 }, { attr: { x1: x + cx * 40, y1: y + cy * 40, x2: x + cx * 62, y2: y + cy * 62 }, opacity: 0, duration: .3, ease: "power2.out", immediateRender: false }, t); } };
+      spots.forEach(([x, y, t1, t2], i) => {
+        if (i > 0) { const [px, py] = spots[i - 1]; TR(hm, M(px, py, 50, 1), M(x, y, 50, 1), .22, "power2.inOut", t1 - .3); }
+        [t1, t2].forEach(t => {
+          TR(hm, M(x, y, 50, 1), M(x, y, -6, 1), .12, "power3.in", t - .12);
+          TR(hm, M(x, y, -6, 1), M(x, y, 50, 1), .2, "power2.out", t);
+          star(x - 38, y - 10, t); puff(x - 38, y, t, 5, 50);
+        });
+      });
+      TR(hm, M(935, 1236, 50, 1), M(935, 1236, 50, 0), .2, "power2.in", 13.05);
+      // as peças entram no golpe
+      H1.win.forEach((w, i) => TR(w, ts(w.cx, w.cy, 0), ts(w.cx, w.cy, 1), .4, "back.out(2.4)", 10.7 + i * .09));
+      revDoor(11.3);
+      revDeck(12.4); revRail(12.85);
+      // rolo pinta o siding junto com a borda
+      const rl = mk("g", {}, top);
+      mk("rect", { x: 200, y: -20, width: 560, height: 40, rx: 20, fill: "#a45a2a" }, rl);
+      mk("rect", { x: 200, y: -20, width: 560, height: 10, rx: 5, fill: "#c8743e" }, rl);
+      mk("path", { d: "M760 0 h40 v70 h-30", fill: "none", stroke: "#1f302b", "stroke-width": 8, "stroke-linecap": "round" }, rl);
+      S(rl, { attr: { transform: "translate(0 600)" }, opacity: 0 });
+      tl.set(rl, { opacity: 1 }, 11.9);
+      TR(rl, "translate(0 600)", "translate(0 1300)", .75, "power1.inOut", 11.9);
+      revSid(11.9, .75, "power1.inOut");
+      tl.fromTo(rl, { opacity: 1 }, { opacity: 0, duration: .15, immediateRender: false }, 12.65);
+      // barra de obra
+      const lab = mk("text", { x: 160, y: 1392, fill: "#b9c0bb", "font-family": "Archivo", "font-weight": 800, "font-size": 30, "letter-spacing": 4 }, top); lab.textContent = "BUILDING";
+      const lab2 = mk("text", { x: 160, y: 1392, fill: "#e3b04b", "font-family": "Archivo", "font-weight": 800, "font-size": 30, "letter-spacing": 4 }, top); lab2.textContent = "DONE";
+      mk("rect", { x: 160, y: 1410, width: 760, height: 24, rx: 12, fill: "rgba(243,244,241,.14)" }, top);
+      const fill = mk("rect", { x: 160, y: 1410, width: 0, height: 24, rx: 12, fill: "#a45a2a" }, top);
+      const pct = ["0%", "25%", "50%", "75%", "100%"].map(p => { const t = mk("text", { x: 920, y: 1392, "text-anchor": "end", fill: "#f3f4f1", "font-family": "Archivo", "font-weight": 800, "font-size": 34 }, top); t.textContent = p; return t; });
+      const bar = [lab, lab2, fill].concat(pct);
+      const track = fill.previousSibling;
+      S(bar.concat([track]), { opacity: 0 });
+      tl.fromTo([lab, fill, pct[0], track], { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, 10.0);
+      const steps = [10.7, 11.3, 12.05, 12.85];
+      steps.forEach((t, i) => {
+        tl.fromTo(fill, { attr: { width: 190 * i } }, { attr: { width: 190 * (i + 1) }, duration: .35, ease: "power2.out", immediateRender: false }, t);
+        tl.set(pct[i], { opacity: 0 }, t); tl.set(pct[i + 1], { opacity: 1 }, t);
+        const g = mk("g", { transform: "translate(" + (255 + i * 190) + " 1500)" }, top), ss = mk("g", {}, g);
+        ICON(KINDS[i], ss, "#f3f4f1", 5);
+        S(ss, { attr: { transform: ts(0, 0, 0) }, opacity: .35 });
+        tl.set(ss, { attr: { transform: ts(0, 0, .8) } }, 10.1);
+        TR(ss, ts(0, 0, .8), ts(0, 0, 1.25), .3, "back.out(3)", t);
+        tl.fromTo(ss, { opacity: .35 }, { opacity: 1, duration: .2, immediateRender: false }, t);
+        tl.fromTo(ss.querySelectorAll("path"), { attr: { stroke: "#f3f4f1" } }, { attr: { stroke: "#e3b04b" }, duration: .2, immediateRender: false }, t);
+      });
+      tl.set(lab, { opacity: 0 }, 12.85); tl.set(lab2, { opacity: 1 }, 12.85);
+}
+/* ===== fim da cena 3 ===== */
+
+// peças do passo 1 que a cena 5 tira da mesa
+const C4 = {};
+/* ===== CENA 4 ===== */
+{
+const sv2 = $("#sv2"), d2 = mk("defs", {}, sv2);
+  const pt = mk("pattern", { id: "tk2", width: 20, height: 26, patternUnits: "userSpaceOnUse" }, d2);
+  mk("rect", { width: 20, height: 26, fill: "#e3b04b" }, pt); mk("rect", { x: 0, y: 0, width: 3, height: 11, fill: "#18211e" }, pt);
+  S("#gr2", { opacity: 0 });
+  const bg2 = document.createElementNS(NS, "svg"); bg2.setAttribute("class", "lay"); $("#s2").insertBefore(bg2, $("#cam2"));
+  const top2 = document.createElementNS(NS, "svg"); top2.setAttribute("class", "lay"); $("#cam2").appendChild(top2);
+  let r2 = 2027; const R = () => (r2 = (r2 * 16807) % 2147483647) / 2147483647;
+  const puff2 = (x, y, t, n, sp, col) => { for (let i = 0; i < n; i++) {
+    const c = mk("circle", { cx: x, cy: y, r: 4, fill: col || (i % 3 ? "#d8cfc0" : "#bfb5a5") }, sv2);
+    const a = -Math.PI * (.08 + R() * .84), d = sp * (.5 + R() * .7); S(c, { opacity: 0 });
+    tl.fromTo(c, { attr: { cx: x, cy: y, r: 4 + R() * 6 }, opacity: .9 }, { attr: { cx: x + Math.cos(a) * d * 1.4, cy: y + Math.sin(a) * d * .7, r: 14 + R() * 16 }, opacity: 0, duration: .7 + R() * .3, ease: "power2.out", immediateRender: false }, t + R() * .05); } };
+  const HL = ["M260 760 L540 560 L820 760", "M300 740 L300 1060 L780 1060 L780 740", "M500 1060 L500 940 L580 940 L580 1060", "M360 820 h100 v90 h-100 Z", "M620 820 h100 v90 h-100 Z"];
+  const houseLine = (col, times, durs) => HL.map((dd, i) => { const p = mk("path", { d: dd, fill: "none", stroke: col, "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, sv2);
+    draw(p, times ? times[i] : 14.85 + i * .14, durs ? durs[i] : .55); return p; });
+  // trena: corpo entra, fita estica com o carretel girando e o balão conta 0 → 40 ft
+  const tapeM = (x0, y, len, tIn, tExt) => {
+    const tape = mk("rect", { x: x0, y: y - 13, width: 0, height: 26, fill: "url(#tk2)" }, sv2);
+    const hook = mk("rect", { x: x0, y: y - 21, width: 10, height: 42, rx: 3, fill: "#1f302b" }, sv2);
+    const tb = mk("g", {}, sv2);
+    mk("rect", { x: x0 - 106, y: y - 53, width: 110, height: 106, rx: 24, fill: "#a45a2a" }, tb);
+    const spin = mk("g", {}, tb);
+    mk("circle", { cx: x0 - 51, cy: y, r: 26, fill: "#f3f4f1" }, spin); mk("rect", { x: x0 - 53, y: y - 24, width: 4, height: 16, fill: "#1f302b" }, spin);
+    mk("circle", { cx: x0 - 51, cy: y, r: 8, fill: "#1f302b" }, tb);
+    S(tb, { attr: { transform: "translate(-460 0)" } }); TR(tb, "translate(-460 0)", "translate(0 0)", .5, "back.out(1.4)", tIn);
+    S(spin, { attr: { transform: "rotate(0 " + (x0 - 51) + " " + y + ")" } });
+    TR(spin, "rotate(0 " + (x0 - 51) + " " + y + ")", "rotate(-900 " + (x0 - 51) + " " + y + ")", .7, "power2.out", tExt);
+    tl.fromTo(tape, { attr: { width: 0 } }, { attr: { width: len }, duration: .7, ease: "power2.out", immediateRender: false }, tExt);
+    tl.fromTo(hook, { attr: { x: x0 } }, { attr: { x: x0 + len }, duration: .7, ease: "power2.out", immediateRender: false }, tExt);
+    S(hook, { opacity: 0 }); tl.set(hook, { opacity: 1 }, tExt);
+    const bub = mk("g", {}, sv2);
+    mk("rect", { x: -82, y: -122, width: 164, height: 76, rx: 20, fill: "#1f302b" }, bub);
+    mk("polygon", { points: "-12,-48 0,-32 12,-48", fill: "#1f302b" }, bub);
+    ["0 ft", "10 ft", "20 ft", "30 ft", "40 ft"].forEach((s, k) => { const tx = mk("text", { x: 0, y: -70, "text-anchor": "middle", fill: "#f3f4f1", "font-family": "Archivo", "font-weight": 800, "font-size": 40 }, bub); tx.textContent = s;
+      S(tx, { opacity: 0 }); tl.set(tx, { opacity: 1 }, tExt + k * .13); if (k < 4) tl.set(tx, { opacity: 0 }, tExt + (k + 1) * .13); });
+    S(bub, { attr: { transform: "translate(" + x0 + " " + (y - 14) + ") scale(0)" } });
+    TR(bub, "translate(" + x0 + " " + (y - 14) + ") scale(0)", "translate(" + x0 + " " + (y - 14) + ") scale(1)", .18, "back.out(2)", tExt);
+    TR(bub, "translate(" + x0 + " " + (y - 14) + ") scale(1)", "translate(" + (x0 + len) + " " + (y - 14) + ") scale(1)", .7, "power2.out", tExt + .02);
+    return { tb: tb, tape: tape, hook: hook, bub: bub };
+  };
+  // texto, prancheta, checks e carimbo (iguais em todas)
+  sl("#a2", 14.85); sl("#b2", 16.25); sl("#c2", 17.95); kPill("#f2", 18.55, "#e3b04b");
+  tl.fromTo("#f2", { color: "#ffffff" }, { color: "#18211e", duration: .1, immediateRender: false }, 18.76);
+  S("#cb2", { y: 800, rotation: 8 });
+  tl.fromTo("#cb2", { y: 800, rotation: 8 }, { y: 0, rotation: -2, duration: .55, ease: "back.out(1.3)", immediateRender: false }, 17.2);
+  document.querySelectorAll("#cb2 .ck").forEach(c => S(c, { attr: { "stroke-dasharray": 1 } }));
+  document.querySelectorAll("#cb2 .ck").forEach((c, i) => draw(c, 17.6 + i * .3, .22, 1, "power2.out"));
+  slam("#st2", 18.55, -12, "#cam2");
+  // lápis que marca os checks (posição dos quadradinhos na prancheta)
+  const pencil = () => { const g = mk("g", {}, top2);
+    mk("polygon", { points: "0,0 10,-26 26,-14", fill: "#f1d3a6" }, g); mk("polygon", { points: "0,0 4,-10 10,-6", fill: "#18211e" }, g);
+    mk("polygon", { points: "10,-26 26,-14 120,-140 104,-152", fill: "#e3b04b" }, g); mk("polygon", { points: "104,-152 120,-140 132,-156 116,-168", fill: "#c8743e" }, g);
+    const pts = [[332, 1406], [334, 1514], [336, 1622]], T = (a, b, d, t) => TR(g, "translate(" + a[0] + " " + a[1] + ")", "translate(" + b[0] + " " + b[1] + ")", d, "power2.inOut", t);
+    S(g, { attr: { transform: "translate(1200 1500)" } });
+    T([1200, 1500], pts[0], .35, 17.25);
+    pts.forEach((p, i) => { T(p, [p[0] + 26, p[1] - 22], .2, 17.6 + i * .3); if (i < 2) T([p[0] + 26, p[1] - 22], pts[i + 1], .1, 17.8 + i * .3); });
+    T([pts[2][0] + 26, pts[2][1] - 22], [1250, 1300], .3, 18.35);
+    return g; };
+S(["#a2", "#b2", "#c2"], { color: "#ffffff", textShadow: "0 4px 14px rgba(0,0,0,.45)" });
+      for (let i = 0; i < 13; i++) { mk("rect", { x: 0, y: i * 150, width: 1080, height: 150, fill: i % 2 ? "#8b5a36" : "#966240" }, bg2); mk("line", { x1: 0, y1: i * 150, x2: 1080, y2: i * 150, stroke: "#6e4428", "stroke-width": 3 }, bg2);
+        for (let k = 0; k < 3; k++) { const y = i * 150 + 30 + k * 40; mk("path", { d: "M0 " + y + " C 300 " + (y - 12) + ", 600 " + (y + 14) + ", 1080 " + (y - 6), fill: "none", stroke: "#7a4c2e", "stroke-width": 2, opacity: .5 }, bg2); } }
+      // folha
+      const sheet = mk("g", {}, bg2);
+      mk("rect", { x: 186, y: 490, width: 720, height: 660, fill: "rgba(0,0,0,.25)", transform: "translate(10 14)" }, sheet);
+      mk("rect", { x: 180, y: 480, width: 720, height: 660, fill: "#f4f1e8" }, sheet);
+      for (let x = 210; x < 900; x += 40) mk("line", { x1: x, y1: 480, x2: x, y2: 1140, stroke: "#9cc0dc", "stroke-width": 1, opacity: .5 }, sheet);
+      for (let y = 510; y < 1140; y += 40) mk("line", { x1: 180, y1: y, x2: 900, y2: y, stroke: "#9cc0dc", "stroke-width": 1, opacity: .5 }, sheet);
+      S(sheet, { attr: { transform: "translate(0 1400) rotate(8 540 810)" } });
+      TR(sheet, "translate(0 1400) rotate(8 540 810)", "translate(0 0) rotate(-2 540 810)", .5, "power3.out", 14.6);
+      // caneca com vapor
+      const mug = mk("g", {}, bg2);
+      mk("circle", { cx: 990, cy: 420, r: 80, fill: "#e9e4d8" }, mug); mk("circle", { cx: 990, cy: 420, r: 62, fill: "#4a2c1a" }, mug);
+      mk("rect", { x: 1060, y: 404, width: 50, height: 32, rx: 14, fill: "#e9e4d8" }, mug);
+      for (let k = 0; k < 3; k++) { const p = mk("path", { d: "M" + (970 + k * 20) + " 400 c -14 -30, 14 -50, 0 -80 c -14 -30, 14 -50, 0 -80", fill: "none", stroke: "#fff", "stroke-width": 6, "stroke-linecap": "round", opacity: 0 }, bg2);
+        for (let t0 = 14.6 + k * .4; t0 < 19.8; t0 += 1.2) tl.fromTo(p, { y: 0, opacity: 0 }, { y: -90, opacity: .55, duration: .6, ease: "sine.out", immediateRender: false }, t0), tl.fromTo(p, { opacity: .55 }, { opacity: 0, duration: .5, immediateRender: false }, t0 + .6); }
+      // lápis desenha a casa
+      const ord = [15.0, 15.3, 15.75, 15.95, 16.05], du = [.3, .45, .2, .12, .12];
+      C4.HL = houseLine("#2e4a40", ord, du);
+      const pn = mk("g", {}, top2);
+      mk("polygon", { points: "0,0 10,-26 26,-14", fill: "#f1d3a6" }, pn); mk("polygon", { points: "0,0 4,-10 10,-6", fill: "#18211e" }, pn);
+      mk("polygon", { points: "10,-26 26,-14 120,-140 104,-152", fill: "#e3b04b" }, pn);
+      const path = [[1150, 700, 14.7, .3], [260, 760, 15.0, 0], [540, 560, 15.0, .15], [820, 760, 15.15, .15], [300, 740, 15.3, .05], [300, 1060, 15.35, .13], [780, 1060, 15.48, .17], [780, 740, 15.65, .1], [1150, 600, 15.9, .3]];
+      S(pn, { attr: { transform: "translate(1150 700)" } });
+      path.forEach((p, i) => { if (i) TR(pn, "translate(" + path[i - 1][0] + " " + path[i - 1][1] + ")", "translate(" + p[0] + " " + p[1] + ")", p[3] || .01, "none", p[2]); });
+      C4.TM = tapeM(296, 1099, 500, 15.7, 16.3);
+      pencil();
+      C4.sheet = sheet; C4.mug = mug;
+      // carimbo de mão
+      const hs = mk("g", {}, top2);
+      mk("rect", { x: -170, y: -30, width: 340, height: 60, rx: 10, fill: "#5b625e" }, hs); mk("rect", { x: -40, y: -150, width: 80, height: 130, rx: 12, fill: "#8b4a20" }, hs);
+      mk("circle", { cx: 0, cy: -170, r: 46, fill: "#a45a2a" }, hs);
+      S(hs, { attr: { transform: "translate(740 900) rotate(-12)" }, opacity: 0 });
+      tl.set(hs, { opacity: 1 }, 18.2);
+      TR(hs, "translate(740 900) rotate(-12)", "translate(740 1760) rotate(-12)", .33, "power3.in", 18.22);
+      TR(hs, "translate(740 1760) rotate(-12)", "translate(900 700) rotate(-30)", .4, "power2.in", 18.68);
+      tl.set(hs, { opacity: 0 }, 19.1);
+}
+/* ===== fim da cena 4 ===== */
+
+/* ===== CENA 5 ===== */
+{
+// ---- passo 2 na mesma mesa ----
+  S("#gr3", { opacity: 0 });
+  const bg3 = document.createElementNS(NS, "svg"); bg3.setAttribute("class", "lay"); $("#s3").insertBefore(bg3, $("#cam3"));
+  const top3 = document.createElementNS(NS, "svg"); top3.setAttribute("class", "lay"); $("#cam3").appendChild(top3);
+  const ov2 = document.createElementNS(NS, "svg"); ov2.setAttribute("class", "lay"); $("#s2").appendChild(ov2);
+  let r3 = 8111; const R = () => (r3 = (r3 * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 13; i++) { mk("rect", { x: 0, y: i * 150, width: 1080, height: 150, fill: i % 2 ? "#8b5a36" : "#966240" }, bg3); mk("line", { x1: 0, y1: i * 150, x2: 1080, y2: i * 150, stroke: "#6e4428", "stroke-width": 3 }, bg3);
+    for (let k = 0; k < 3; k++) { const y = i * 150 + 30 + k * 40; mk("path", { d: "M0 " + y + " C 300 " + (y - 12) + ", 600 " + (y + 14) + ", 1080 " + (y - 6), fill: "none", stroke: "#7a4c2e", "stroke-width": 2, opacity: .5 }, bg3); } }
+  const mug3 = mk("g", {}, bg3);
+  mk("circle", { cx: 990, cy: 420, r: 80, fill: "#e9e4d8" }, mug3); mk("circle", { cx: 990, cy: 420, r: 62, fill: "#4a2c1a" }, mug3);
+  mk("rect", { x: 1060, y: 404, width: 50, height: 32, rx: 14, fill: "#e9e4d8" }, mug3);
+  const steam3 = [0, 1, 2].map(k => { const p = mk("path", { d: "M" + (970 + k * 20) + " 400 c -14 -30, 14 -50, 0 -80 c -14 -30, 14 -50, 0 -80", fill: "none", stroke: "#fff", "stroke-width": 6, "stroke-linecap": "round", opacity: 0 }, bg3);
+    for (let t0 = 20.0 + k * .4; t0 < 26.2; t0 += 1.2) tl.fromTo(p, { y: 0, opacity: 0 }, { y: -90, opacity: .55, duration: .6, ease: "sine.out", immediateRender: false }, t0), tl.fromTo(p, { opacity: .55 }, { opacity: 0, duration: .5, immediateRender: false }, t0 + .6); return p; });
+  // texto sobre a madeira
+  const shd = "0 4px 14px rgba(0,0,0,.45)";
+  S(["#a3", "#b3", "#c3"], { color: "#ffffff", textShadow: shd }); S("#d3", { color: "#f0c36a", textShadow: shd });
+  sl("#a3", 20.2); sl("#b3", 21.95);
+  kPill("#n3", 22.25, "#e3b04b"); tl.fromTo("#n3", { color: "#ffffff" }, { color: "#18211e", duration: .1, immediateRender: false }, 22.46);
+  kRise(H("#c3"), 23.2, { st: .03 }); kRise(H("#d3"), 24.35, { st: .025 });
+  // sol perto da foto (a caneca fica no canto)
+  S("#sun3", { x: -170, y: 10 });
+  const rays = $("#rays3");
+  for (let i = 0; i < 12; i++) mk("rect", { x: -6, y: -96, width: 12, height: 34, rx: 6, fill: "#e9b45f", transform: "rotate(" + (i * 30) + ")" }, rays);
+  pop("#sun3", 24.85, .45);
+  S(rays, { attr: { transform: "rotate(0)" } }); TR(rays, "rotate(0)", "rotate(75)", 1.4, "none", 24.85);
+  S("#sh3", { x: -260, opacity: 0 });
+  tl.fromTo("#sh3", { x: -260, opacity: 1 }, { x: 640, opacity: 1, duration: .5, ease: "power2.inOut", immediateRender: false }, 25.0);
+  tl.fromTo("#p33", { scale: 1 }, { scale: 1.04, duration: .14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 25.0);
+  tl.fromTo("#wp3", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.in", immediateRender: false }, 25.88);
+  // neve que bate na foto final e ricocheteia
+  for (let i = 0; i < 16; i++) { const sz = 12 + R() * 14, x = 260 + R() * 520, hy = 560 + R() * 260, side = R() < .5 ? -1 : 1, t0 = 24.3 + i * .035;
+    const f = mk("circle", { cx: x - 200, cy: -40, r: sz / 2, fill: "#fff" }, top3); S(f, { opacity: 0 });
+    tl.fromTo(f, { attr: { cx: x - 200, cy: -40 }, opacity: 0 }, { attr: { cx: x, cy: hy }, opacity: 1, duration: .45, ease: "power1.in", immediateRender: false }, t0);
+    tl.fromTo(f, { attr: { cx: x, cy: hy }, opacity: 1 }, { attr: { cx: x + side * (160 + R() * 200), cy: hy - 120 - R() * 120 }, opacity: 0, duration: .55, ease: "power2.out", immediateRender: false }, t0 + .45); }
+  // fotos colocadas na mesa (posição final de cada uma)
+  const P = ["#p31", "#p32", "#p33"], POS = [[-70, -10, -7], [50, 30, 5], [0, 70, -2]], TIN = [20.3, 21.95, 22.5];
+  const place = (i, d) => { const [x, y, r] = POS[i];
+    S(P[i], { x: x, y: y - 80, rotation: r + 12, scale: 1.4, opacity: 0 });
+    tl.fromTo(P[i], { x: x, y: y - 80, rotation: r + 12, scale: 1.4, opacity: 0 }, { y: y, rotation: r, scale: 1, opacity: 1, duration: d || .32, ease: "power3.in", immediateRender: false }, TIN[i]);
+    tl.fromTo(P[i], { scale: 1 }, { scale: 1.025, duration: .08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, TIN[i] + (d || .32)); };
+  // estilo planta: folha azul com grade, moldura branca e carimbo de folha
+  const sheetStyle = (p, i, mode) => { const el = $(p), img = el.querySelector("img"), b = el.querySelector("b");
+    const blue = mode !== "creme";
+    Object.assign(el.style, { background: blue ? "#1d4f7a" : "#f4f1e8", padding: "24px 24px 0", border: "3px solid " + (blue ? "#cfe3f2" : "#2e4a40"),
+      backgroundImage: "linear-gradient(" + (blue ? "rgba(207,227,242,.14)" : "rgba(80,130,180,.18)") + " 1px,transparent 1px),linear-gradient(90deg," + (blue ? "rgba(207,227,242,.14)" : "rgba(80,130,180,.18)") + " 1px,transparent 1px)", backgroundSize: "24px 24px", boxShadow: "0 26px 50px rgba(0,0,0,.45)" });
+    Object.assign(img.style, { width: "100%", height: "500px", border: "4px solid " + (blue ? "#e8f3fb" : "#2e4a40") });
+    const cap = b.textContent;
+    Object.assign(b.style, { color: blue ? "#e8f3fb" : "#18211e", textAlign: "left", fontSize: "36px", lineHeight: "84px", borderTop: "3px solid " + (blue ? "rgba(232,243,251,.6)" : "#2e4a40"), marginTop: "16px" });
+    b.innerHTML = '<span style="display:inline-block;padding-right:18px;margin-right:18px;border-right:3px solid currentColor;font-size:22px;letter-spacing:.18em;opacity:.8">SHEET A-' + (i + 1) + '</span>' + cap; };
+
+
+      for (let i = 0; i < 11; i++) { const y = 580 + i * 120, l = mk("path", { d: "M-200 " + y + " C 200 " + (y - 30) + ", 600 " + (y + 30) + ", 1300 " + y, fill: "none", stroke: "#fff", "stroke-width": 4, opacity: .55, pathLength: 1, "stroke-dasharray": "0.2 1.4", "stroke-dashoffset": .2 }, ov2);
+        tl.fromTo(l, { attr: { "stroke-dashoffset": -1.1 } }, { attr: { "stroke-dashoffset": .2 }, duration: .45, ease: "power1.in", immediateRender: false }, 19.25 + (i % 4) * .05); }
+      // a folha, a casa desenhada e a trena saem juntas, como uma peça só
+      TR(C4.sheet, "translate(0 0) rotate(-2 540 810)", "translate(-1450 260) rotate(-52 540 810)", .5, "power2.in", 19.38);
+      S("#sv2", { transformOrigin: "540px 810px" });
+      tl.fromTo("#sv2", { x: 0, y: 0, rotation: 0 }, { x: -1450, y: 260, rotation: -50, duration: .5, ease: "power2.in", immediateRender: false }, 19.38);
+      tl.fromTo("#cb2", { x: 0, y: 0, rotation: -2 }, { x: -1300, y: 220, rotation: -48, duration: .5, ease: "power2.in", immediateRender: false }, 19.46);
+      ["#a2", "#b2", "#c2"].forEach((t, i) => tl.fromTo(t, { x: 0, opacity: 1, filter: "blur(0px)" }, { x: -1200, opacity: 0, filter: "blur(10px)", duration: .4, ease: "power2.in", immediateRender: false }, 19.3 + i * .05));
+      tl.fromTo(C4.mug, { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(-6 0)" }, duration: .05, yoyo: true, repeat: 3, immediateRender: false }, 19.3);
+      ["#p31", "#p32", "#p33"].forEach((p, i) => sheetStyle(p, i, "creme"));
+P.forEach((p, i) => { const [x, y, r] = POS[i], sx = i % 2 ? 1350 : -1350, sr = r + (i % 2 ? 150 : -150), t = TIN[i] - .2;
+        S(p, { x: sx, y: y + 650, rotation: sr, opacity: 1 });
+        tl.fromTo(p, { x: sx, y: y + 650, rotation: sr }, { x: x, y: y, rotation: r, duration: .62, ease: "power4.out", immediateRender: false }, t);
+        tl.fromTo(p, { rotation: r }, { rotation: r + (i % 2 ? -2.5 : 2.5), duration: .1, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t + .63); });
+}
+/* ===== fim da cena 5 ===== */
+
+/* ===== CENA 6 ===== */
+{
+const sv4 = $("#sv4");
+  const TOWNS = [
+    ["Windsor", 595, 974, 28.45, "house7"], ["Greeley", 805, 1041, 28.8, "decks-08"], ["Berthoud", 402, 1182, 29.15, "house3-1"],
+    ["Longmont", 375, 1356, 29.5, "siding-15"], ["Loveland", 402, 1073, 30.4, "door-1"], ["Fort Collins", 397, 842, 31.3, "house2-1"]];
+  let r4 = 4049; const R4 = () => (r4 = (r4 * 16807) % 2147483647) / 2147483647;
+  // a geografia é a mesma em todas: montanhas a oeste, I-25 no meio, estradas para o leste
+  const MAPA = (par, c) => { const g = mk("g", {}, par);
+    if (c.card) mk("rect", { x: 70, y: 600, width: 940, height: 900, rx: 36, fill: c.card, stroke: c.edge || "none", "stroke-width": 4 }, g);
+    mk("polygon", { points: "72,640 150,700 110,780 220,860 160,960 260,1040 190,1140 280,1240 200,1330 250,1420 150,1498 72,1498", fill: c.m1 }, g);
+    mk("polygon", { points: "72,700 120,760 90,840 170,920 120,1010 200,1090 140,1190 210,1280 150,1370 180,1440 110,1498 72,1498", fill: c.m2 }, g);
+    mk("line", { x1: 432, y1: 620, x2: 432, y2: 1480, stroke: c.i25, "stroke-width": 9, "stroke-dasharray": "30 18" }, g);
+    mk("path", { d: "M402 1073 C 520 1060 680 1050 805 1041", fill: "none", stroke: c.road, "stroke-width": 7 }, g);
+    mk("path", { d: "M432 980 C 500 978 560 975 595 974 C 680 990 760 1020 805 1041", fill: "none", stroke: c.road, "stroke-width": 7 }, g);
+    mk("rect", { x: 390, y: 1416, width: 84, height: 54, rx: 10, fill: c.sh }, g);
+    const t = mk("text", { x: 432, y: 1454, "text-anchor": "middle", fill: c.shT, "font-family": "Archivo", "font-weight": 800, "font-size": 30 }, g); t.textContent = "I-25";
+    return g; };
+  // foto real de cada cidade na fileira de baixo
+  const FOTO = (i, img, t, frame) => { const m = document.createElement("div"); m.className = "mini";
+    m.innerHTML = `<img src="assets/img/${img}.jpg" alt="">`;
+    Object.assign(m.style, { left: (28 + i * 172) + "px", top: "1575px" }, frame || {}); $("#strip4").appendChild(m);
+    const r = i % 2 ? 4 : -4;
+    S(m, { opacity: 0, y: 120, rotation: r * 3, scale: .6 });
+    tl.fromTo(m, { opacity: 0, y: 120, rotation: r * 3, scale: .6 }, { opacity: 1, y: 0, rotation: r, scale: 1, duration: .45, ease: "back.out(1.8)", immediateRender: false }, t);
+    return m; };
+  const TEXTO = () => { slam("#st4", 26.95, -5, "#cam4"); kRise(H("#a4"), 27.85, { st: .025 }); kRise(H("#b4"), 28.3, { st: .025 }); };
+  const SAIDA = () => {
+    tl.fromTo("#cam4", { scale: 1, transformOrigin: "402px 1073px" }, { scale: 3.2, transformOrigin: "402px 1073px", duration: .4, ease: "power2.in", immediateRender: false }, 32.25);
+    tl.fromTo("#ov4", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.in", immediateRender: false }, 32.35); };
+  const ring = (x, y, t, col, rmax) => { const c = mk("circle", { cx: x, cy: y, r: 8, fill: "none", stroke: col, "stroke-width": 4 }, sv4); S(c, { opacity: 0 });
+    tl.fromTo(c, { attr: { r: 8 }, opacity: .85 }, { attr: { r: rmax || 70 }, opacity: 0, duration: .6, ease: "power2.out", immediateRender: false }, t); };
+const map = MAPA(sv4, { card: "#e4e9e3", edge: "#d3d7d1", m1: "#c3cdc6", m2: "#adbab2", i25: "#b5bdb7", road: "#c6ccc7", sh: "#2e4a40", shT: "#f3f4f1" });
+      mk("path", { d: "M300 640 C 340 760 520 820 560 900 C 610 1000 760 1080 1000 1110", fill: "none", stroke: "#b9d0dc", "stroke-width": 6, "stroke-linecap": "round" }, map);
+      S(map, { attr: { transform: ts(540, 1050, .9) }, opacity: 0 });
+      tl.fromTo(map, { attr: { transform: ts(540, 1050, .9) }, opacity: 0 }, { attr: { transform: ts(540, 1050, 1) }, opacity: 1, duration: .5, ease: "power2.out", immediateRender: false }, 27.45);
+      TEXTO();
+      const casa = (x, y, s, col, t) => { const g = mk("g", {}, sv4);
+        mk("path", { d: "M-14 6 V-8 L0 -21 L14 -8 V6 Z", fill: col }, g); mk("rect", { x: -4, y: -4, width: 8, height: 10, fill: "#f3f4f1", opacity: .85 }, g);
+        S(g, { attr: { transform: `translate(${x} ${y}) scale(0)` } });
+        TR(g, `translate(${x} ${y}) scale(0)`, `translate(${x} ${y}) scale(${s})`, .3, "back.out(3)", t); return g; };
+      // casas espalhadas pela região toda, de oeste para leste
+      const pts = [];
+      for (let k = 0; pts.length < 30 && k < 400; k++) { const x = 150 + R4() * 820, y = 680 + R4() * 760;
+        if (TOWNS.some(([n, tx, ty]) => Math.hypot(tx - x, ty - y) < 120 || (n !== "Greeley" && x > tx + 40 && x < tx + 320 && Math.abs(y - ty - (n === "Loveland" ? 20 : 0)) < (n === "Loveland" ? 80 : 50)) || (n === "Greeley" && Math.abs(x - tx) < 120 && y > ty + 30 && y < ty + 120)) || pts.some(([px, py]) => Math.hypot(px - x, py - y) < 70)) continue; pts.push([x, y]); }
+      pts.sort((a, b) => a[0] - b[0]).forEach(([x, y], k) => casa(x, y, .8 + R4() * .3, ["#5b625e", "#2e4a40", "#7d8a83"][k % 3], 27.75 + k * .025));
+      // em cada cidade, um grupinho de casas cedar e uma etiqueta
+      TOWNS.forEach(([name, x, y, t, img], i) => { const big = name === "Loveland";
+        for (let j = 0; j < (big ? 7 : 5); j++) { const a = j / (big ? 7 : 5) * Math.PI * 2 + R4() * .5, d = j ? 26 + R4() * 22 : 0;
+          casa(x + Math.cos(a) * d, y + Math.sin(a) * d * .8, big ? 1.35 : 1.15, big ? "#2e4a40" : "#a45a2a", t + j * .045); }
+        ring(x, y, t, big ? "#2e4a40" : "#a45a2a", big ? 110 : 80);
+        const below = name === "Greeley", w = name.length * (big ? 21 : 18) + 36, lx = below ? x - w / 2 : x + 64, ly = below ? y + 74 : y;
+        const pl = mk("g", {}, sv4);
+        mk("rect", { x: lx + 3, y: ly - 24, width: w, height: 50, rx: 25, fill: "rgba(0,0,0,.14)" }, pl);
+        mk("rect", { x: lx, y: ly - 28, width: w, height: 50, rx: 25, fill: big ? "#1f302b" : "#ffffff" }, pl);
+        const tx = mk("text", { x: lx + w / 2, y: ly + 7, "text-anchor": "middle", fill: big ? "#f3f4f1" : "#18211e", "font-family": "Archivo", "font-weight": 800, "font-size": big ? 32 : 28 }, pl); tx.textContent = name;
+        S(pl, { opacity: 0, y: 16 }); tl.fromTo(pl, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)", immediateRender: false }, t + .2);
+        if (big) { const hb = mk("text", { x: lx + 18, y: y + 56, fill: "#a45a2a", "font-family": "Archivo", "font-weight": 800, "font-size": 24, "letter-spacing": 3 }, sv4);
+          hb.textContent = "HOME BASE"; S(hb, { opacity: 0 }); tl.fromTo(hb, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, t + .45); }
+        FOTO(i, img, t + .15);
+      });
+      SAIDA();
+}
+/* ===== fim da cena 6 ===== */
+
+/* ===== CENA 7 ===== */
+{
+const H5 = house($("#hs5"), "5");
+  S(H5.old, { opacity: 0 });
+  const hs5 = $("#hs5"), pa5 = $("#pa5");
+  const GROUND = H5.g.children[1], GLINE = H5.g.children[2];
+  let r7 = 7177; const R7 = () => (r7 = (r7 * 16807) % 2147483647) / 2147483647;
+  const layer = before => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "lay"); pa5.insertBefore(s, before); return s; };
+  const fillTo = (el, a, b, t, d) => tl.fromTo(el, { attr: { fill: a } }, { attr: { fill: b }, duration: d || 1, ease: "power1.inOut", immediateRender: false }, t);
+  const strokeTo = (el, a, b, t, d) => tl.fromTo(el, { attr: { stroke: a } }, { attr: { stroke: b }, duration: d || 1, ease: "power1.inOut", immediateRender: false }, t);
+  const roofY = x => x < 168 || x > 792 ? 1300 : x < 480 ? 918 - (x - 168) * 276 / 312 : 642 + (x - 480) * 276 / 312;
+  const TEXTO = () => { kRise(H("#a5"), 32.85, { st: .025, y: 70 }); kRise(H("#b5"), 33.75, { st: .025, y: 70 }); };
+  const SAIDA = () => tl.fromTo("#pa5", { y: 0, opacity: 1 }, { y: 420, opacity: 0, duration: .4, ease: "power2.in", immediateRender: false }, 36.45);
+  tl.fromTo("#hw5", { scale: 1.12, y: 60 }, { scale: 1, y: 0, duration: 1.0, ease: "power3.out", immediateRender: false }, 32.65);
+
+  // ---------- o bairro (da opção A) ----------
+  const sky = layer($("#sun5")), mid = layer($("#hw5"));
+  const dg = mk("defs", {}, sky), lg = mk("linearGradient", { id: "mn7", x1: 0, y1: 0, x2: 0, y2: 1 }, dg);
+  mk("stop", { offset: 0, "stop-color": "#3b5e6e" }, lg); mk("stop", { offset: .55, "stop-color": "#c98a5a" }, lg); mk("stop", { offset: 1, "stop-color": "#efc086" }, lg);
+  const morn = mk("rect", { x: 0, y: 0, width: 1080, height: 1320, fill: "url(#mn7)" }, sky); S(morn, { opacity: 0 });
+  const stars = mk("g", {}, sky);
+  for (let i = 0; i < 50; i++) { const s = mk("circle", { cx: R7() * 1080, cy: 60 + R7() * 900, r: 1.5 + R7() * 2.5, fill: "#f3f4f1" }, stars);
+    S(s, { opacity: .3 }); tl.fromTo(s, { opacity: .3 }, { opacity: .95, duration: .4 + R7() * .4, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 32.65 + R7() * .3); }
+  const range = (pts, base) => "M-40 " + base + " " + pts.map(p => "L" + p[0] + " " + p[1]).join(" ") + " L1120 " + base + " Z";
+  const far = mk("path", { d: range([[0, 1150], [140, 1060], [260, 1120], [400, 1020], [560, 1110], [700, 1040], [860, 1120], [1000, 1050], [1080, 1090]], 1310), fill: "#22362f" }, mid);
+  const near = mk("path", { d: range([[0, 1220], [180, 1170], [340, 1215], [520, 1160], [700, 1210], [880, 1165], [1080, 1200]], 1310), fill: "#2a4038" }, mid);
+  const NB = [], NW = [];
+  [[60, 1150, .8], [900, 1140, .75]].forEach(([x, y, s]) => { const g = mk("g", { transform: `translate(${x} ${y}) scale(${s})` }, mid);
+    const rf = mk("polygon", { points: "0,40 70,-20 140,40", fill: "#1c2b26" }, g); const bd = mk("rect", { x: 10, y: 40, width: 120, height: 90, fill: "#2b3e37" }, g);
+    NB.push({ g, rf, bd, x, y, s });
+    [[28, 62], [82, 62]].forEach(([wx, wy]) => NW.push(mk("rect", { x: wx, y: wy, width: 28, height: 28, fill: "#f6d27a" }, g))); });
+  const blades = [];
+  for (let i = 0; i < 40; i++) { const x = R7() * 1080, y = 1310 + R7() * 600, b = mk("path", { d: `M${x} ${y} l -6 -22 M${x} ${y} l 6 -18`, stroke: "#1c2b26", "stroke-width": 4, "stroke-linecap": "round", fill: "none" }, H5.g);
+    H5.g.insertBefore(b, H5.old); blades.push(b); }
+  // amanhecer: céu, morros, vizinhos, grama e o sol
+  const DIA = (t, from) => { from = from || {};
+    tl.fromTo(morn, { opacity: 0 }, { opacity: .9, duration: 1.0, ease: "power1.inOut", immediateRender: false }, t);
+    fillTo(far, from.far || "#22362f", "#7d9a78", t, 1.0); fillTo(near, from.near || "#2a4038", "#5f8a58", t + .05, 1.0);
+    NB.forEach(n => fillTo(n.bd, "#2b3e37", "#d8d2c4", t, .8));
+    NW.forEach((w, k) => fillTo(w, "#f6d27a", "#7fa6b5", t + .1 + k * .05, .25));
+    fillTo(GROUND, from.ground || "#15221d", "#3f6b3c", t, 1.0); fillTo(GLINE, from.gline || "#2e4a40", "#6c9a52", t, 1.0);
+    blades.forEach(b => strokeTo(b, from.blade || "#1c2b26", "#7fae5e", t, 1.0));
+    S("#sun5", { y: 380, opacity: 0 });
+    tl.fromTo("#sun5", { y: 380, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power2.out", immediateRender: false }, t); };
+  const PASSAROS = t => [[560, 0], [640, .2], [600, .4]].forEach(([y, dt]) => { const b = mk("path", { d: "M0 0 q 14 -12 28 0 q 14 -12 28 0", fill: "none", stroke: "#1f302b", "stroke-width": 4, "stroke-linecap": "round" }, sky);
+    S(b, { attr: { transform: `translate(-80 ${y})` } }); TR(b, `translate(-80 ${y})`, `translate(1140 ${y - 120})`, 2.2, "none", t + dt);
+    tl.fromTo(b, { attr: { d: "M0 0 q 14 -12 28 0 q 14 -12 28 0" } }, { attr: { d: "M0 0 q 14 8 28 0 q 14 8 28 0" }, duration: .16, yoyo: true, repeat: 11, ease: "sine.inOut", immediateRender: false }, t + dt); });
+
+  // ---------- o teste do tempo (da opção B) ----------
+  const NUVENS = (tin, tout, col) => [[180, 560, 1], [820, 600, .85], [520, 520, .7]].forEach(([x, y, s], k) => { const g = mk("g", {}, sky);
+    [[0, 0, 70], [70, -20, 80], [150, 0, 66], [75, 30, 70]].forEach(([dx, dy, r]) => mk("circle", { cx: dx, cy: dy, r: r, fill: k === 2 ? (col || "#4d585c") : (col ? col : "#646f73") }, g));
+    const a = `translate(${x - 900 * (k % 2 ? -1 : 1)} ${y}) scale(${s})`, b = `translate(${x - 75} ${y}) scale(${s})`, c = `translate(${x + 1000 * (k % 2 ? 1 : -1)} ${y}) scale(${s})`;
+    S(g, { attr: { transform: a } }); TR(g, a, b, .6, "power2.out", tin + k * .08); TR(g, b, c, .6, "power2.in", tout); });
+  const CHUVA = (t0, dur, n, wind) => { wind = wind || 60;
+    for (let i = 0; i < (n || 46); i++) { const x = 40 + R7() * 1000, hy = roofY(x), t = t0 + R7() * dur;
+      const d = mk("line", { x1: 0, y1: -36, x2: wind * .5, y2: 0, stroke: "#cfe3f2", "stroke-width": 4, "stroke-linecap": "round" }, hs5); S(d, { opacity: 0, attr: { transform: `translate(${x - wind} -60)` } });
+      tl.set(d, { opacity: 1 }, t); TR(d, `translate(${x - wind} -60)`, `translate(${x} ${hy})`, .3, "none", t); tl.set(d, { opacity: 0 }, t + .3);
+      [-1, 1].forEach(s => { const c = mk("circle", { cx: x, cy: hy, r: 4, fill: "#cfe3f2" }, hs5); S(c, { opacity: 0 });
+        tl.fromTo(c, { attr: { cx: x, cy: hy }, opacity: .9 }, { attr: { cx: x + s * 26, cy: hy - 22 }, opacity: 0, duration: .25, ease: "power2.out", immediateRender: false }, t + .3); }); } };
+  const NEVE = (t0, dur, n) => { for (let i = 0; i < (n || 40); i++) { const x = 40 + R7() * 1000, hy = roofY(x), t = t0 + R7() * dur;
+    const f = mk("circle", { cx: 0, cy: 0, r: 5 + R7() * 5, fill: "#ffffff" }, hs5); S(f, { opacity: 0, attr: { transform: `translate(${x - 50} -30)` } });
+    tl.set(f, { opacity: 1 }, t); TR(f, `translate(${x - 50} -30)`, `translate(${x} ${hy})`, .6, "none", t); tl.set(f, { opacity: 0 }, t + .6); } };
+  const CAPA = (ton, toff) => { const cap = mk("polygon", { points: "160,924 480,636 800,924 786,930 480,664 174,930", fill: "#ffffff" }, H5.neu); S(cap, { opacity: 0 });
+    tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: .45, immediateRender: false }, ton);
+    tl.fromTo(cap, { opacity: 1 }, { opacity: 0, duration: .4, ease: "power1.in", immediateRender: false }, toff);
+    [190, 770].forEach((x, k) => { for (let j = 0; j < 2; j++) { const dp = mk("circle", { cx: x, cy: 930, r: 6, fill: "#cfe3f2" }, hs5); S(dp, { opacity: 0 });
+      tl.fromTo(dp, { attr: { cy: 930 }, opacity: 1 }, { attr: { cy: 1296 }, opacity: 0, duration: .4, ease: "power2.in", immediateRender: false }, toff + .02 + j * .18 + k * .08); } }); };
+  const RAIO = ts0 => ts0.forEach(t => { const f = mk("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#eef6ff" }, hs5); S(f, { opacity: 0 });
+    tl.fromTo(f, { opacity: .75 }, { opacity: 0, duration: .22, ease: "power2.out", immediateRender: false }, t);
+    const b = mk("path", { d: "M760 470 L720 560 L748 560 L700 680", fill: "none", stroke: "#fff6d8", "stroke-width": 6, "stroke-linejoin": "round" }, sky); S(b, { opacity: 0 });
+    tl.fromTo(b, { opacity: 1 }, { opacity: 0, duration: .2, immediateRender: false }, t); });
+  const CHIPS = list => { const row = document.createElement("div"); Object.assign(row.style, { position: "absolute", left: "0", top: "1345px", width: "1080px", display: "flex", justifyContent: "center", gap: "22px" });
+    pa5.insertBefore(row, $("#bl5").parentNode);
+    list.forEach(([w, t]) => { const c = document.createElement("span");
+      Object.assign(c.style, { font: "800 34px/1 var(--f)", letterSpacing: "2px", color: "#f3f4f1", background: "rgba(20,34,29,.55)", border: "3px solid #e3b04b", borderRadius: "40px", padding: "14px 26px" });
+      c.innerHTML = w + ' <b style="color:#e3b04b">✓</b>'; row.appendChild(c);
+      S(c, { opacity: 0, scale: .4 }); tl.fromTo(c, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.4)", immediateRender: false }, t); }); };
+  const glint = (t, d) => { const b = mk("polygon", { points: "0,600 70,600 -110,1320 -180,1320", fill: "#ffffff", opacity: .42, "clip-path": "url(#sid5)" }, H5.neu);
+    S(b, { attr: { transform: "translate(80 0)" } }); TR(b, "translate(80 0)", "translate(1180 0)", d || .55, "power2.inOut", t); };
+  // final com placa de madeira (da A), um pouco mais baixa para caber os selos
+  const PLACA = t => { Object.assign($("#bl5").style, { background: "#a45a2a", color: "#ffffff", border: "6px solid #7a3d18" });
+    const post = mk("g", {}, hs5); mk("rect", { x: 527, y: 1588, width: 26, height: 140, fill: "#7a3d18" }, post);
+    S(post, { attr: { transform: "translate(0 -1850)" } }); TR(post, "translate(0 -1850)", "translate(0 40)", .3, "power3.in", t - .3);
+    S("#bl5", { y: -1850, rotation: -10 });
+    tl.fromTo("#bl5", { y: -1850, rotation: -10 }, { y: 40, rotation: -2, duration: .3, ease: "power3.in", immediateRender: false }, t - .3);
+    tl.fromTo("#bl5", { rotation: -2 }, { rotation: 1.5, duration: .12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t + .02);
+    for (let i = 0; i < 12; i++) { const c = mk("circle", { cx: 540, cy: 1766, r: 6, fill: i % 2 ? "#cfc4a8" : "#b5a888" }, hs5), a = Math.PI * (1 + R7()), d = 60 + R7() * 90; S(c, { opacity: 0 });
+      tl.fromTo(c, { attr: { cx: 540, cy: 1766, r: 6 }, opacity: .9 }, { attr: { cx: 540 + Math.cos(a) * d * 1.6, cy: 1766 + Math.sin(a) * d * .5, r: 18 + R7() * 12 }, opacity: 0, duration: .7, ease: "power2.out", immediateRender: false }, t); }
+    shake("#pa5", t, 1); };
+tl.fromTo(stars, { opacity: 1 }, { opacity: 0, duration: .5, immediateRender: false }, 32.95);
+      NUVENS(32.75, 34.45);
+      CHUVA(33.0, .75);
+      NEVE(33.75, .55); CAPA(34.0, 34.7);
+      DIA(34.5);
+      PASSAROS(34.8);
+      CHIPS([["RAIN", 33.55], ["SNOW", 34.35], ["SUN", 34.95]]);
+      TEXTO();
+      glint(34.75);
+      PLACA(35.1);
+      SAIDA();
+}
+/* ===== fim da cena 7 ===== */
+
+/* ===== CENA 8 ===== */
+// OFERTA: a prancheta cai (36,75), carimbo FREE em "free" (37,35) com serragem; "today." (38,05)
+S("#cb5", { y: -1300, rotation: -14 }); S("#pb5", { opacity: 0 }); tl.set("#pb5", { opacity: 1 }, 36.7);
+tl.fromTo("#cb5", { y: -1300, rotation: -14 }, { y: 0, rotation: 2, duration: .55, ease: "back.out(1.2)", immediateRender: false }, 36.75);
+slam("#st5", 37.35, -10, "#pb5");
+kConfetti("#pb5", 540, 900, 37.45, 46);
+kRise(H("#c5"), 37.0, { st: .02 });
+kZoomIn(H("#d5"), 38.05, { st: .04 });
+tl.fromTo("#pb5", { scale: 1, opacity: 1, filter: "blur(0px)" }, { scale: .05, opacity: 0, filter: "blur(8px)", duration: .36, ease: "power3.in", immediateRender: false }, 39.0);
+/* ===== fim da cena 8 ===== */
+
+/* ===== CENA 9 ===== */
+// MARCA + CONTATO: logo se desenha (39,4), telefone por grupos (41,05 / 42,45 / 43,75), selo (44,0), botão (44,6)
+tl.fromTo("#ov5", { opacity: 0 }, { opacity: 1, duration: .35, ease: "power1.inOut", immediateRender: false }, 39.05);
+tl.fromTo("#gr5", { y: 0 }, { y: -120, duration: 7.4, ease: "none", immediateRender: false }, 39.1);
+const lp5 = $("#lg5 .p1"), lq5 = $("#lg5 .p2");
+S("#pc5", { opacity: 0 }); tl.set("#pc5", { opacity: 1 }, 39.3);
+S([lp5, lq5], { attr: { "stroke-dasharray": 64 } });
+draw(lp5, 39.4, .65, 64); draw(lq5, 39.8, .3, 64);
+sl("#lg5 .l1", 39.95, { st: .05 });
+kRise(H("#lg5 .l2"), 40.25, { st: .02, y: 20 });
+pop("#ph5", 41.0, .35);
+tl.fromTo("#ph5", { rotation: 0 }, { rotation: 14, duration: .06, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 41.35);
+kType(splitChars("#n51"), 41.05, { st: .07 });
+kType(splitChars("#n52"), 42.45, { st: .07 });
+kType(splitChars("#n53"), 43.75, { st: .07 });
+kRise(H("#e5"), 44.05, { st: .012, y: 24 });
+pop("#bt5", 44.05, .45);
+tl.fromTo("#bt5", { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 44.55);
+/* ===== fim da cena 9 ===== */
+
+/* ===== VELOCIDADE ===== */
+// Os tempos escritos no código são os da versão 1x (46,5 s). O filme toca VEL vezes mais rápido:
+// tempo real no estúdio = tempo do código / VEL. As falas usam os takes de assets/audio/vo/sd63-110 (atempo 1,1, mesmo tom).
+const VEL = 1.1, DUR = 46.5;
+const main = gsap.timeline({ paused: true });
+main.add(tl.tweenFromTo(0, DUR, { duration: DUR / VEL, ease: "none", immediateRender: false }), 0);
+window.__timelines["main"] = main;
+})();
+</script>
+</body>
+</html>

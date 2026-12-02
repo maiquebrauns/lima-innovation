@@ -1,407 +1,292 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, Phone, ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { LIMA_CONFIG } from "@/data/content";
+import { btnArrow, button, container } from "@/lib/ui";
+
+const NAV_LINKS = [
+  { href: "/#work", label: "Work" },
+  { href: "/#service-area", label: "Service area" },
+];
+
+function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 40 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 26L16 8L24 18L30 10L38 26" />
+      <path d="M12 26L16 20L20 26" />
+    </svg>
+  );
+}
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isServicePage = pathname.startsWith("/services/");
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const { phone, phoneHref } = LIMA_CONFIG.company;
+
+  // Header height drives scroll-padding for anchor links.
   useEffect(() => {
-    if (pathname.startsWith("/services/")) return;
+    document.documentElement.style.setProperty("--header-h", isServicePage ? "120px" : "72px");
+  }, [isServicePage]);
 
-    const handleScroll = () => {
-      if (isHome) {
-        // Na Home, só exibe a barra fixa quando o usuário passar do Hero e chegar na segunda seção (#projects)
-        const projectsEl = document.getElementById("projects");
-        if (projectsEl) {
-          const rect = projectsEl.getBoundingClientRect();
-          setIsScrolled(rect.top <= 80);
-        } else {
-          setIsScrolled(window.scrollY > window.innerHeight * 2.5);
-        }
-      } else {
-        setIsScrolled(window.scrollY > 40);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHome, pathname]);
-
-  // Close mobile drawer on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setDropdownOpen(false);
-  }, [pathname]);
-
-  // Handle smooth scroll for all hash links (#contact, #quote, #projects, etc.)
-  useEffect(() => {
-    const handleAnchorClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest("a");
-      if (!target) return;
-
-      const href = target.getAttribute("href");
-      if (!href) return;
-
-      // Handle both "#hash" and "/#hash" when currently on home page
-      const isHashLink = href.startsWith("#") || (href.startsWith("/#") && pathname === "/");
-      if (isHashLink) {
-        const hash = href.replace(/^\/?#/, "");
-        const element = document.getElementById(hash);
-        if (element) {
-          e.preventDefault();
-          element.scrollIntoView({ behavior: "smooth" });
-          window.history.pushState(null, "", `#${hash}`);
-          setMobileMenuOpen(false);
-        }
-      }
-    };
-
-    document.addEventListener("click", handleAnchorClick);
-    return () => document.removeEventListener("click", handleAnchorClick);
-  }, [pathname]);
-
-  // Handle incoming hash when navigating to home page from other routes
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash) {
-      const hash = window.location.hash.replace("#", "");
-      const timer = setTimeout(() => {
-        const element = document.getElementById(hash);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 150);
-      return () => clearTimeout(timer);
-    }
-  }, [pathname]);
-
-  // Dedicated service experience has its own specialized sticky navigation bar
-  // (evaluated AFTER all hooks to adhere to React Rules of Hooks)
-  if (pathname.startsWith("/services/")) {
-    return null;
+  // Close menus on route change (state adjustment during render).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMenuOpen(false);
+    setServicesOpen(false);
   }
 
-  const isSolid = !isHome || isScrolled;
+  // Lock page scroll while the mobile menu is open; Escape closes it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  // Services disclosure: close on outside click / Escape.
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [servicesOpen]);
+
+  // Arriving on the home page with a hash from another route.
+  useEffect(() => {
+    if (!isHome || !window.location.hash) return;
+    const id = window.location.hash.slice(1);
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [isHome]);
+
+  // Every content page has its own #quote form (pre-filled for that service/project).
+  const hasLocalQuote = isHome || pathname.startsWith("/services");
+  const quoteHref = hasLocalQuote ? "#quote" : "/#quote";
+  // Release the scroll lock synchronously so the link's own scroll-to-anchor can run.
+  const closeMenu = () => {
+    document.body.style.overflow = "";
+    setMenuOpen(false);
+  };
+  const linkColor = "text-forest hover:text-cedar";
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          isHome && !isScrolled
-            ? "opacity-0 pointer-events-none -translate-y-4"
-            : isSolid
-            ? "bg-white/95 backdrop-blur-md shadow-md py-3 text-neutral-900 border-b border-neutral-100 opacity-100 translate-y-0"
-            : "bg-transparent py-5 text-white opacity-100 translate-y-0"
-        }`}
+        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper shadow-[0_2px_12px_rgba(24,33,30,0.08)]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Brand Logo */}
-            <Link
-              href="/"
-              className="flex items-center gap-3 group focus:outline-none"
-              aria-label="Lima Innovations LLC Home"
+        <div className={`${container} flex h-[72px] items-center justify-between gap-6`}>
+          <Link
+            href="/"
+            className="group flex items-center gap-3 text-forest"
+            aria-label="Lima Innovations, home"
+          >
+            <LogoMark className="h-8 w-9 text-forest transition-colors group-hover:text-cedar" />
+            <span className="flex flex-col">
+              <span className="text-[21px] font-extrabold leading-none tracking-[0.12em]">LIMA</span>
+              <span className="mt-1 text-[10px] font-semibold leading-none tracking-[0.22em] text-granite">
+                INNOVATIONS LLC
+              </span>
+            </span>
+          </Link>
+
+          {/* Desktop navigation */}
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            <div
+              ref={servicesRef}
+              className="relative"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
             >
-              <div
-                className={`p-1.5 rounded-lg transition-colors ${
-                  isSolid ? "text-[#1F302B] group-hover:text-[#A45A2A]" : "text-white"
-                }`}
-              >
-                <svg
-                  className="w-8 h-8 transform transition-transform group-hover:scale-105"
-                  viewBox="0 0 40 32"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 26L16 8L24 18L30 10L38 26" />
-                  <path d="M12 26L16 20L20 26" />
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span
-                  className={`text-xl font-extrabold tracking-wider leading-none transition-colors ${
-                    isSolid ? "text-[#1F302B]" : "text-white"
-                  }`}
-                >
-                  LIMA
-                </span>
-                <span
-                  className={`text-[10px] font-semibold tracking-widest leading-none mt-1 transition-colors ${
-                    isSolid ? "text-neutral-500" : "text-white/80"
-                  }`}
-                >
-                  INNOVATIONS LLC
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-              <Link
-                href="/"
-                className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  pathname === "/"
-                    ? isSolid ? "text-[#A45A2A]" : "text-white font-bold"
-                    : isSolid
-                    ? "text-neutral-700 hover:text-[#A45A2A] hover:bg-neutral-50"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                Home
-              </Link>
-
-              {/* Services Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setDropdownOpen(true)}
-                onMouseLeave={() => setDropdownOpen(false)}
-              >
-                <button
-                  type="button"
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-semibold transition-colors focus:outline-none ${
-                    pathname.startsWith("/services")
-                      ? isSolid ? "text-[#A45A2A]" : "text-white font-bold"
-                      : isSolid
-                      ? "text-neutral-700 hover:text-[#A45A2A] hover:bg-neutral-50"
-                      : "text-white/90 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  Services
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      dropdownOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {/* Dropdown Menu Container */}
-                <div
-                  className={`absolute left-0 w-64 pt-3 transition-all duration-200 ${
-                    dropdownOpen
-                      ? "opacity-100 visible translate-y-0"
-                      : "opacity-0 invisible -translate-y-2 pointer-events-none"
-                  }`}
-                >
-                  <div className="bg-white rounded-xl shadow-xl border border-neutral-100 p-2 space-y-1 ring-1 ring-black/5">
-                    {LIMA_CONFIG.services.map((service) => (
-                      <Link
-                        key={service.id}
-                        href={`/services/${service.id}`}
-                        className="flex flex-col px-3.5 py-2.5 rounded-lg text-sm transition-colors hover:bg-neutral-50 group"
-                      >
-                        <span className="font-semibold text-neutral-900 group-hover:text-[#A45A2A]">
-                          {service.title}
-                        </span>
-                        <span className="text-xs text-neutral-500 line-clamp-1">
-                          {service.categoryTag}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <Link
-                href="/#projects"
-                className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  isSolid
-                    ? "text-neutral-700 hover:text-[#A45A2A] hover:bg-neutral-50"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                Projects
-              </Link>
-              <Link
-                href="/#service-area"
-                className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  isSolid
-                    ? "text-neutral-700 hover:text-[#A45A2A] hover:bg-neutral-50"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                Service Area
-              </Link>
-              <Link
-                href="/#contact"
-                className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  isSolid
-                    ? "text-neutral-700 hover:text-[#A45A2A] hover:bg-neutral-50"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                Contact
-              </Link>
-            </nav>
-
-            {/* Desktop Actions */}
-            <div className="hidden md:flex items-center gap-4">
-              <a
-                href={LIMA_CONFIG.company.phoneHref}
-                className={`flex items-center gap-2 text-sm font-bold transition-colors ${
-                  isSolid ? "text-[#1F302B] hover:text-[#A45A2A]" : "text-white hover:text-white/80"
-                }`}
-              >
-                <Phone className="w-4 h-4 text-[#A45A2A]" />
-                <span>{LIMA_CONFIG.company.phone}</span>
-              </a>
-              <Link
-                href="/#quote"
-                className="bg-[#A45A2A] hover:bg-[#8B4A20] text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center gap-2"
-              >
-                <span>Free Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="flex md:hidden items-center gap-2">
-              <a
-                href={LIMA_CONFIG.company.phoneHref}
-                aria-label="Call Lima Innovations"
-                className={`p-2 rounded-lg transition-colors ${
-                  isSolid ? "text-[#A45A2A] hover:bg-neutral-100" : "text-white hover:bg-white/10"
-                }`}
-              >
-                <Phone className="w-5 h-5" />
-              </a>
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`p-2 rounded-lg transition-colors ${
-                  isSolid ? "text-neutral-800 hover:bg-neutral-100" : "text-white hover:bg-white/10"
-                }`}
-                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={servicesOpen}
+                aria-controls="services-menu"
+                onClick={() => setServicesOpen((v) => !v)}
+                className={`flex min-h-11 items-center gap-1 px-3 text-[15px] font-semibold transition-colors ${linkColor}`}
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Drawer Overlay */}
-      <div
-        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden transition-opacity duration-300 ${
-          mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-        onClick={() => setMobileMenuOpen(false)}
-      >
-        <div
-          className={`fixed top-0 right-0 bottom-0 w-5/6 max-w-sm bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out transform ${
-            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {/* Mobile Drawer Header */}
-          <div className="p-5 flex items-center justify-between border-b border-neutral-100">
-            <div className="flex items-center gap-2">
-              <div className="text-[#1F302B]">
-                <svg
-                  className="w-6 h-6"
-                  viewBox="0 0 40 32"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 26L16 8L24 18L30 10L38 26" />
-                  <path d="M12 26L16 20L20 26" />
-                </svg>
-              </div>
-              <span className="font-extrabold text-[#1F302B] text-base tracking-wide">
-                LIMA INNOVATIONS
-              </span>
-            </div>
-            <button
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Mobile Navigation Links */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-4">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-bold text-neutral-800 hover:text-[#A45A2A]"
-            >
-              Home
-            </Link>
-
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-wider font-bold text-neutral-400">
                 Services
-              </span>
-              <div className="pl-3 space-y-2 border-l-2 border-neutral-100">
-                {LIMA_CONFIG.services.map((service) => (
-                  <Link
-                    key={service.id}
-                    href={`/services/${service.id}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block text-sm font-medium text-neutral-700 hover:text-[#A45A2A]"
-                  >
-                    • {service.title}
-                  </Link>
-                ))}
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+              <div
+                id="services-menu"
+                hidden={!servicesOpen}
+                className="absolute left-0 top-full w-72 pt-2"
+              >
+                <ul className="border border-line bg-paper p-2 shadow-[0_12px_32px_rgba(24,33,30,0.14)]">
+                  {LIMA_CONFIG.services.map((s) => (
+                    <li key={s.id}>
+                      <Link
+                        href={`/services/${s.id}`}
+                        className="block px-3 py-2.5 hover:bg-snow"
+                        aria-current={pathname === `/services/${s.id}` ? "page" : undefined}
+                      >
+                        <span className="block font-semibold text-forest">{s.title}</span>
+                        <span className="block text-sm text-granite">{s.categoryTag}</span>
+                      </Link>
+                    </li>
+                  ))}
+                  <li className="mt-1 border-t border-line pt-1">
+                    <Link href="/services" className="block px-3 py-2.5 text-sm font-semibold text-cedar hover:bg-snow">
+                      All services
+                    </Link>
+                  </li>
+                </ul>
               </div>
             </div>
+            {NAV_LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`flex min-h-11 items-center px-3 text-[15px] font-semibold transition-colors ${linkColor}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
 
-            <Link
-              href="/#projects"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-bold text-neutral-800 hover:text-[#A45A2A]"
-            >
-              Projects
-            </Link>
-            <Link
-              href="/#service-area"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-bold text-neutral-800 hover:text-[#A45A2A]"
-            >
-              Service Area
-            </Link>
-            <Link
-              href="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-bold text-neutral-800 hover:text-[#A45A2A]"
-            >
-              Contact
-            </Link>
-          </div>
-
-          {/* Mobile Drawer Footer CTA */}
-          <div className="p-5 border-t border-neutral-100 space-y-3 bg-neutral-50">
-            <Link
-              href="/#quote"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full bg-[#A45A2A] hover:bg-[#8B4A20] text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 shadow"
-            >
-              <span>Get a Free Quote</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href={LIMA_CONFIG.company.phoneHref}
-              className="w-full bg-white border border-neutral-200 text-neutral-800 hover:bg-neutral-100 py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
-            >
-              <Phone className="w-4 h-4 text-[#A45A2A]" />
-              <span>Call {LIMA_CONFIG.company.phone}</span>
+          <div className="hidden items-center gap-5 lg:flex">
+            <a href={phoneHref} className={`flex min-h-11 items-center gap-2 font-semibold tabular-nums transition-colors ${linkColor}`}>
+              <Phone aria-hidden="true" className="h-4 w-4 text-cedar" />
+              {phone}
+            </a>
+            <a href={quoteHref} className={button("primary")}>
+              Get a free quote
+              <ArrowRight aria-hidden="true" className={btnArrow} />
             </a>
           </div>
+
+          {/* Mobile controls */}
+          <div className="flex items-center gap-1 lg:hidden">
+            <a
+              href={phoneHref}
+              aria-label={`Call ${phone}`}
+              className="flex h-11 w-11 items-center justify-center text-forest"
+            >
+              <Phone aria-hidden="true" className="h-5 w-5" />
+            </a>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+              className="flex h-11 w-11 items-center justify-center text-forest"
+            >
+              {menuOpen ? <X aria-hidden="true" className="h-6 w-6" /> : <Menu aria-hidden="true" className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
+
+        {/* Service switcher on service pages */}
+        {isServicePage && (
+          <nav aria-label="Services" className="border-t border-line bg-paper">
+            <div className={`${container} no-scrollbar flex h-12 items-center gap-1 overflow-x-auto`}>
+              {LIMA_CONFIG.services.map((s) => {
+                const active = pathname === `/services/${s.id}`;
+                return (
+                  <Link
+                    key={s.id}
+                    href={`/services/${s.id}`}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex h-12 shrink-0 items-center px-3 text-[15px] font-semibold transition-colors ${
+                      active ? "text-forest" : "text-granite hover:text-forest"
+                    }`}
+                  >
+                    {s.title}
+                    {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-cedar" />}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* Mobile menu sheet */}
+      <div
+        id="mobile-menu"
+        data-lenis-prevent
+        hidden={!menuOpen}
+        className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto overscroll-contain bg-paper lg:hidden"
+      >
+        <nav aria-label="Mobile" className={`${container} flex min-h-full flex-col py-6`}>
+          <p className="text-sm font-semibold text-granite">Services</p>
+          <ul className="mt-2 border-t border-line">
+            {LIMA_CONFIG.services.map((s) => (
+              <li key={s.id} className="border-b border-line">
+                <Link href={`/services/${s.id}`} onClick={closeMenu} className="flex min-h-14 items-center justify-between font-display text-[28px] text-forest">
+                  {s.title}
+                  <span className="text-sm font-normal text-granite [font-stretch:100%]">{s.categoryTag}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-6">
+            {NAV_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} onClick={closeMenu} className="flex min-h-12 items-center text-lg font-semibold text-forest">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex flex-col gap-3 pt-8">
+            <a href={quoteHref} onClick={closeMenu} className={`${button("primary", "lg")} w-full`}>
+              Get a free quote
+            </a>
+            <a href={phoneHref} onClick={closeMenu} className={`${button("secondary", "lg")} w-full tabular-nums`}>
+              <Phone aria-hidden="true" className="h-4 w-4" />
+              Call {phone}
+            </a>
+          </div>
+        </nav>
       </div>
     </>
   );
