@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: `${service.title} | Lima Innovations`,
     description: service.shortDesc,
+    alternates: { canonical: `/services/${service.id}` },
   };
 }
 

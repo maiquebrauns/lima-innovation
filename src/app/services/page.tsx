@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Exterior services | Lima Innovations",
   description:
     "Window, door, siding and deck installation across Loveland and Northern Colorado. Free on-site estimates.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesIndexPage() {

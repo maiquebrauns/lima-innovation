@@ -1,0 +1,596 @@
+[
+ {
+  "n": 1,
+  "pico": 0,
+  "start": 0,
+  "som": "vento",
+  "vol": 0.225,
+  "faixa": 20,
+  "tela": "vento da cena 1 (some quando a casa é refeita)"
+ },
+ {
+  "n": 2,
+  "pico": 1.773,
+  "start": 1.289,
+  "som": "madeira-estala",
+  "vol": 0.146,
+  "faixa": 21,
+  "tela": "tábua de siding descasca"
+ },
+ {
+  "n": 3,
+  "pico": 2.227,
+  "start": 2.211,
+  "som": "fumaca",
+  "vol": 0.122,
+  "faixa": 22,
+  "tela": "tábua solta com fumaça"
+ },
+ {
+  "n": 4,
+  "pico": 2.609,
+  "start": 2.322,
+  "som": "tabua-cai",
+  "vol": 0.185,
+  "faixa": 23,
+  "tela": "tábua bate no chão"
+ },
+ {
+  "n": 5,
+  "pico": 2.636,
+  "start": 2.62,
+  "som": "fumaca",
+  "vol": 0.146,
+  "faixa": 24,
+  "tela": "fumaça da tábua no chão"
+ },
+ {
+  "n": 6,
+  "pico": 3.409,
+  "start": 2.925,
+  "som": "madeira-estala",
+  "vol": 0.171,
+  "faixa": 21,
+  "tela": "deck racha"
+ },
+ {
+  "n": 7,
+  "pico": 3.682,
+  "start": 3.198,
+  "som": "madeira-estala",
+  "vol": 0.219,
+  "faixa": 25,
+  "tela": "última perna quebra e tomba"
+ },
+ {
+  "n": 8,
+  "pico": 4,
+  "start": 3.721,
+  "som": "deck-desaba",
+  "vol": 0.205,
+  "faixa": 22,
+  "tela": "deck bate no chão"
+ },
+ {
+  "n": 9,
+  "pico": 4.027,
+  "start": 4.011,
+  "som": "fumaca",
+  "vol": 0.171,
+  "faixa": 23,
+  "tela": "fumaça do deck"
+ },
+ {
+  "n": 10,
+  "pico": 5.682,
+  "start": 5.666,
+  "som": "impacto",
+  "vol": 0.244,
+  "faixa": 21,
+  "tela": "casa treme: Your home deserves better"
+ },
+ {
+  "n": 11,
+  "pico": 8.636,
+  "start": 8.55,
+  "som": "martelo-a",
+  "vol": 0.171,
+  "faixa": 21,
+  "tela": "letra L cai"
+ },
+ {
+  "n": 12,
+  "pico": 8.791,
+  "start": 8.705,
+  "som": "martelo-a",
+  "vol": 0.18,
+  "faixa": 22,
+  "tela": "letra I cai"
+ },
+ {
+  "n": 13,
+  "pico": 8.945,
+  "start": 8.859,
+  "som": "martelo-a",
+  "vol": 0.19,
+  "faixa": 23,
+  "tela": "letra M cai"
+ },
+ {
+  "n": 14,
+  "pico": 9.1,
+  "start": 9.014,
+  "som": "martelo-a",
+  "vol": 0.205,
+  "faixa": 21,
+  "tela": "letra A cai"
+ },
+ {
+  "n": 15,
+  "pico": 9.136,
+  "start": 8.99,
+  "som": "whoosh",
+  "vol": 0.122,
+  "faixa": 24,
+  "tela": "martelo entra"
+ },
+ {
+  "n": 16,
+  "pico": 9.5,
+  "start": 9.415,
+  "som": "martelo-b",
+  "vol": 0.219,
+  "faixa": 22,
+  "tela": "martelo na janela"
+ },
+ {
+  "n": 17,
+  "pico": 9.727,
+  "start": 9.636,
+  "som": "martelo-c",
+  "vol": 0.244,
+  "faixa": 21,
+  "tela": "martelo na janela (encaixa)"
+ },
+ {
+  "n": 18,
+  "pico": 10.045,
+  "start": 9.96,
+  "som": "martelo-b",
+  "vol": 0.219,
+  "faixa": 22,
+  "tela": "martelo na porta"
+ },
+ {
+  "n": 19,
+  "pico": 10.273,
+  "start": 10.182,
+  "som": "martelo-c",
+  "vol": 0.244,
+  "faixa": 21,
+  "tela": "martelo na porta (gira)"
+ },
+ {
+  "n": 20,
+  "pico": 11.318,
+  "start": 11.031,
+  "som": "tabua-cai",
+  "vol": 0.146,
+  "faixa": 20,
+  "tela": "tábuas do deck novo pousam"
+ },
+ {
+  "n": 21,
+  "pico": 11.409,
+  "start": 11.324,
+  "som": "martelo-b",
+  "vol": 0.219,
+  "faixa": 21,
+  "tela": "martelo no deck"
+ },
+ {
+  "n": 22,
+  "pico": 11.682,
+  "start": 11.591,
+  "som": "martelo-c",
+  "vol": 0.244,
+  "faixa": 22,
+  "tela": "martelo no deck (DONE)"
+ },
+ {
+  "n": 23,
+  "pico": 11.945,
+  "start": 11.859,
+  "som": "martelo-a",
+  "vol": 0.146,
+  "faixa": 21,
+  "tela": "prego 1"
+ },
+ {
+  "n": 24,
+  "pico": 12.055,
+  "start": 11.969,
+  "som": "martelo-a",
+  "vol": 0.146,
+  "faixa": 23,
+  "tela": "prego 2"
+ },
+ {
+  "n": 25,
+  "pico": 12.164,
+  "start": 12.078,
+  "som": "martelo-a",
+  "vol": 0.156,
+  "faixa": 22,
+  "tela": "prego 3"
+ },
+ {
+  "n": 26,
+  "pico": 12.273,
+  "start": 12.187,
+  "som": "martelo-a",
+  "vol": 0.166,
+  "faixa": 24,
+  "tela": "prego 4"
+ },
+ {
+  "n": 27,
+  "pico": 12.909,
+  "start": 12.763,
+  "som": "whoosh",
+  "vol": 0.375,
+  "faixa": 20,
+  "tela": "câmera mergulha: saída da cena 3"
+ },
+ {
+  "n": 28,
+  "pico": 13.273,
+  "start": 13.004,
+  "som": "papel",
+  "vol": 0.338,
+  "faixa": 21,
+  "tela": "folha desliza na mesa"
+ },
+ {
+  "n": 29,
+  "pico": 13.636,
+  "start": 13.636,
+  "som": "lapis-risca",
+  "vol": 0.171,
+  "faixa": 20,
+  "tela": "lápis desenha a casa na folha"
+ },
+ {
+  "n": 30,
+  "pico": 15.409,
+  "start": 14.803,
+  "som": "trena",
+  "vol": 0.098,
+  "faixa": 21,
+  "tela": "trena abre e estica 40 ft"
+ },
+ {
+  "n": 31,
+  "pico": 15.636,
+  "start": 15.49,
+  "som": "whoosh",
+  "vol": 0.146,
+  "faixa": 20,
+  "tela": "prancheta sobe"
+ },
+ {
+  "n": 32,
+  "pico": 16.091,
+  "start": 15.671,
+  "som": "lapis-check",
+  "vol": 0.171,
+  "faixa": 22,
+  "tela": "lápis marca o check 1 (YOUR QUOTE)"
+ },
+ {
+  "n": 33,
+  "pico": 16.364,
+  "start": 15.944,
+  "som": "lapis-check",
+  "vol": 0.171,
+  "faixa": 21,
+  "tela": "lápis marca o check 2"
+ },
+ {
+  "n": 34,
+  "pico": 16.636,
+  "start": 16.216,
+  "som": "lapis-check",
+  "vol": 0.185,
+  "faixa": 20,
+  "tela": "lápis marca o check 3"
+ },
+ {
+  "n": 35,
+  "pico": 16.864,
+  "start": 16.404,
+  "som": "carimbo",
+  "vol": 0.317,
+  "faixa": 22,
+  "tela": "carimbo FREE"
+ },
+ {
+  "n": 36,
+  "pico": 17.618,
+  "start": 17.472,
+  "som": "whoosh",
+  "vol": 0.413,
+  "faixa": 20,
+  "tela": "folha, prancheta e texto saem juntos"
+ },
+ {
+  "n": 37,
+  "pico": 18.136,
+  "start": 17.99,
+  "som": "whoosh",
+  "vol": 0.225,
+  "faixa": 21,
+  "tela": "mão traz a folha 1"
+ },
+ {
+  "n": 38,
+  "pico": 18.455,
+  "start": 18.186,
+  "som": "papel",
+  "vol": 0.244,
+  "faixa": 20,
+  "tela": "folha 1 na mesa"
+ },
+ {
+  "n": 39,
+  "pico": 19.636,
+  "start": 19.49,
+  "som": "whoosh",
+  "vol": 0.146,
+  "faixa": 20,
+  "tela": "mão traz a folha 2"
+ },
+ {
+  "n": 40,
+  "pico": 19.955,
+  "start": 19.686,
+  "som": "papel",
+  "vol": 0.244,
+  "faixa": 21,
+  "tela": "folha 2 na mesa"
+ },
+ {
+  "n": 41,
+  "pico": 20.136,
+  "start": 19.99,
+  "som": "whoosh",
+  "vol": 0.146,
+  "faixa": 22,
+  "tela": "mão traz a folha 3"
+ },
+ {
+  "n": 42,
+  "pico": 20.455,
+  "start": 20.186,
+  "som": "papel",
+  "vol": 0.244,
+  "faixa": 20,
+  "tela": "folha 3 na mesa"
+ },
+ {
+  "n": 43,
+  "pico": 23.527,
+  "start": 23.381,
+  "som": "whoosh",
+  "vol": 0.3,
+  "faixa": 20,
+  "tela": "wipe: saída da cena 5"
+ },
+ {
+  "n": 44,
+  "pico": 24.682,
+  "start": 24.222,
+  "som": "carimbo",
+  "vol": 0.317,
+  "faixa": 20,
+  "tela": "selo SINCE 2000"
+ },
+ {
+  "n": 45,
+  "pico": 25.409,
+  "start": 25.172,
+  "som": "sinos-sobem",
+  "vol": 0.195,
+  "faixa": 20,
+  "tela": "casinhas cinzas enchem o mapa"
+ },
+ {
+  "n": 46,
+  "pico": 26.136,
+  "start": 26.123,
+  "som": "sino",
+  "vol": 0.176,
+  "faixa": 21,
+  "tela": "Loveland (home base)"
+ },
+ {
+  "n": 47,
+  "pico": 26.5,
+  "start": 26.489,
+  "som": "sino-b",
+  "vol": 0.176,
+  "faixa": 20,
+  "tela": "Greeley"
+ },
+ {
+  "n": 48,
+  "pico": 26.773,
+  "start": 26.763,
+  "som": "sino-c",
+  "vol": 0.176,
+  "faixa": 22,
+  "tela": "Longmont"
+ },
+ {
+  "n": 49,
+  "pico": 27.045,
+  "start": 27.037,
+  "som": "sino-d",
+  "vol": 0.176,
+  "faixa": 23,
+  "tela": "Denver"
+ },
+ {
+  "n": 50,
+  "pico": 27.318,
+  "start": 27.307,
+  "som": "sino-b",
+  "vol": 0.176,
+  "faixa": 21,
+  "tela": "Fort Collins"
+ },
+ {
+  "n": 51,
+  "pico": 27.455,
+  "start": 27.309,
+  "som": "whoosh",
+  "vol": 0.088,
+  "faixa": 24,
+  "tela": "rota acende pela I-25"
+ },
+ {
+  "n": 52,
+  "pico": 28.182,
+  "start": 28.174,
+  "som": "sino-d",
+  "vol": 0.195,
+  "faixa": 20,
+  "tela": "Colorado Springs"
+ },
+ {
+  "n": 53,
+  "pico": 29.318,
+  "start": 29.172,
+  "som": "whoosh",
+  "vol": 0.375,
+  "faixa": 20,
+  "tela": "zoom no mapa: saída da cena 6"
+ },
+ {
+  "n": 54,
+  "pico": 29.773,
+  "start": 29.773,
+  "som": "neve",
+  "vol": 0.3,
+  "faixa": 21,
+  "tela": "neve cai no telhado (SNOW)"
+ },
+ {
+  "n": 55,
+  "pico": 30.682,
+  "start": 30.682,
+  "som": "chuva",
+  "vol": 0.195,
+  "faixa": 20,
+  "tela": "chuva lava a neve (RAIN)"
+ },
+ {
+  "n": 56,
+  "pico": 31.682,
+  "start": 31.682,
+  "som": "passaros",
+  "vol": 0.195,
+  "faixa": 21,
+  "tela": "sol nasce e passarinhos cruzam (SUN)"
+ },
+ {
+  "n": 57,
+  "pico": 31.909,
+  "start": 31.893,
+  "som": "impacto",
+  "vol": 0.156,
+  "faixa": 22,
+  "tela": "placa BUILT TO LAST crava no chão"
+ },
+ {
+  "n": 58,
+  "pico": 31.909,
+  "start": 31.622,
+  "som": "tabua-cai",
+  "vol": 0.156,
+  "faixa": 23,
+  "tela": "madeira da placa"
+ },
+ {
+  "n": 59,
+  "pico": 31.936,
+  "start": 31.92,
+  "som": "fumaca",
+  "vol": 0.146,
+  "faixa": 24,
+  "tela": "poeira da placa"
+ },
+ {
+  "n": 60,
+  "pico": 33.136,
+  "start": 32.99,
+  "som": "whoosh",
+  "vol": 0.338,
+  "faixa": 20,
+  "tela": "mesa sobe: saída da cena 7"
+ },
+ {
+  "n": 61,
+  "pico": 33.364,
+  "start": 33.218,
+  "som": "whoosh",
+  "vol": 0.225,
+  "faixa": 23,
+  "tela": "mão traz a prancheta"
+ },
+ {
+  "n": 62,
+  "pico": 33.727,
+  "start": 33.458,
+  "som": "papel",
+  "vol": 0.219,
+  "faixa": 22,
+  "tela": "prancheta na mesa"
+ },
+ {
+  "n": 63,
+  "pico": 33.955,
+  "start": 33.495,
+  "som": "carimbo",
+  "vol": 0.341,
+  "faixa": 24,
+  "tela": "carimbo FREE da oferta"
+ },
+ {
+  "n": 64,
+  "pico": 35.455,
+  "start": 35.309,
+  "som": "whoosh",
+  "vol": 0.338,
+  "faixa": 20,
+  "tela": "saída da cena 8"
+ },
+ {
+  "n": 65,
+  "pico": 40.045,
+  "start": 40.029,
+  "som": "impacto",
+  "vol": 0.146,
+  "faixa": 20,
+  "tela": "botão Call now"
+ },
+ {
+  "n": 66,
+  "pico": 40.136,
+  "start": 39.99,
+  "som": "whoosh",
+  "vol": 0.122,
+  "faixa": 21,
+  "tela": "estrela cadente"
+ }
+]

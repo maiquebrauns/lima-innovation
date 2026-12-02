@@ -34,6 +34,16 @@
     scroll-behavior: smooth;
   }
 
+  /*
+   * Nothing may widen the page sideways: elements waiting to slide in from the
+   * left/right (data-reveal) sit off-canvas, which let phones pan and zoom the
+   * page off-square. `clip` (not `hidden`) keeps position: sticky working.
+   */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-snow);
     color: var(--color-ink);

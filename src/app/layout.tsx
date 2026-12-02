@@ -6,7 +6,9 @@ import { Footer } from "@/components/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { GoogleAds } from "@/components/GoogleAds";
 import { LIMA_CONFIG } from "@/data/content";
+import { SITE_URL } from "@/lib/site";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -16,6 +18,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Lima Innovations | Windows, doors, siding and decks in Loveland, CO",
   description:
     "Loveland-based exterior contractor installing windows, doors, siding and decks across Northern Colorado. Free on-site estimates.",
@@ -39,6 +43,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   name: LIMA_CONFIG.company.legalName,
+  url: SITE_URL,
   telephone: "+1-970-775-1830",
   email: LIMA_CONFIG.company.email,
   address: {
@@ -82,6 +87,7 @@ export default function RootLayout({
         <MobileCtaBar />
         <ScrollReveal />
         <SmoothScroll />
+        <GoogleAds />
       </body>
     </html>
   );

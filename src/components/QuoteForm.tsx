@@ -5,6 +5,7 @@ import { ArrowRight, Loader2, Mail, Phone } from "lucide-react";
 import { LIMA_CONFIG } from "@/data/content";
 import { QuoteData, QuoteErrors, SERVICE_OPTIONS, sendQuote, validateQuote } from "@/lib/quote";
 import { btnArrow, button, container } from "@/lib/ui";
+import { trackConversion } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
@@ -70,6 +71,7 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
     setStatus("sending");
     try {
       const result = await sendQuote(data, botRef.current?.value ?? "");
+      if (result === "sent" && !botRef.current?.value) trackConversion("lead");
       setStatus(result);
     } catch {
       setStatus("error");

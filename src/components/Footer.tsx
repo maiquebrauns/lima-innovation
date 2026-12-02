@@ -88,7 +88,12 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {legalName}
           </p>
-          <p>{licenseInfo}</p>
+          <p className="flex flex-wrap gap-x-4">
+            <span>{licenseInfo}</span>
+            <Link href="/privacy" className="underline-offset-4 hover:text-paper hover:underline">
+              Privacy policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

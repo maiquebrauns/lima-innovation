@@ -11,7 +11,7 @@ const SERVICE_IMAGES: Record<ServiceId, { src: string; position?: string }> = {
   windows: { src: "/images/house3-1.jpg", position: "50% 40%" },
   doors: { src: "/images/door-1.jpg", position: "50% 60%" },
   siding: { src: "/assets/images/siding-nova.jpg", position: "50% 55%" },
-  decks: { src: "/images/jobs/decks-01.jpg", position: "50% 70%" },
+  decks: { src: "/images/jobs/decks-08.jpg", position: "50% 65%" },
 };
 
 interface ServicesSectionProps {
