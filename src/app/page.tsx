@@ -1,5 +1,5 @@
 import React from "react";
-import { LIMA_CONFIG } from "@/data/content";
+import { BEFORE_AFTER, LIMA_CONFIG } from "@/data/content";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { RecentJobs } from "@/components/home/RecentJobs";
@@ -19,7 +19,7 @@ export default function HomePage() {
       <HeroSection />
       <ServicesSection />
       <RecentJobs />
-      <BeforeAfterSection className="bg-snow" />
+      <BeforeAfterSection items={BEFORE_AFTER.filter((b) => b.featured)} className="bg-snow" />
       <JobStory />
       <CtaBand />
 
