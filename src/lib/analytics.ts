@@ -1,11 +1,12 @@
 /**
- * Google Ads settings, all set in the hosting panel:
- *   NEXT_PUBLIC_GOOGLE_ADS_ID          the Google tag id, like AW-123456789 or G-XXXXXXXXXX
- *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL  conversion label for a sent quote form
- *   NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL  conversion label for a tap on the phone number
- * Without the id, no Google script loads and tracking calls do nothing.
+ * Google Ads settings:
+ *   NEXT_PUBLIC_GOOGLE_ADS_ID          the Google tag id; defaults to the account's tag below
+ *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL  conversion label for a sent quote form (optional)
+ *   NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL  conversion label for a tap on the phone number (optional)
+ * The tag id is public by design (it ships in every page), so it lives in code.
  */
-export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
+const DEFAULT_GOOGLE_TAG_ID = "G-84WPCS1CBS";
+export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_GOOGLE_TAG_ID;
 
 const LABELS = {
   lead: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "",

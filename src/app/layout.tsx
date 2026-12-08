@@ -7,6 +7,7 @@ import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { GoogleAds } from "@/components/GoogleAds";
+import { GOOGLE_ADS_ID } from "@/lib/analytics";
 import { LIMA_CONFIG } from "@/data/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -68,6 +69,13 @@ export default function RootLayout({
       <head>
         {/* Marks JS as available before first paint, so scroll-reveal can hide content without a flash. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Google tag (gtag.js), in the static HTML of every page so Google Ads can detect it. */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');`,
+          }}
+        />
       </head>
       <body className="min-h-screen flex flex-col">
         <a href="#main" className="skip-link">
