@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, Mail, Phone } from "lucide-react";
 import { LIMA_CONFIG } from "@/data/content";
 import { QuoteData, QuoteErrors, SERVICE_OPTIONS, sendQuote, validateQuote } from "@/lib/quote";
@@ -32,7 +31,6 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
   const [cityFromMap, setCityFromMap] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const botRef = useRef<HTMLInputElement>(null);
-  const router = useRouter();
 
   // The service-area map can prefill the town.
   useEffect(() => {
@@ -77,7 +75,8 @@ export function QuoteForm({ defaultService = "windows", id = "quote", title = "G
       if (result === "sent" && !botRef.current?.value) {
         trackConversion("lead");
         // Google Ads counts a visit to /thank-you as a quote request.
-        router.push("/thank-you");
+        // A full page load (not a client-side route change) makes sure the Google tag records it.
+        window.location.assign("/thank-you");
       }
     } catch {
       setStatus("error");
