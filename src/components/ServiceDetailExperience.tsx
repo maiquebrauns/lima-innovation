@@ -62,7 +62,7 @@ export function ServiceDetailExperience({ service }: ServiceDetailExperienceProp
 
       <BeforeAfterSection
         items={BEFORE_AFTER.filter((b) => b.service === service.id)}
-        intro={`Drag the handle to compare: a real ${name} job, before and after.`}
+        className="bg-paper"
       />
 
       {/* Gallery */}

@@ -197,20 +197,40 @@ export interface BeforeAfterItem {
   after: string;
   beforeAlt: string;
   afterAlt: string;
-  /** Crop focus inside the square frame. */
-  position?: string;
+  /** Shown on the home page. */
+  featured?: boolean;
 }
 
 /** Same spot photographed before and after the work, aligned for the drag slider. */
 export const BEFORE_AFTER: BeforeAfterItem[] = [
   {
+    service: "siding",
+    featured: true,
+    title: "Mobile home re-side",
+    caption: "Old skin off, Kingspan GreenGuard wrap on, then new blue lap siding and white skirting all the way around.",
+    before: "/images/before-after/mobile-home-before.jpg",
+    after: "/images/before-after/mobile-home-after.jpg",
+    beforeAlt: "Mobile home stripped to pink insulation and green Kingspan house wrap, ladder in front",
+    afterAlt: "The same mobile home finished in blue lap siding with white skirting",
+  },
+  {
+    service: "siding",
+    featured: true,
+    title: "Second-story siding",
+    caption: "Old siding off down to the sheathing, then new lap siding and trim over the patio.",
+    before: "/images/before-after/corner-before.jpg",
+    after: "/images/before-after/corner-after.jpg",
+    beforeAlt: "Upper wall stripped to OSB sheathing with ladders against it over a patio",
+    afterAlt: "The same upper wall finished in cream lap siding with white trim",
+  },
+  {
     service: "windows",
-    title: "Sliding window replacement",
-    caption: "New Anlin slider set in the opening, then trimmed out and finished with new lap siding.",
-    before: "/images/before-after/window-before.jpg",
-    after: "/images/before-after/window-after.jpg",
-    beforeAlt: "New sliding window set into bare OSB sheathing, before trim and siding",
-    afterAlt: "The same sliding window finished with trim and tan lap siding",
+    title: "Three new windows and siding",
+    caption: "New Anlin windows set in bare sheathing, then insulated, wrapped and finished in tan lap siding.",
+    before: "/images/before-after/window-wall-before.jpg",
+    after: "/images/before-after/window-wall-after.jpg",
+    beforeAlt: "Wall of new windows set in bare OSB sheathing with foam board leaning against it",
+    afterAlt: "The same wall finished in tan lap siding around the new windows",
   },
 ];
 
